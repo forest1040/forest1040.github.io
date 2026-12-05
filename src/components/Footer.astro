@@ -1,0 +1,58 @@
+---
+import { SITE } from '../lib/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <p class="brand">
+      <strong>{SITE.name}</strong> <span>by {SITE.author.handle}</span>
+    </p>
+    <p class="cycle" aria-label="Q X Q dagger">Q → X → Q†</p>
+    <ul>
+      <li><a href="/rss.xml">RSS</a></li>
+      <li><a href={SITE.author.github} rel="me noopener">GitHub</a></li>
+      <li><a href="/about/">About</a></li>
+    </ul>
+    <p class="copy">© {year} {SITE.author.display}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    color: var(--text-faint);
+    font-size: 0.875rem;
+  }
+  .inner {
+    max-width: var(--wide);
+    margin: 0 auto;
+    padding: 2rem 1.25rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 2rem;
+  }
+  p {
+    margin: 0;
+  }
+  .brand strong {
+    color: var(--text);
+  }
+  .cycle {
+    font-family: var(--font-mono);
+    text-align: right;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1rem;
+  }
+  a {
+    color: var(--text-muted);
+  }
+  .copy {
+    text-align: right;
+  }
+</style>

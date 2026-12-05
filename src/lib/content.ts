@@ -1,0 +1,57 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Section = 'works' | 'essays' | 'toys';
+export type Entry = CollectionEntry<Section>;
+
+export const SECTIONS: Record<Section, { title: string; lead: string }> = {
+  works: {
+    title: 'Works',
+    lead: 'Books, labs, notes, and guides. 技術成果物の一覧。',
+  },
+  essays: {
+    title: 'Essays',
+    lead: '技術エッセイ、風刺、ジョーク。X に流れた文章の原本もここに置く。',
+  },
+  toys: {
+    title: 'Toys',
+    lead: 'ハック、デモ、小さなプログラム、妙な実験。失敗作や試作品も含む。',
+  },
+};
+
+export const TYPE_LABEL: Record<string, string> = {
+  book: 'Book',
+  lab: 'Lab',
+  note: 'Technical Note',
+  guide: 'Guide',
+  essay: 'Essay',
+  toy: 'Toy',
+};
+
+export const STATUS_NOTE: Record<string, string> = {
+  idea: 'まだアイデアの段階',
+  experimental: '実験中。壊れていても気にしない',
+  beta: '公開しながら改善中',
+  stable: 'ひとまず安定',
+  archived: '更新終了',
+};
+
+const visible = (e: Entry) => import.meta.env.DEV || !e.data.draft;
+const byDate = (a: Entry, b: Entry) =>
+  (b.data.updated ?? b.data.published).valueOf() - (a.data.updated ?? a.data.published).valueOf();
+
+export async function getSection(section: Section): Promise<Entry[]> {
+  return (await getCollection(section, visible)).sort(byDate);
+}
+
+export async function getAll(): Promise<Entry[]> {
+  const all = await Promise.all((['works', 'essays', 'toys'] as const).map(getSection));
+  return all.flat().sort(byDate);
+}
+
+export const entryUrl = (e: Entry) => `/${e.collection}/${e.id}/`;
+export const ogUrl = (e: Entry) => `/og/${e.collection}/${e.id}.png`;
+
+export const typeLabel = (e: Entry) => e.data.type.map((t) => TYPE_LABEL[t] ?? t).join(' + ');
+
+export const formatDate = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

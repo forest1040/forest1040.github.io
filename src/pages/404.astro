@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404" description="This state was not observed." noindex>
+  <section class="nf">
+    <p class="code">404</p>
+    <h1>This state was not observed.</h1>
+    <p class="sub">
+      お探しのページは測定されませんでした。<a href="/">ホーム</a>へ戻るか、<a href="/works/">Works</a> を眺めてください。
+    </p>
+    <p class="ket" aria-hidden="true">|page⟩ = α|here⟩ + β|elsewhere⟩, &nbsp; |α|² ≈ 0</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    padding: 6rem 0;
+    max-width: var(--measure);
+  }
+  .code {
+    font-family: var(--font-mono);
+    font-size: 5rem;
+    line-height: 1;
+    margin: 0;
+    color: var(--qnotq-violet);
+  }
+  h1 {
+    font-size: 2rem;
+    margin: 1rem 0;
+  }
+  .sub {
+    color: var(--text-muted);
+  }
+  .ket {
+    margin-top: 3rem;
+    font-family: var(--font-mono);
+    color: var(--text-faint);
+    font-size: 0.875rem;
+  }
+</style>

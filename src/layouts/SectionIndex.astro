@@ -1,0 +1,38 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { SECTIONS, getSection, type Section } from '../lib/content';
+
+export interface Props {
+  section: Section;
+}
+const { section } = Astro.props;
+const meta = SECTIONS[section];
+const entries = await getSection(section);
+---
+
+<BaseLayout title={meta.title} description={meta.lead} image={`/og/${section}.png`}>
+  <header class="page-head">
+    <p class="eyebrow">QNOTQ Lab / {section}</p>
+    <h1>{meta.title}</h1>
+    <p>{meta.lead}</p>
+  </header>
+  <slot />
+  {
+    entries.length > 0 ? (
+      <div class="grid">
+        {entries.map((e) => (
+          <WorkCard entry={e} />
+        ))}
+      </div>
+    ) : (
+      <p class="empty">まだ何もありません。そのうち何か置きます。</p>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .empty {
+    color: var(--text-muted);
+  }
+</style>

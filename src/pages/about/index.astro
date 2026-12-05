@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../lib/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `About ${SITE.name}`,
+  url: new URL('/about/', SITE.url).href,
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE.author.name,
+    alternateName: SITE.author.handle,
+    url: SITE.url,
+    sameAs: [SITE.author.github],
+  },
+};
+---
+
+<BaseLayout title="About" description="QNOTQ Lab と森俊夫 / forest1040 の活動について。" jsonLd={jsonLd} image="/og/about.png">
+  <header class="page-head">
+    <p class="eyebrow">QNOTQ Lab / about</p>
+    <h1>About QNOTQ Lab</h1>
+    <p>Personal Technical Laboratory &amp; Publishing Platform</p>
+  </header>
+
+  <div class="prose">
+    <p>
+      <strong>QNOTQ Lab is my personal laboratory for things worth thinking about, building, testing, or occasionally
+      making fun of.</strong>
+    </p>
+    <p>
+      QNOTQ Lab は、考えてみたいこと、作ってみたいもの、試してみたい技術、そして時々茶化したいものを公開する個人ラボです。
+      研究業績の一覧でも、技術ブログだけでもなく、面白いと思って作ったものを置く場所です。
+    </p>
+    <p>
+      ここには Books、Labs、Notes、Guides、Essays、Toys が同居しています。完成したものだけでなく、実験中のものも出します。
+      <code>experimental</code> や <code>beta</code> は欠点ではなく、公開しながら作るという方針の表明です。
+    </p>
+    <blockquote>Publish → Feedback → Improve → Release</blockquote>
+
+    <h2 id="why">Why QNOTQ?</h2>
+    <p>名前には三つの読みを持たせています。</p>
+    <ul>
+      <li><strong>NOT ONLY</strong>: 枠を越える</li>
+      <li><strong>THE CYCLE</strong>: 循環する</li>
+      <li><strong>THE X</strong>: 変化が残る</li>
+    </ul>
+
+    <h2 id="not-only-quantum">Not Only Quantum</h2>
+    <p>
+      いちばん直接的な読みは <strong>QNOTQ = Not Only Quantum</strong> です。量子コンピューティングは扱いますが、量子だけのサイトにはしません。
+    </p>
+    <p>
+      Quantum、AI / LLM、HPC、Scientific Computing、Mathematics、Formal Methods、Software、Systems、Essays、Hacks。
+      量子、AI、計算機科学、数学、そして余計な実験。
+    </p>
+
+    <h2 id="the-cycle">The Cycle</h2>
+    <p>
+      もう一つの読みは <span class="math">Q → X → Q<sup>†</sup></span> です。閉じた循環の中で量子は打ち消され、変化だけが残ります。
+    </p>
+    <span class="math math-block">Tr(QXQ<sup>†</sup>) = Tr(XQ<sup>†</sup>Q) = Tr(X)</span>
+    <p><a href="/about/the-cycle/">The Cycle について、もう少し詳しく →</a></p>
+
+    <h2 id="forest1040">About forest1040</h2>
+    <p>
+      森俊夫（Toshio Mori / <a href={SITE.author.github}>forest1040</a>）。量子コンピューティング、AI / LLM、科学技術計算、HPC
+      まわりで、作ったり読んだり書いたりしています。
+    </p>
+    <p>
+      QNOTQ Lab は著者名ではなく、出版レーベル兼実験場です。各作品の著者・制作者は個人です。なお、QNOTQ は現時点で法人名ではありません。
+    </p>
+    <ul>
+      <li>GitHub: <a href={SITE.author.github} rel="me">github.com/forest1040</a></li>
+      <li>RSS: <a href="/rss.xml">/rss.xml</a></li>
+    </ul>
+  </div>
+</BaseLayout>

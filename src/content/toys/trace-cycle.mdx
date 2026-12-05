@@ -1,0 +1,28 @@
+---
+title: "Tr(QXQ†) を回してみる"
+description: >
+  ランダムなユニタリ Q で X を挟んでも、トレースは Tr(X) に戻ってくる。QNOTQ の名前の由来を手で確かめる小さなおもちゃ。
+type: "toy"
+published: 2026-12-05
+status: "experimental"
+tags:
+  - quantum
+  - linear-algebra
+  - qnotq
+language: "ja"
+---
+
+import TraceToy from '../../components/toys/TraceToy.astro';
+
+QNOTQ という名前には `Q → X → Q†` という読みがあります（[The Cycle](/about/the-cycle/)）。
+トレースの巡回性とユニタリ性から、
+
+```text
+Tr(QXQ†) = Tr(XQ†Q) = Tr(X)
+```
+
+が成り立ちます。ボタンを押すたびに Q をランダムな 2×2 ユニタリに取り替えて、本当に戻ってくるか確かめます。
+
+<TraceToy />
+
+量子は打ち消されて、X だけが残る。名前の話としては、それだけのことです。
