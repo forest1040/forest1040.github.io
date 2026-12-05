@@ -1,0 +1,38 @@
+---
+import { STATUS_NOTE } from '../lib/content';
+export interface Props {
+  status: string;
+}
+const { status } = Astro.props;
+---
+
+<span class={`status status-${status}`} title={STATUS_NOTE[status]}>{status}</span>
+
+<style>
+  .status {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 0.05rem 0.55rem;
+    white-space: nowrap;
+  }
+  /* experimental / beta are not warnings: publish while building */
+  .status-idea {
+    color: var(--text-faint);
+  }
+  .status-experimental {
+    color: var(--qnotq-red);
+  }
+  .status-beta {
+    color: #c27bff;
+  }
+  .status-stable {
+    color: var(--link);
+  }
+  .status-archived {
+    color: var(--text-faint);
+  }
+</style>

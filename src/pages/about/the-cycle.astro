@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="The Cycle"
+  description="Q → X → Q†。循環、相殺、そして変化。QNOTQ という名前の二つ目の読みについて。"
+  image="/og/the-cycle.png"
+>
+  <header class="page-head">
+    <p class="eyebrow"><a href="/about/">About</a> / the cycle</p>
+    <h1>The Cycle</h1>
+    <p>Cycle → Cancellation → Change</p>
+  </header>
+
+  <div class="prose">
+    <p>QNOTQ という文字列は、<span class="math">Q → X → Q<sup>†</sup></span> とも読めます。</p>
+
+    <h2>Cycle</h2>
+    <p>トレースは巡回させても値が変わりません。閉じた循環の中で、Q は端から端へ回ります。</p>
+    <span class="math math-block">Tr(QXQ<sup>†</sup>) = Tr(XQ<sup>†</sup>Q)</span>
+
+    <h2>Cancellation</h2>
+    <p><span class="math">Q</span> がユニタリなら <span class="math">Q<sup>†</sup>Q = I</span> なので、</p>
+    <span class="math math-block">Tr(XQ<sup>†</sup>Q) = Tr(X)</span>
+    <p>量子 <span class="math">Q</span> は打ち消されて、見えなくなります。</p>
+
+    <h2>Change</h2>
+    <p>
+      残るのは <span class="math">X</span> です。ロゴで X が主役なのは、そのためです。
+      量子は目的ではありません。残したいのは変化、反転、そして前進です。
+    </p>
+
+    <h2>riverrun</h2>
+    <p>
+      James Joyce の <cite>Finnegans Wake</cite> は、最後の文が冒頭の “riverrun” へ戻っていく循環の本です。
+      終点が始点につながる構造は、QNOTQ の初期デザインでも「終わりと始まりをつなぐ Q」として扱われていました。
+    </p>
+    <p>
+      ロゴの左の Q は赤いタコに、右の Q は青い三日月になりました。その間を流れる線は、川であり、Q の尾でもあります。
+      右上の 4 光芒の星は、文字としては書かない <span class="math">†</span> を示しています。
+    </p>
+    <p>
+      <small>※ 色の重なりは量子重ね合わせの視覚的メタファーであり、量子状態の厳密な図示ではありません。</small>
+    </p>
+    <p><a href="/toys/trace-cycle/">Toy: Tr(QXQ†) を実際に回してみる →</a></p>
+  </div>
+</BaseLayout>

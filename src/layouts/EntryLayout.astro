@@ -1,0 +1,163 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import Tag from '../components/Tag.astro';
+import { SECTIONS, STATUS_NOTE, entryUrl, formatDate, ogUrl, typeLabel, type Entry } from '../lib/content';
+import { SITE } from '../lib/site';
+
+export interface Props {
+  entry: Entry;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const section = SECTIONS[entry.collection];
+const url = new URL(entryUrl(entry), Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': d.type.includes('book') ? 'Book' : entry.collection === 'essays' ? 'BlogPosting' : 'CreativeWork',
+  headline: d.title,
+  name: d.title,
+  description: d.description,
+  url,
+  image: new URL(ogUrl(entry), Astro.site).href,
+  inLanguage: d.language,
+  datePublished: d.published.toISOString(),
+  dateModified: (d.updated ?? d.published).toISOString(),
+  keywords: d.tags.join(', '),
+  creativeWorkStatus: d.status,
+  author: { '@type': 'Person', name: SITE.author.name, alternateName: SITE.author.handle, url: SITE.author.github },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  ...(d.github ? { codeRepository: d.github } : {}),
+};
+
+const links = [
+  d.github && { href: d.github, label: 'GitHub' },
+  d.pdf && { href: d.pdf, label: 'PDF' },
+  d.url && { href: d.url, label: 'Website' },
+  d.x && { href: d.x, label: 'X (originally posted)' },
+].filter(Boolean) as { href: string; label: string }[];
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  image={ogUrl(entry)}
+  type="article"
+  jsonLd={jsonLd}
+  lang={d.language}
+>
+  <article>
+    <header class="page-head entry-head">
+      <p class="eyebrow">
+        <a href={`/${entry.collection}/`}>{section.title}</a> / <span class="type">{typeLabel(entry)}</span>
+      </p>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.description}</p>
+      <dl class="facts">
+        <div>
+          <dt>Author</dt>
+          <dd>{d.author}</dd>
+        </div>
+        <div>
+          <dt>Published</dt>
+          <dd><time datetime={d.published.toISOString()}>{formatDate(d.published)}</time></dd>
+        </div>
+        {
+          d.updated && (
+            <div>
+              <dt>Updated</dt>
+              <dd>
+                <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time>
+              </dd>
+            </div>
+          )
+        }
+        <div>
+          <dt>Status</dt>
+          <dd><StatusBadge status={d.status} /> <span class="note">{STATUS_NOTE[d.status]}</span></dd>
+        </div>
+      </dl>
+      {
+        links.length > 0 && (
+          <ul class="links">
+            {links.map((l) => (
+              <li>
+                <a href={l.href}>{l.label} →</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    <footer class="entry-foot">
+      {d.tags.length > 0 && <p class="tags">{d.tags.map((t) => <Tag name={t} />)}</p>}
+      <p class="living">
+        This is a living document. 公開しながら直していきます。誤りや感想は
+        {d.github ? <a href={`${d.github}/issues`}>GitHub Issues</a> : <a href={SITE.author.github}>GitHub</a>}
+        へどうぞ。
+      </p>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .entry-head .eyebrow a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .type {
+    color: var(--qnotq-blue);
+  }
+  .lead {
+    font-size: 1.15rem;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 1.75rem 0 0;
+    font-size: 0.875rem;
+  }
+  .facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .facts dd {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .note {
+    color: var(--text-faint);
+    margin-left: 0.25rem;
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .entry-foot {
+    max-width: var(--measure);
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--text-faint);
+    font-size: 0.875rem;
+  }
+  .tags {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+</style>

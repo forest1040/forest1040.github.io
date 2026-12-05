@@ -1,0 +1,84 @@
+---
+import { entryUrl, formatDate, typeLabel, type Entry } from '../lib/content';
+import StatusBadge from './StatusBadge.astro';
+import Tag from './Tag.astro';
+
+export interface Props {
+  entry: Entry;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+---
+
+<article class="card">
+  <div class="meta">
+    <span class="eyebrow type">{typeLabel(entry)}</span>
+    <StatusBadge status={d.status} />
+  </div>
+  <h3><a href={entryUrl(entry)}>{d.title}</a></h3>
+  <p class="desc">{d.description}</p>
+  <div class="foot">
+    <time datetime={d.published.toISOString()}>{formatDate(d.updated ?? d.published)}</time>
+    <span class="tags">{d.tags.slice(0, 3).map((t) => <Tag name={t} />)}</span>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.25rem 1.25rem 1rem;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    transition: border-color 0.15s ease;
+  }
+  .card:hover {
+    border-color: #3a4180;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .type {
+    color: var(--qnotq-blue);
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  /* whole card clickable */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .desc {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.925rem;
+    line-height: 1.65;
+    flex: 1;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-faint);
+  }
+  .tags {
+    display: flex;
+    gap: 0.5rem;
+  }
+</style>

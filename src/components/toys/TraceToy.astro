@@ -1,0 +1,107 @@
+---
+// Tiny interactive demo: random unitary Q and random X, then compare traces.
+---
+
+<div class="trace-toy">
+  <button type="button" data-spin>Q をランダムに回す</button>
+  <table>
+    <tbody>
+      <tr><th scope="row">Tr(QXQ†)</th><td data-out="qxq">—</td></tr>
+      <tr><th scope="row">Tr(XQ†Q)</th><td data-out="xqq">—</td></tr>
+      <tr><th scope="row">Tr(X)</th><td data-out="x">—</td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>今回の Q と X</summary>
+    <pre data-out="mats"></pre>
+  </details>
+  <p class="hint">X は固定、Q だけを毎回ランダムなユニタリに取り替えます。3 つの値は（浮動小数点誤差を除いて）常に一致します。</p>
+</div>
+
+<script>
+  type C = [number, number];
+  type M = C[][];
+  const add = (a: C, b: C): C => [a[0] + b[0], a[1] + b[1]];
+  const mul = (a: C, b: C): C => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+  const conj = (a: C): C => [a[0], -a[1]];
+  const mm = (A: M, B: M): M =>
+    A.map((row, i) => B[0].map((_, j) => row.reduce<C>((s, _a, k) => add(s, mul(A[i][k], B[k][j])), [0, 0])));
+  const dag = (A: M): M => A[0].map((_, j) => A.map((row) => conj(row[j])));
+  const tr = (A: M): C => A.reduce<C>((s, row, i) => add(s, row[i]), [0, 0]);
+  const fmt = (z: C) => `${z[0].toFixed(6)} ${z[1] < 0 ? '−' : '+'} ${Math.abs(z[1]).toFixed(6)}i`;
+  const fmtM = (A: M) => A.map((r) => r.map((z) => fmt(z).padStart(24)).join('  ')).join('\n');
+
+  // Random U(2): e^{iφ} [[a, -b*], [b, a*]] with |a|²+|b|²=1
+  function randomUnitary(): M {
+    const g = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+    const v = [g(), g(), g(), g()];
+    const n = Math.hypot(...v);
+    const a: C = [v[0] / n, v[1] / n];
+    const b: C = [v[2] / n, v[3] / n];
+    const t = 2 * Math.PI * Math.random();
+    const ph: C = [Math.cos(t), Math.sin(t)];
+    return [
+      [mul(ph, a), mul(ph, mul([-1, 0], conj(b)))],
+      [mul(ph, b), mul(ph, conj(a))],
+    ];
+  }
+
+  const X: M = [
+    [[0.3, 0.1], [1.0, -0.4]],
+    [[0.2, 0.7], [-0.5, 0.25]],
+  ];
+
+  for (const root of document.querySelectorAll<HTMLElement>('.trace-toy')) {
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const spin = () => {
+      const Q = randomUnitary();
+      out('qxq').textContent = fmt(tr(mm(mm(Q, X), dag(Q))));
+      out('xqq').textContent = fmt(tr(mm(X, mm(dag(Q), Q))));
+      out('x').textContent = fmt(tr(X));
+      out('mats').textContent = `Q =\n${fmtM(Q)}\n\nX =\n${fmtM(X)}`;
+    };
+    root.querySelector('[data-spin]')!.addEventListener('click', spin);
+    spin();
+  }
+</script>
+
+<style>
+  .trace-toy {
+    margin: 2rem 0;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-raised);
+  }
+  button {
+    font: inherit;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--qnotq-violet);
+    border-radius: 6px;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--qnotq-violet);
+  }
+  table {
+    margin: 1rem 0;
+  }
+  th {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+  td {
+    font-family: var(--font-mono);
+  }
+  pre {
+    font-size: 0.8rem;
+  }
+  .hint {
+    font-size: 0.875rem;
+    color: var(--text-faint);
+    margin: 0;
+  }
+</style>

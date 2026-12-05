@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { getAll, getSection } from '../lib/content';
+import { SITE } from '../lib/site';
+
+const all = await getAll();
+const featured = all.filter((e) => e.data.featured);
+const featuredIds = new Set(featured.map((e) => `${e.collection}/${e.id}`));
+const recent = all.filter((e) => !featuredIds.has(`${e.collection}/${e.id}`)).slice(0, 6);
+const counts = {
+  works: (await getSection('works')).length,
+  essays: (await getSection('essays')).length,
+  toys: (await getSection('toys')).length,
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  inLanguage: ['ja', 'en'],
+  author: { '@type': 'Person', name: SITE.author.name, alternateName: SITE.author.handle, url: SITE.author.github },
+};
+---
+
+<BaseLayout jsonLd={jsonLd}>
+  <section class="hero">
+    <img class="mark" src="/logo/qnotq-mark.png" alt="QNOTQ mark: red octopus Q, violet X, blue Q with a star" width="1184" height="568" />
+    <div class="copy">
+      <h1>{SITE.name}</h1>
+      <p class="tagline">{SITE.tagline}</p>
+      <p class="sub">Notes, experiments, books,<br />essays, and questionable ideas.</p>
+      <p class="by">by <a href="/about/#forest1040">{SITE.author.handle}</a></p>
+    </div>
+  </section>
+
+  {
+    featured.length > 0 && (
+      <section aria-labelledby="featured">
+        <h2 id="featured" class="eyebrow section-title">Featured</h2>
+        <div class="grid">
+          {featured.map((e) => (
+            <WorkCard entry={e} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    recent.length > 0 && (
+      <section aria-labelledby="recent">
+        <h2 id="recent" class="eyebrow section-title">Recently</h2>
+        <div class="grid">
+          {recent.map((e) => (
+            <WorkCard entry={e} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="sections" aria-label="Sections">
+    <a href="/works/"><span class="eyebrow">Works · {counts.works}</span><strong>Books, labs, notes, guides</strong></a>
+    <a href="/essays/"><span class="eyebrow">Essays · {counts.essays}</span><strong>Essays, satire, jokes</strong></a>
+    <a href="/toys/"><span class="eyebrow">Toys · {counts.toys}</span><strong>Hacks, demos, odd experiments</strong></a>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5rem;
+    padding: 4.5rem 0 4rem;
+  }
+  .mark {
+    width: 100%;
+    max-width: 30rem;
+    justify-self: center;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin: 0;
+    letter-spacing: 0.02em;
+  }
+  .tagline {
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    margin: 0.25rem 0 1.25rem;
+    color: var(--text);
+  }
+  .sub {
+    color: var(--text-muted);
+    margin: 0 0 1rem;
+  }
+  .by {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--text-faint);
+    margin: 0;
+  }
+  section + section {
+    margin-top: 3.5rem;
+  }
+  .section-title {
+    margin: 0 0 1rem;
+    font-weight: 400;
+  }
+  .sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .sections a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .sections a:hover {
+    background: var(--bg-raised);
+  }
+  .sections strong {
+    font-weight: 500;
+  }
+  @media (max-width: 720px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding-top: 3rem;
+      gap: 1.5rem;
+    }
+    .mark {
+      max-width: 18rem;
+    }
+  }
+</style>
