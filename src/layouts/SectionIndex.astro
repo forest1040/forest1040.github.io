@@ -1,7 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { SECTIONS, TYPE_LABEL, getSection, type Entry, type Section } from '../lib/content';
+import { SECTIONS, SERIES, TYPE_LABEL, getSection, tabKeys, type Entry, type Section } from '../lib/content';
 
 export interface Props {
   section: Section;
@@ -17,8 +17,10 @@ const entries = [...(await getSection(section)), ...also].sort(byDate);
 // Type tabs (only when the section mixes several types, i.e. Works).
 const ORDER = ['book', 'lab', 'note', 'guide', 'slides', 'essay', 'toy'];
 const counts = new Map<string, number>();
-for (const e of entries) for (const t of e.data.type) counts.set(t, (counts.get(t) ?? 0) + 1);
-const tabs = ORDER.filter((t) => counts.has(t)).map((t) => ({ id: t, label: TYPE_LABEL[t] ?? t, count: counts.get(t)! }));
+for (const e of entries) for (const t of tabKeys(e)) counts.set(t, (counts.get(t) ?? 0) + 1);
+const tabs = [...ORDER, ...Object.keys(SERIES)]
+  .filter((t) => counts.has(t))
+  .map((t) => ({ id: t, label: TYPE_LABEL[t] ?? SERIES[t] ?? t, count: counts.get(t)! }));
 const showTabs = tabs.length > 1;
 ---
 

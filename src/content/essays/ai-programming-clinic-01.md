@@ -1,8 +1,9 @@
 ---
-title: "AIプログラミング診療所 第一話　コードが読めない"
+title: "AI診断室 第一話　コードが読めない"
 description: >
   「先生、コードが読めないんです」。AIが一日に何千行も書く時代のテックリードと、ドローンを飛ばす医師と、ロックで全部を判断する看護師の話。
 type: "essay"
+series: "ai-shindanshitsu"
 published: 2026-12-06
 status: "stable"
 featured: false

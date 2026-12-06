@@ -1,5 +1,5 @@
 ---
-import { entryUrl, formatDate, typeLabel, type Entry } from '../lib/content';
+import { entryUrl, formatDate, tabKeys, typeLabel, type Entry } from '../lib/content';
 import StatusBadge from './StatusBadge.astro';
 import Tag from './Tag.astro';
 
@@ -10,7 +10,7 @@ const { entry } = Astro.props;
 const d = entry.data;
 ---
 
-<article class="card" data-types={d.type.join(" ")}>
+<article class="card" data-types={tabKeys(entry).join(" ")}>
   <div class="meta">
     <span class="eyebrow type">{typeLabel(entry)}</span>
     <StatusBadge status={d.status} />

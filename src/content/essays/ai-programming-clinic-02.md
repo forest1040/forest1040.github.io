@@ -3,6 +3,7 @@ title: "AI診断室 第二話　FDEの悪夢"
 description: >
   「先生、会社に帰れないんです」。三社分のノートPCを抱えた Forward Deployed Engineer と、ドローンを直させたい医師と、Motörhead の看護師の話。
 type: "essay"
+series: "ai-shindanshitsu"
 published: 2026-12-06
 status: "stable"
 featured: false

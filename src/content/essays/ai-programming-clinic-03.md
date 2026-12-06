@@ -3,6 +3,7 @@ title: "AI診断室 第三話　SES面談の達人"
 description: >
   「先生、面談に落ちるんです」。AI と百八十七問の想定問答を作った SES エンジニアと、面談を受けたことのない医師と、Ramones の看護師の話。『面接の達人』へのオマージュ。
 type: "essay"
+series: "ai-shindanshitsu"
 published: 2026-12-06
 status: "stable"
 featured: false

@@ -3,6 +3,7 @@ title: "AI診断室 第四話　デスマーチ"
 description: >
   「先生、眠れないんです」。AI で生産性が三倍になるはずだった基幹システム刷新のプロジェクトマネージャと、赤いガントチャートを褒める医師と、IRON MAIDEN の看護師の話。
 type: "essay"
+series: "ai-shindanshitsu"
 published: 2026-12-06
 status: "stable"
 featured: false
