@@ -16,7 +16,7 @@ github: "https://github.com/forest1040/oqtopus-openqarp"
 ---
 
 [OpenQARP](https://github.com/OpenQARP/openqarp) / Qiskit で書いた回路を、[oqtopus-client](https://github.com/oqtopus-team/oqtopus-client) 経由で
-[OQTOPUS](/works/oqtopus/) Cloud に送信し、測定分布と期待値を取得するアダプタです。
+[OQTOPUS](/labs/oqtopus/) Cloud に送信し、測定分布と期待値を取得するアダプタです。
 
 - Qiskit V2 primitives の `BaseSamplerV2` / `BaseEstimatorV2` に対応
 - 回路はパラメータを束縛してから OpenQASM 3 へシリアライズする。トランスパイル、ゲート分解、ルーティング、配置はすべてサーバ側に任せる

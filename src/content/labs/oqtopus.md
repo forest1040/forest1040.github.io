@@ -5,7 +5,7 @@ description: >
 type: "lab"
 published: 2025-03-24
 status: "stable"
-featured: false
+featured: 1
 tags:
   - quantum
   - cloud
@@ -41,7 +41,7 @@ QNOTQ のロゴのタコとのつながりは [The Cycle](/about/the-cycle/#octo
 
 ## 関連する Works
 
-- [OpenQARP / OQTOPUS Cloud アダプタ](/works/oqtopus-openqarp/): OpenQARP / Qiskit V2 から OQTOPUS Cloud を使う
+- [OpenQARP / OQTOPUS Cloud アダプタ](/labs/oqtopus-openqarp/): OpenQARP / Qiskit V2 から OQTOPUS Cloud を使う
 - [量子コンピュータとは？（講演スライド）](/works/quantum-computing-intro-slides/): OQTOPUS のシステム構成を一般向けに解説
 
 ## 関連ニュース

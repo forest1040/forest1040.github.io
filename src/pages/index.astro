@@ -1,14 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { SECTIONS, entryUrl, featuredRank, formatDate, getAll, typeLabel } from '../lib/content';
+import { SECTIONS, entryUrl, featuredRank, formatDate, getAll, getSection, typeLabel } from '../lib/content';
 import { SITE } from '../lib/site';
 
 const all = await getAll();
-const featured = all
-  .filter((e) => featuredRank(e) !== Infinity)
-  .sort((a, b) => featuredRank(a) - featuredRank(b))
-  .slice(0, 3);
+// Books and Labs are the site's flagship sections: show them first.
+const byRank = (a: (typeof all)[number], b: (typeof all)[number]) => featuredRank(a) - featuredRank(b);
+const books = (await getSection('books')).sort(byRank).slice(0, 3);
+const labs = (await getSection('labs')).sort(byRank).slice(0, 3);
 const recent = all.slice(0, 6); // getAll() is sorted by updated ?? published, newest first
 
 const areas = [
@@ -24,7 +24,7 @@ const areas = [
     name: 'Quantum Software & Systems',
     text: '量子コンピュータを「実験室の装置」から「コンピュータシステム」へ。クラウド、スケジューリング、運用。',
     links: [
-      ['OQTOPUS', '/works/oqtopus/'],
+      ['OQTOPUS', '/labs/oqtopus/'],
       ['Quantum Multiprogramming', '/works/quantum-multiprogramming/'],
     ],
   },
@@ -41,7 +41,7 @@ const areas = [
     text: 'ローカル LLM 推論の理論と実装。手元の Mac で巨大 MoE を回す。',
     links: [
       ['Local LLM Inference Lab', '/books/local-llm-inference-lab/'],
-      ['ds4 Metal hacks', '/works/ds4-metal/'],
+      ['ds4 Metal hacks', '/labs/ds4-metal/'],
     ],
   },
 ];
@@ -85,24 +85,36 @@ const jsonLd = {
       <p class="ja">量子計算・システム・ソフトウェアを、作りながら考える個人的な研究部屋。</p>
       <p class="cta">
         <a class="btn primary" href="/books/">Books</a>
-        <a class="btn primary" href="/works/">Works</a>
+        <a class="btn primary" href="/labs/">Labs</a>
+        <a class="btn" href="/works/">Works</a>
         <a class="btn" href={SITE.author.github} rel="me noopener">GitHub ↗</a>
       </p>
     </div>
   </section>
 
-  <!-- 02 / Featured -->
-  <section aria-labelledby="featured">
+  <!-- 02 / Books -->
+  <section aria-labelledby="books">
     <div class="section-head">
-      <h2 id="featured" class="eyebrow">Featured</h2>
-      <a href="/books/" class="more">View all books &amp; works →</a>
+      <h2 id="books" class="eyebrow">Books</h2>
+      <a href="/books/" class="more">All books →</a>
     </div>
     <div class="grid featured">
-      {featured.map((e) => <WorkCard entry={e} />)}
+      {books.map((e) => <WorkCard entry={e} />)}
     </div>
   </section>
 
-  <!-- 03 / Recent updates -->
+  <!-- 03 / Labs -->
+  <section aria-labelledby="labs">
+    <div class="section-head">
+      <h2 id="labs" class="eyebrow">Labs</h2>
+      <a href="/labs/" class="more">All labs →</a>
+    </div>
+    <div class="grid featured">
+      {labs.map((e) => <WorkCard entry={e} />)}
+    </div>
+  </section>
+
+  <!-- 04 / Recent updates -->
   <section aria-labelledby="recent">
     <div class="section-head">
       <h2 id="recent" class="eyebrow">Recent updates</h2>
@@ -127,7 +139,7 @@ const jsonLd = {
     </ol>
   </section>
 
-  <!-- 04 / Research areas -->
+  <!-- 05 / Research areas -->
   <section aria-labelledby="areas">
     <div class="section-head">
       <h2 id="areas" class="eyebrow">Research areas</h2>
@@ -150,7 +162,7 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- 05 / Open lab -->
+  <!-- 06 / Open lab -->
   <section class="open-lab" aria-labelledby="open-lab">
     <h2 id="open-lab" class="eyebrow">Open lab · Perpetual beta</h2>
     <ol>
@@ -166,7 +178,7 @@ const jsonLd = {
     </p>
   </section>
 
-  <!-- 06 / About -->
+  <!-- 07 / About -->
   <section class="about" aria-labelledby="about-head">
     <h2 id="about-head" class="eyebrow">About</h2>
     <p>

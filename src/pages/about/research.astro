@@ -6,7 +6,7 @@ import { SITE } from '../../lib/site';
 
 // Software: researchmap "Works" (URLs taken from the entry text), with display names and notes.
 const SOFTWARE_META: Record<string, { name: string; note: string; url?: string }> = {
-  oqtopus: { name: 'OQTOPUS', note: '量子コンピュータ・クラウド向け OSS ソフトウェアスタック（開発メンバー）', url: '/works/oqtopus/' },
+  oqtopus: { name: 'OQTOPUS', note: '量子コンピュータ・クラウド向け OSS ソフトウェアスタック（開発メンバー）', url: '/labs/oqtopus/' },
   qulacs: { name: 'Qulacs', note: '高速な量子回路シミュレータ' },
   scaluq: { name: 'Scaluq', note: 'Qulacs の後継となる量子回路シミュレータ。2026 年 11〜12 月に機能追加・高速化の PR 9 件がマージ' },
   'scikit-qulacs': { name: 'scikit-qulacs', note: 'Qulacs ベースの量子機械学習ライブラリ' },
@@ -17,7 +17,7 @@ const SOFTWARE_EXTRA: Record<string, { href: string; label: string }[]> = {
     { href: 'https://github.com/qulacs/scaluq/pulls?q=is%3Apr+author%3Aforest1040+is%3Amerged', label: 'マージ済み PR' },
     { href: '/works/scaluq-apple-gpu/', label: 'Apple GPU 調査' },
   ],
-  oqtopus: [{ href: '/works/oqtopus-openqarp/', label: 'OpenQARP アダプタ' }],
+  oqtopus: [{ href: '/labs/oqtopus-openqarp/', label: 'OpenQARP アダプタ' }],
 };
 const software = rm.works.map((w) => {
   const key = w.title.toLowerCase();

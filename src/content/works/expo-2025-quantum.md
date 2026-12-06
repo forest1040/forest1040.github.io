@@ -27,5 +27,5 @@ url: "https://zenn.dev/forest1040/articles/8098ffe897b50c"
 - 苦労話: LED 制御は排他ロック必須（同時命令でラズパイがハングする）、配線の向きを間違えると LED が壊れる（付箋だらけ）、会場ネットワークは不安定で最後はモバイル Wi-Fi、RDP を切ると配信が止まる
 - 「量子が光った！」「本当に研究所の装置が動いてるの？」
 
-関連: [エンタングル・モーメント](https://qiqb.osaka-u.ac.jp/entangle-moment)（QIQB）、講演スライド [量子コンピュータとは？](/works/quantum-computing-intro-slides/)（ゲーミング量子コンピュータ）、[OQTOPUS](/works/oqtopus/)。
+関連: [エンタングル・モーメント](https://qiqb.osaka-u.ac.jp/entangle-moment)（QIQB）、講演スライド [量子コンピュータとは？](/works/quantum-computing-intro-slides/)（ゲーミング量子コンピュータ）、[OQTOPUS](/labs/oqtopus/)。
 次の展示は東京都現代美術館の[ミッション∞インフィニティ｜宇宙＋量子＋芸術](https://www.mot-art-museum.jp/exhibitions/mission-infinity/)でした。

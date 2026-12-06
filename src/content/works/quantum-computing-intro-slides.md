@@ -28,4 +28,4 @@ pdf: "/files/slides/quantum_computing.pdf"
 4. **オープンソース量子システム OQTOPUS**: フロントエンド、サーバレスのクラウド層、バックエンド（スケジューリング、トランスパイラ、波形生成）、制御装置、キャリブレーションと QDash
 5. **叡デモ**: 理研の実機で QSCI 法を使って水素分子の基底エネルギーを計算
 
-関連: [OQTOPUS](/works/oqtopus/)、[Research](/about/research/)
+関連: [OQTOPUS](/labs/oqtopus/)、[Research](/about/research/)

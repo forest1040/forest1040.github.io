@@ -38,6 +38,7 @@ const collection = (dir: string) =>
 
 export const collections = {
   books: collection('books'),
+  labs: collection('labs'),
   works: collection('works'),
   essays: collection('essays'),
   toys: collection('toys'),

@@ -36,4 +36,4 @@ uv run book/examples/ds4_memory.py
 
 解説書とコードは CC BY 4.0 で提供しています。
 
-ds4 の Metal 実装をさらに改造している話は [ds4 Metal hacks](/works/ds4-metal/) にまとめています。
+ds4 の Metal 実装をさらに改造している話は [ds4 Metal hacks](/labs/ds4-metal/) にまとめています。
