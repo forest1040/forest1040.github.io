@@ -2,7 +2,7 @@
 title: "Google Verifiable QCC 技術ガイド"
 description: >
   KickMix の 3 課題を理解する。invsqrt・dqi・dfthcsos の数学的背景と回路最適化。
-type: "guide"
+type: ["book", "guide"]
 published: 2026-11-08
 updated: 2026-12-05
 status: "beta"

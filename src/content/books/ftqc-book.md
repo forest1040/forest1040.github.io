@@ -41,4 +41,4 @@ uv run --locked pytest -q tests
 uv run --locked python examples/ch25_d3_benchmark.py
 ```
 
-[FTQC Vendor Guide](/works/ftqc-vendor-guide/) がハードウェアの側から FTQC を眺めるのに対して、こちらは自分で作って確かめる側の本です。
+[FTQC Vendor Guide](/books/ftqc-vendor-guide/) がハードウェアの側から FTQC を眺めるのに対して、こちらは自分で作って確かめる側の本です。
