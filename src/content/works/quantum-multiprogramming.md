@@ -108,6 +108,7 @@ CPU が I/O 待ちで遊んでいる間に、別のプログラムを走らせ�
 - 森俊夫, 中田秀基, 束野仁政, 桝本尚之, 宮永崇史, 宮地孝輔「量子マルチプログラミングによる量子計算機スループットの最適化」第 200 回 HPC 研究発表会（SWoPP2025）, 2025-08-04
 - 内田諒, 松本慧大, 桝本尚之, 宮地孝輔ほか「量子クラウドの待ち時間短縮：量子古典ハイブリッド実行と量子マルチプログラミング」第 198 回 HPC・第 14 回量子ソフトウェア合同研究発表会, 2025-03-18
 - Forbes JAPAN: [量子コンピュータの待ち時間を解消する新技術で処理量が3倍超に](https://forbesjapan.com/articles/detail/99316)（2026-06）
+- マイナビニュース TECH+: [阪大など、量子コンピュータの利用待ち時間を減らす新機能を開発](https://news.mynavi.jp/techplus/article/20260615-4581444/)（2026-06-15）
 - 実装: [oqtopus-client](https://github.com/oqtopus-team/oqtopus-client)（`multi_manual`）、[oqtopus-engine](https://github.com/oqtopus-team/oqtopus-engine)、[oqtopus-cloud](https://github.com/oqtopus-team/oqtopus-cloud)
 - 講演スライド: [量子コンピュータとは？](/works/quantum-computing-intro-slides/)（スライド 34〜35）
 
