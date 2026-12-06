@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../lib/site';
+import { SITE, v } from '../lib/site';
 
 export interface Props {
   title?: string;
@@ -24,7 +24,7 @@ const {
 
 const fullTitle = fullTitleProp ?? (title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const imageUrl = new URL(image, Astro.site);
+const imageUrl = new URL(v(image), Astro.site);
 ---
 
 <title>{fullTitle}</title>
