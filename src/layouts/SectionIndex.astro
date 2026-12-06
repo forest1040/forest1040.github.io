@@ -96,8 +96,8 @@ const showTabs = tabs.length > 1;
     color: var(--text-faint);
     margin-left: 0.2rem;
   }
-  [data-tab-panel] [hidden] {
-    display: none;
+  [data-tab-panel] :global([hidden]) {
+    display: none !important;
   }
   .empty {
     color: var(--text-muted);
