@@ -1,0 +1,108 @@
+---
+// One achievement line: date · title (linked if a source exists) · authors · venue
+export interface Props {
+  title: string;
+  date?: string;
+  url?: string;
+  authors?: string[];
+  venue?: string;
+  note?: string;
+}
+const { title, date, url, authors, venue, note } = Astro.props;
+
+const isMe = (n: string) => /Toshio Mori|森\s*俊夫/.test(n);
+function authorLine(list: string[] = [], max = 4) {
+  if (list.length === 0) return [];
+  const me = list.findIndex(isMe);
+  const shown: (string | null)[] = list.slice(0, max);
+  if (me >= max) shown.push(null, list[me]); // null = "…"
+  const more = list.length > shown.filter(Boolean).length;
+  return [...shown, ...(more ? [null] : [])];
+}
+const names = authorLine(authors);
+const host = url && /^https?:/.test(url) ? new URL(url).hostname.replace(/^www\./, '') : undefined;
+const venueText = venue ?? (url?.includes('arxiv') ? 'arXiv' : undefined);
+const dateText = date?.slice(0, 7);
+---
+
+<li class="pub">
+  {dateText && <time class="date" datetime={date}>{dateText}</time>}
+  <div class="body">
+    <span class="title">
+      {url ? <a href={url} rel={/^https?:/.test(url) ? "noopener" : undefined}>{title}</a> : title}
+    </span>
+    {
+      names.length > 0 && (
+        <span class="authors">
+          {names.map((n, i) => (
+            <>
+              {i > 0 && ', '}
+              {n === null ? '…' : isMe(n) ? <strong>{n}</strong> : n}
+            </>
+          ))}
+        </span>
+      )
+    }
+    {
+      (venueText || note || (url && !venueText)) && (
+        <span class="venue">
+          {venueText && <em>{venueText}</em>}
+          {note && <span> {note}</span>}
+          {!venueText && host && <span class="host">{host}</span>}
+        </span>
+      )
+    }
+  </div>
+</li>
+
+<style>
+  .pub {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--line);
+    list-style: none;
+  }
+  .date {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    padding-top: 0.2rem;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .title {
+    line-height: 1.55;
+  }
+  .title a {
+    color: var(--text);
+    text-decoration-color: var(--qnotq-blue);
+  }
+  .title a:hover {
+    color: var(--link);
+  }
+  .authors,
+  .venue {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .authors strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .host {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-faint);
+  }
+  @media (max-width: 560px) {
+    .pub {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>

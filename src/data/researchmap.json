@@ -1,0 +1,647 @@
+{
+  "fetched": "2026-12-06T06:21:53.416Z",
+  "profile": "https://researchmap.jp/forest1040",
+  "awards": [
+    {
+      "title": "Continental Quantum City Prize Asia: Osaka, Japan “Osaka Quantum Discovery” By Center for Quantum Information and Quantum Biology (QIQB), University of Osaka",
+      "date": "2026-02",
+      "venue": "QIQB",
+      "url": "https://worldquantumday.org/quantum-city-prize-2025",
+      "source": "https://researchmap.jp/forest1040/awards/52289098"
+    },
+    {
+      "title": "第53回 日本産業技術大賞 内閣総理大臣賞",
+      "date": "2024-03",
+      "venue": "日刊工業新聞社",
+      "source": "https://researchmap.jp/forest1040/awards/46981099"
+    },
+    {
+      "title": "大阪大学賞（国産量子コンピュータ開発チーム）",
+      "date": "2023-11",
+      "venue": "大阪大学",
+      "source": "https://researchmap.jp/forest1040/awards/50060236"
+    }
+  ],
+  "published_papers": [
+    {
+      "title": "A Practical Open-Source Software Stack for a Cloud-Based Quantum Computing System",
+      "date": "2025-07-31",
+      "authors": [
+        "Norihiro Kakuko",
+        "Shun Gokita",
+        "Naoyuki Masumoto",
+        "Keita Matsumoto",
+        "Kosuke Miyaji",
+        "Takafumi Miyanaga",
+        "Toshio Mori",
+        "Haruki Nakayama",
+        "Keita Sasada",
+        "Yasuhito Takamiya",
+        "Satoyuki Tsukano",
+        "Ryo Uchida",
+        "Masaomi Yamaguchi"
+      ],
+      "url": "http://arxiv.org/abs/2507.23165v1",
+      "source": "https://researchmap.jp/forest1040/published_papers/50779970"
+    },
+    {
+      "title": "Integrating Classical and Quantum Software for Enhanced Simulation of Realistic Chemical Systems",
+      "date": "2025-06-23",
+      "authors": [
+        "Tomoya Shiota",
+        "Klaas Gunst",
+        "Toshio Mori",
+        "Toru Shiozaki",
+        "Wataru Mizukami"
+      ],
+      "url": "http://arxiv.org/abs/2506.18877v1",
+      "source": "https://researchmap.jp/forest1040/published_papers/51079671"
+    },
+    {
+      "title": "Quantum circuit unoptimization",
+      "date": "2025-05-12",
+      "venue": "Physical Review Research",
+      "authors": [
+        "Yusei Mori",
+        "Hideaki Hakoshima",
+        "Kyohei Sudo",
+        "Toshio Mori",
+        "Kosuke Mitarai",
+        "Keisuke Fujii"
+      ],
+      "url": "https://doi.org/10.1103/physrevresearch.7.023139",
+      "source": "https://researchmap.jp/forest1040/published_papers/50186429"
+    },
+    {
+      "title": "Auxiliary-field quantum Monte Carlo method with quantum selected configuration interaction",
+      "date": "2025-02",
+      "authors": [
+        "Yuichiro Yoshida",
+        "Luca Erhar",
+        "Takuma Murokoshi",
+        "Rika Nakagawa",
+        "Chihiro Mori",
+        "Takafumi Miyanaga",
+        "Toshio Mori",
+        "Wataru Mizukami"
+      ],
+      "url": "https://arxiv.org/abs/2502.21081",
+      "source": "https://researchmap.jp/forest1040/published_papers/49296430"
+    },
+    {
+      "title": "Taming Multi-Domain, -Fidelity Data: Towards Foundation Models for Atomistic Scale Simulations",
+      "date": "2024-12",
+      "authors": [
+        "Tomoya Shiota",
+        "Kenji Ishihara",
+        "Tuan Minh Do",
+        "Toshio Mori",
+        "Wataru Mizukami"
+      ],
+      "url": "https://arxiv.org/abs/2412.13088",
+      "source": "https://researchmap.jp/forest1040/published_papers/49223236"
+    },
+    {
+      "title": "Current numbers of qubits and their uses",
+      "date": "2024-05-31",
+      "venue": "Nature Reviews Physics",
+      "authors": [
+        "Tsubasa Ichikawa",
+        "Hideaki Hakoshima",
+        "Koji Inui",
+        "Kosuke Ito",
+        "Ryo Matsuda",
+        "Kosuke Mitarai",
+        "Koichi Miyamoto",
+        "Wataru Mizukami",
+        "Kaoru Mizuta",
+        "Toshio Mori",
+        "Yuichiro Nakano",
+        "Akimoto Nakayama",
+        "Ken N. Okada",
+        "Takanori Sugimoto",
+        "Souichi Takahira",
+        "Nayuta Takemori",
+        "Satoyuki Tsukano",
+        "Hiroshi Ueda",
+        "Ryo Watanabe",
+        "Yuichiro Yoshida",
+        "Keisuke Fujii"
+      ],
+      "url": "https://doi.org/10.1038/s42254-024-00725-0",
+      "source": "https://researchmap.jp/forest1040/published_papers/46981150"
+    },
+    {
+      "title": "Prototype of a Batched Quantum Circuit Simulator for the Vector Engine",
+      "date": "2023-11-12",
+      "venue": "Proceedings of the SC '23 Workshops of The International Conference on High Performance Computing, Network, Storage, and Analysis",
+      "authors": [
+        "Keichi Takahashi",
+        "Toshio Mori",
+        "Hiroyuki Takizawa"
+      ],
+      "url": "https://doi.org/10.1145/3624062.3624226",
+      "source": "https://researchmap.jp/forest1040/published_papers/47126726"
+    },
+    {
+      "title": "Quantum Circuit Unoptimization",
+      "date": "2023-11",
+      "authors": [
+        "Yusei Mori",
+        "Hideaki Hakoshima",
+        "Kyohei Sudo",
+        "Toshio Mori",
+        "Kosuke Mitarai",
+        "Keisuke Fujii"
+      ],
+      "url": "https://doi.org/10.48550/arXiv.2311.03805",
+      "source": "https://researchmap.jp/forest1040/published_papers/46981125"
+    },
+    {
+      "title": "Linear and Kerr nonlinear compensators by continuous-variable photonic quantum computing for digital coherent transmission systems",
+      "date": "2023-07-02",
+      "venue": "2023 Opto-Electronics and Communications Conference (OECC)",
+      "authors": [
+        "Shohei Beppu",
+        "Kosuke Mitarai",
+        "Toshio Mori",
+        "Noboru Yoshikane",
+        "Kazuhiro Saito"
+      ],
+      "url": "https://doi.org/10.1109/oecc56963.2023.10209763",
+      "source": "https://researchmap.jp/forest1040/published_papers/50060220"
+    },
+    {
+      "title": "A comprehensive survey on quantum computer usage: How many qubits are employed for what purposes?",
+      "date": "2023-07",
+      "authors": [
+        "Tsubasa Ichikawa",
+        "Hideaki Hakoshima",
+        "Koji Inui",
+        "Kosuke Ito",
+        "Ryo Matsuda",
+        "Kosuke Mitarai",
+        "Koichi Miyamoto",
+        "Wataru Mizukami",
+        "Kaoru Mizuta",
+        "Toshio Mori",
+        "Yuichiro Nakano",
+        "Akimoto Nakayama",
+        "Ken N. Okada",
+        "Takanori Sugimoto",
+        "Souichi Takahira",
+        "Nayuta Takemori",
+        "Satoyuki Tsukano",
+        "Hiroshi Ueda",
+        "Ryo Watanabe",
+        "Yuichiro Yoshida",
+        "Keisuke Fujii"
+      ],
+      "url": "https://doi.org/10.48550/arXiv.2307.16130",
+      "source": "https://researchmap.jp/forest1040/published_papers/46981138"
+    },
+    {
+      "title": "MNISQ: A Large-Scale Quantum Circuit Dataset for Machine Learning on/for Quantum Computers in the NISQ era",
+      "date": "2023-06",
+      "authors": [
+        "Leonardo Placidi",
+        "Ryuichiro Hataya",
+        "Toshio Mori",
+        "Koki Aoyama",
+        "Hayata Morisaki",
+        "Kosuke Mitarai",
+        "Keisuke Fujii"
+      ],
+      "url": "https://doi.org/10.48550/arXiv.2306.16627",
+      "source": "https://researchmap.jp/forest1040/published_papers/46981142"
+    }
+  ],
+  "misc": [
+    {
+      "title": "大阪大学 量子・HPC連携基盤SEAFOODを運用開始",
+      "date": "2026-11",
+      "url": "https://www.d3c.osaka-u.ac.jp/2026/11/public-20281109/",
+      "source": "https://researchmap.jp/forest1040/misc/55572147"
+    },
+    {
+      "title": "量子サイエンスキャラバン2026「量子のふしぎをのぞいてみよう！」in Osaka",
+      "date": "2026-09",
+      "url": "https://www.riken.jp/pr/events/events/20260912_2/index.html",
+      "source": "https://researchmap.jp/forest1040/misc/55062713"
+    },
+    {
+      "title": "Qubitcore、大阪大学QIQB 「OQTOPUS」チームと共同研究を開始",
+      "date": "2026-09",
+      "url": "https://prtimes.jp/main/html/rd/p/000000012.000166227.html",
+      "source": "https://researchmap.jp/forest1040/misc/54799478"
+    },
+    {
+      "title": "万博レガシーイベント -量子コンピュータ-",
+      "date": "2026-08",
+      "url": "https://www.resona-expo.com/",
+      "source": "https://researchmap.jp/forest1040/misc/54780850"
+    },
+    {
+      "title": "要件定義なし・人材不足の量子クラウド開発、突破口を開いた公開1カ月前の合宿",
+      "date": "2026-06",
+      "venue": "日経エレクトロニクス",
+      "authors": [
+        "佐藤 雅哉"
+      ],
+      "source": "https://researchmap.jp/forest1040/misc/54480855"
+    },
+    {
+      "title": "量子コンピュータの待ち時間を解消する新技術で処理量が3倍超に",
+      "date": "2026-06",
+      "url": "https://forbesjapan.com/articles/detail/99316",
+      "source": "https://researchmap.jp/forest1040/misc/54323633"
+    },
+    {
+      "title": "＼世界初！量子コンピュータの「空きスペース」をフル活用／ 計算待ち時間を短縮する量子マルチプログラミングを開発",
+      "date": "2026-06",
+      "url": "https://resou.osaka-u.ac.jp/ja/research/2026/20260609_1",
+      "source": "https://researchmap.jp/forest1040/misc/54323630"
+    },
+    {
+      "title": "量子、ソフトが立役者に 国産機の開発支えた阪大QIQB",
+      "date": "2026-04",
+      "url": "https://www.nikkei.com/prime/tech-foresight/article/DGXZQOUC2774O0X20C26A4000000",
+      "source": "https://researchmap.jp/forest1040/misc/53489486"
+    },
+    {
+      "title": "量子コンピュータ「叡-Ⅱ」の運用開始 －144量子ビットチップによる量子コンピュータの実用化加速－",
+      "date": "2026-03",
+      "url": "https://www.riken.jp/pr/news/2026/20260326_1/index.html",
+      "source": "https://researchmap.jp/forest1040/misc/53109523"
+    },
+    {
+      "title": "「量子コンピュータを体験しよう／量子コンピュータアートの黎明」@東京現代美術館",
+      "date": "2026-02",
+      "url": "https://www.mot-art-museum.jp/events/2026/02/20260212173950/",
+      "source": "https://researchmap.jp/forest1040/misc/52285250"
+    },
+    {
+      "title": "「純国産」量子コンピュータの裏側お見せします！",
+      "date": "2026-02",
+      "url": "https://event.shoeisha.jp/devsumi/20260218/session/6475",
+      "source": "https://researchmap.jp/forest1040/misc/52285232"
+    },
+    {
+      "title": "「ミッション∞インフィニティ｜宇宙＋量子＋芸術」東京現代美術館に展示",
+      "date": "2026-01",
+      "url": "https://www.mot-art-museum.jp/exhibitions/mission-infinity/",
+      "source": "https://researchmap.jp/forest1040/misc/52285244"
+    },
+    {
+      "title": "むちゃぶり量子クラウド開発、要件定義なし・人材不足 突破口開いた合宿",
+      "date": "2026-01",
+      "authors": [
+        "日経クロステック"
+      ],
+      "url": "https://xtech.nikkei.com/atcl/nxt/column/18/03444/012000004/",
+      "source": "https://researchmap.jp/forest1040/misc/52169764"
+    },
+    {
+      "title": "イオントラップ量子ビットのクラウド接続を実現 ―クラウド経由で¹⁷¹Yb⁺イオンを用いた量子ゲート実行に成功―",
+      "date": "2025-12",
+      "url": "https://qiqb.osaka-u.ac.jp/newstopics/pr20251204",
+      "source": "https://researchmap.jp/forest1040/misc/51811461"
+    },
+    {
+      "title": "日本国際博覧会（大阪・関西万博）企画展「エンタングル・モーメント [量子・海・宇宙]×芸術」ブース出展",
+      "date": "2025-08",
+      "source": "https://researchmap.jp/forest1040/misc/51079630"
+    },
+    {
+      "title": "「純国産」量子コンピュータ、7月28日稼働！万博会場からクラウド接続し、来場者に新しい“量子体験”も予定！",
+      "date": "2025-07",
+      "url": "https://qiqb.osaka-u.ac.jp/newstopics/pr20250728",
+      "source": "https://researchmap.jp/forest1040/misc/51079606"
+    },
+    {
+      "title": "世界最大規模！量子コンピュータ・クラウドサービス向けの 基本ソフトウェア群をオープンソースとして公開・運用開始",
+      "date": "2025-03",
+      "url": "https://resou.osaka-u.ac.jp/ja/research/2025/20250324_1",
+      "source": "https://researchmap.jp/forest1040/misc/49637790"
+    },
+    {
+      "title": "量子セキュアクラウドと量子コンピュータの統合実証に成功",
+      "date": "2025-03",
+      "url": "https://www.nict.go.jp/press/2025/03/13-1.html",
+      "source": "https://researchmap.jp/forest1040/misc/49637539"
+    },
+    {
+      "title": "ベンダー・ロックインにさようなら！ 量子プログラムの変換・最適化ソフトウェアをユーザーが選択",
+      "date": "2025-02",
+      "url": "https://resou.osaka-u.ac.jp/ja/research/2025/20250204_1",
+      "source": "https://researchmap.jp/forest1040/misc/49223279"
+    },
+    {
+      "title": "量子プログラムを並列実行して高速化！ 阪大の量子コンピュータ・クラウドサービスで提供開始",
+      "date": "2024-10",
+      "url": "https://resou.osaka-u.ac.jp/ja/research/2024/20241015_2",
+      "source": "https://researchmap.jp/forest1040/misc/49223275"
+    },
+    {
+      "title": "量子計算と古典計算の協調処理を高速化！ 阪大の量子コンピュータ・クラウドサービスで提供開始",
+      "date": "2024-06",
+      "url": "https://resou.osaka-u.ac.jp/ja/research/2024/20240617_1",
+      "source": "https://researchmap.jp/forest1040/misc/48117899"
+    },
+    {
+      "title": "スーパーコンピュータ「富岳」と量子コンピュータ「叡」の連携利用を実証",
+      "date": "2024-05",
+      "url": "https://resou.osaka-u.ac.jp/ja/research/2024/20240510_1",
+      "source": "https://researchmap.jp/forest1040/misc/48117910"
+    }
+  ],
+  "presentations": [
+    {
+      "title": "量子コンピュータとは？ ～基礎から未来の技術まで～",
+      "date": "2026-09-12",
+      "authors": [
+        "森 俊夫"
+      ],
+      "url": "https://www.sci-museum.jp/wp-content/uploads/2026/09/qcscience_osaka_program.pdf",
+      "source": "https://researchmap.jp/forest1040/presentations/55062802"
+    },
+    {
+      "title": "量子コンピュータの基礎と量子プログラミングへの応用および実装のポイント",
+      "date": "2026-09-11",
+      "authors": [
+        "森 俊夫"
+      ],
+      "url": "https://www.j-techno.co.jp/seminar/seminar-81022/",
+      "source": "https://researchmap.jp/forest1040/presentations/55062741"
+    },
+    {
+      "title": "Kokkosによる性能可搬性を備えたバッチ量子回路シミュレータの開発と評価",
+      "date": "2026-08-06",
+      "venue": "第205回HPC研究発表会（SWoPP2026）",
+      "authors": [
+        "河村 航希",
+        "山内 和希",
+        "中矢 悠貴",
+        "松本 崚",
+        "花田 大聖",
+        "高橋 慧智",
+        "森 俊夫",
+        "鈴木 泰成",
+        "藤井 啓祐"
+      ],
+      "source": "https://researchmap.jp/forest1040/presentations/54780830"
+    },
+    {
+      "title": "ABCI-Qにおける量子・HPCハイブリッド計算基盤の実装事例",
+      "date": "2026-08-06",
+      "venue": "第205回HPC研究発表会（SWoPP2026）",
+      "authors": [
+        "高野 了成",
+        "桝本 尚之",
+        "宮地 孝輔",
+        "宮永 崇史",
+        "森 俊夫",
+        "滝澤 真一朗",
+        "束野 仁政"
+      ],
+      "source": "https://researchmap.jp/forest1040/presentations/54780826"
+    },
+    {
+      "title": "量子コンピュータを「実験室の装置」から「コンピュータシステム」へ──大阪大学が描く実用化ロードマップ",
+      "date": "2026-05-20",
+      "url": "https://codezine.jp/article/detail/24197",
+      "source": "https://researchmap.jp/forest1040/presentations/53803962"
+    },
+    {
+      "title": "OPIE' 2026 量子イノベーションフェア: 量子コンピュータ・クラウドシステムの進化と実際",
+      "date": "2026-04-23",
+      "url": "https://www.optronics.co.jp/ex-seminar/projects/semi/75/10018",
+      "source": "https://researchmap.jp/forest1040/presentations/53471594"
+    },
+    {
+      "title": "量子プロセッサのキャリブレーションにおけるプロベナンスデータモデルの適用と分析",
+      "date": "2026-03-18",
+      "venue": "第203回HPC・第17回QS合同研究発表会",
+      "source": "https://researchmap.jp/forest1040/presentations/53109542"
+    },
+    {
+      "title": "量子クラウド環境を想定したMIPによる回路分割最適化とエラー抑制効果の検証",
+      "date": "2026-03-17",
+      "venue": "第203回HPC・第17回QS合同研究発表会",
+      "source": "https://researchmap.jp/forest1040/presentations/53109561"
+    },
+    {
+      "title": "nanotech2026 ミニセミナー 量子コンピュータとは（叡の進化）",
+      "date": "2026-01-29",
+      "url": "https://www.nanotechexpo.jp/outline2026.html",
+      "source": "https://researchmap.jp/forest1040/presentations/52169779"
+    },
+    {
+      "title": "注目を集める「量子コンピュータ」とは? 仕組みと開発の現状について研究者が語る",
+      "date": "2025-12-10",
+      "venue": "TECH+（テックプラス）",
+      "url": "https://news.mynavi.jp/techplus/article/20251210-3781376",
+      "source": "https://researchmap.jp/forest1040/presentations/51852303"
+    },
+    {
+      "title": "量子コンピュータ・クラウドシステムの最前線〜研究現場からの実践知〜",
+      "date": "2025-12-02",
+      "url": "https://news.mynavi.jp/techplus/lp/2025/enterprise/cloud_infrastructure202512/",
+      "source": "https://researchmap.jp/forest1040/presentations/51811465"
+    },
+    {
+      "title": "量子コンピュータミドルレイヤー・較正技術",
+      "date": "2025-09-03",
+      "venue": "サマースクール2025",
+      "source": "https://researchmap.jp/forest1040/presentations/51079654"
+    },
+    {
+      "title": "量子プログラミング体験",
+      "date": "2025-08-20",
+      "venue": "日本国際博覧会（大阪・関西万博）企画展「エンタングル・モーメント [量子・海・宇宙]×芸術」",
+      "source": "https://researchmap.jp/forest1040/presentations/51079638"
+    },
+    {
+      "title": "量子コンピューターについての講演",
+      "date": "2025-08-18",
+      "venue": "ようこそ先輩研究室からこんにちは",
+      "source": "https://researchmap.jp/forest1040/presentations/51079625"
+    },
+    {
+      "title": "量子マルチプログラミングによる量子計算機スループットの最適化",
+      "date": "2025-08-04",
+      "venue": "第200回HPC研究発表会（SWoPP2025）",
+      "authors": [
+        "森俊夫",
+        "中田秀基",
+        "束野仁政",
+        "桝本尚之",
+        "宮永崇史",
+        "宮地孝輔"
+      ],
+      "source": "https://researchmap.jp/forest1040/presentations/50780002"
+    },
+    {
+      "title": "量子コンピューター「実用化レース」最前線、日本は「世界をリード」できるか？",
+      "date": "2025-07-31",
+      "url": "https://www.sbbit.jp/article/sp/168440?previewpass=tlrl5p35mxee",
+      "source": "https://researchmap.jp/forest1040/presentations/50779978"
+    },
+    {
+      "title": "大阪大学発！ 量子コンピュータのためのクラウドシステム構築とDevOps最前線",
+      "date": "2025-03-27",
+      "url": "https://codezine.jp/article/detail/20555",
+      "source": "https://researchmap.jp/forest1040/presentations/49637847"
+    },
+    {
+      "title": "量子クラウドの待ち時間短縮：量子古典ハイブリッド実行と量子マルチプログラミング",
+      "date": "2025-03-18",
+      "venue": "第198回ハイパフォーマンスコンピューティング・第14回量子ソフトウェア合同研究発表会",
+      "authors": [
+        "内田 諒",
+        "松本 慧大",
+        "桝本 尚之",
+        "宮地 孝輔",
+        "宮永 崇史",
+        "森 俊夫",
+        "束野 仁政"
+      ],
+      "source": "https://researchmap.jp/forest1040/presentations/49637743"
+    },
+    {
+      "title": "1万量子ビットの実現に向けた量子コンピュータシステム化の課題",
+      "date": "2025-03-18",
+      "venue": "第198回ハイパフォーマンスコンピューティング・第14回量子ソフトウェア合同研究発表会",
+      "authors": [
+        "束野 仁政",
+        "桝本 尚之",
+        "宮地 孝輔",
+        "宮永 崇史",
+        "森 俊夫"
+      ],
+      "source": "https://researchmap.jp/forest1040/presentations/49637703"
+    },
+    {
+      "title": "UPADTE EATRH 2025 子どものための起業家の学校",
+      "date": "2025-03-15",
+      "url": "https://event.update-earth.jp/2025report",
+      "source": "https://researchmap.jp/forest1040/presentations/49637625"
+    },
+    {
+      "title": "量子コンピュータの量子回路シミュレータと量子機械学習ライブラリによるプログラミング入門",
+      "date": "2025-01-25",
+      "venue": "オープンソースカンファレンス2025 Osaka",
+      "source": "https://researchmap.jp/forest1040/presentations/49296458"
+    },
+    {
+      "title": "大阪大学がフルスタックで研究開発！量子コンピュータのクラウド化を支えるDevOpsの取り組み",
+      "date": "2024-09-18",
+      "venue": "Developers Summit 2024 KANSAI",
+      "source": "https://researchmap.jp/forest1040/presentations/48117809"
+    },
+    {
+      "title": "量子コンピュータとAI",
+      "date": "2024-08-24",
+      "venue": "【奈良】AI × アカデミック（研究）",
+      "source": "https://researchmap.jp/forest1040/presentations/48117860"
+    },
+    {
+      "title": "量子コンピュータについて",
+      "date": "2024-08-10",
+      "venue": "ようこそ先輩 研究室からこんにちは @ 徳島県立城南高等学校",
+      "source": "https://researchmap.jp/forest1040/presentations/48117866"
+    },
+    {
+      "title": "国産量子コンピュータの運用とその課題について",
+      "date": "2024-08-08",
+      "venue": "第195回HPC研究発表会（SWoPP2024）",
+      "authors": [
+        "森 俊夫",
+        "束野 仁政",
+        "桝本 尚之",
+        "宮永 崇史",
+        "富田 賢",
+        "新井 正伸"
+      ],
+      "source": "https://researchmap.jp/forest1040/presentations/48117850"
+    },
+    {
+      "title": "黎明期の量子コンピュータの運用技術 ～ 理研国産初号機叡の運用を踏まえた課題共有 ～",
+      "date": "2024-07-11",
+      "venue": "情報通信マネジメント研究会（ICM）",
+      "authors": [
+        "新井正伸",
+        "富田 賢",
+        "森 俊夫",
+        "束野仁政",
+        "桝本尚之",
+        "宮永崇史"
+      ],
+      "source": "https://researchmap.jp/forest1040/presentations/48117839"
+    },
+    {
+      "title": "量子コンピュータ・システムの構成と課題",
+      "date": "2024-06-27",
+      "venue": "第12回QS研究発表会",
+      "authors": [
+        "束野仁政",
+        "大阪大学量子情報",
+        "量子生命研究センター",
+        "桝本尚之",
+        "大阪大学量子情報",
+        "量子生命研究センター",
+        "宮永崇史",
+        "大阪大学量子情報",
+        "量子生命研究センター",
+        "森俊夫(大阪大学量子情報",
+        "量子生命研究センタ"
+      ],
+      "source": "https://researchmap.jp/forest1040/presentations/48117856"
+    },
+    {
+      "title": "量子コンピュータ開発について",
+      "date": "2023-07-22",
+      "venue": "Kernel/VM探検隊@東京 No16",
+      "source": "https://researchmap.jp/forest1040/presentations/48117817"
+    }
+  ],
+  "books_etc": [
+    {
+      "title": "google verifiable qcc guide",
+      "date": "2026-11",
+      "url": "https://forest1040.github.io/google-verifiable-qcc-guide/",
+      "source": "https://researchmap.jp/forest1040/books_etc/55572171"
+    },
+    {
+      "title": "ゼロから作る FTQCシミュレータ （基礎編）",
+      "date": "2026-10",
+      "url": "https://forest1040.github.io/ftqc-book/",
+      "source": "https://researchmap.jp/forest1040/books_etc/55572169"
+    },
+    {
+      "title": "量子イノベーションハンドブック = Handbook of quantum innovation",
+      "date": "2026-04",
+      "venue": "エヌ・ティー・エス",
+      "authors": [
+        "香取, 秀俊",
+        "北川, 勝浩",
+        "寒川, 哲臣",
+        "中村, 泰信",
+        "波多野, 睦子",
+        "馬場, 嘉信",
+        "藤井, 啓祐",
+        "荒川, 泰彦"
+      ],
+      "role": "第7章 量子コンピュータのためのオープンソースライブラリ",
+      "url": "http://ci.nii.ac.jp/ncid/BD18236523",
+      "source": "https://researchmap.jp/forest1040/books_etc/53471580"
+    }
+  ],
+  "research_projects": [
+    {
+      "title": "NISQ時代を見据えたバッチ型量子回路シミュレータの開発",
+      "date": "2024-04",
+      "source": "https://researchmap.jp/forest1040/research_projects/46981165"
+    }
+  ]
+}
