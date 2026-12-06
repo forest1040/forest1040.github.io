@@ -12,7 +12,7 @@ const jsonLd = {
     name: SITE.author.name,
     alternateName: SITE.author.handle,
     url: SITE.url,
-    sameAs: [SITE.author.github],
+    sameAs: [SITE.author.github, SITE.author.x],
   },
 };
 ---
@@ -86,6 +86,7 @@ const jsonLd = {
     <ul>
       <li>Research: <a href="/about/research/">/about/research/</a>（<a href="https://researchmap.jp/forest1040">researchmap</a>）</li>
       <li>GitHub: <a href={SITE.author.github} rel="me">github.com/forest1040</a></li>
+      <li>X: <a href={SITE.author.x} rel="me">@forest1040</a></li>
       <li>RSS: <a href="/rss.xml">/rss.xml</a></li>
     </ul>
   </div>

@@ -9,6 +9,7 @@ export const SITE = {
     handle: 'forest1040',
     display: 'Toshio Mori / forest1040',
     github: 'https://github.com/forest1040',
+    x: 'https://x.com/forest1040',
   },
   locale: 'ja_JP',
 } as const;
