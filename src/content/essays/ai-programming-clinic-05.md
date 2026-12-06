@@ -666,4 +666,4 @@ AI時代でも、古いコードを「意味不明だから消す」と、昔解
 
 ---
 
-<small>前の話: [第四話　デスマーチ](/essays/ai-programming-clinic-04/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。<br />消す前に「なぜあるのか」を聞く話は、第三話の十五年分の if 文にも少し出てきます。</small>
+<small>前の話: [第四話　デスマーチ](/essays/ai-programming-clinic-04/)。次の話: [第六話　A/Bテスト](/essays/ai-programming-clinic-06/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。<br />消す前に「なぜあるのか」を聞く話は、第三話の十五年分の if 文にも少し出てきます。</small>
