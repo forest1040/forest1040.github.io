@@ -429,4 +429,4 @@ AIの回答をありがたがり始めたら、「優等生だね」と鼻で笑
 
 ---
 
-<small>同じ「もっとちゃんと考えて」が出てくるもう一本: [本物のプログラマはコードを書かない](/essays/real-programmers-dont-write-code/)。AI 時代の開発を少し真面目に考えたほうは [コードは10倍速くなった。会議は10倍速くならない](/essays/code-10x-meetings-not/)。</small>
+<small>次の話: [AI診断室 第二話　FDEの悪夢](/essays/ai-programming-clinic-02/)。<br />同じ「もっとちゃんと考えて」が出てくるもう一本: [本物のプログラマはコードを書かない](/essays/real-programmers-dont-write-code/)。AI 時代の開発を少し真面目に考えたほうは [コードは10倍速くなった。会議は10倍速くならない](/essays/code-10x-meetings-not/)。</small>
