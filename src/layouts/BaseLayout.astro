@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Seo, { type Props as SeoProps } from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { v } from '../lib/site';
 
 export interface Props extends SeoProps {
   lang?: string;
@@ -19,7 +20,7 @@ const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#050923" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={v("/favicon.svg")} type="image/svg+xml" />
     <Seo {...seo} />
     {
       cfToken && (

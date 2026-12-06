@@ -26,3 +26,10 @@ export const NAV = [
   { href: '/toys/', label: 'Toys' },
   { href: '/about/', label: 'About' },
 ] as const;
+
+/**
+ * Cache-busting version for files in public/ (logo, favicon, OG images), which have no hash in their names.
+ * On GitHub Actions it is the commit SHA, so every deploy gets a new ?v=. CSS/JS under /_astro/ are hashed by Astro already.
+ */
+export const ASSET_VERSION = (process.env.GITHUB_SHA ?? 'dev').slice(0, 7);
+export const v = (path: string) => `${path}${path.includes('?') ? '&' : '?'}v=${ASSET_VERSION}`;
