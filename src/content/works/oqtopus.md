@@ -34,6 +34,11 @@ url: "https://oqtopus-team.github.io/"
   “A Practical Open-Source Software Stack for a Cloud-Based Quantum Computing System,”
   [arXiv:2507.23165](https://arxiv.org/abs/2507.23165) (2025).
 
+## 関連する Works
+
+- [OpenQARP / OQTOPUS Cloud アダプタ](/works/oqtopus-openqarp/): OpenQARP / Qiskit V2 から OQTOPUS Cloud を使う
+- [量子コンピュータとは？（講演スライド）](/works/quantum-computing-intro-slides/): OQTOPUS のシステム構成を一般向けに解説
+
 ## 関連ニュース
 
 - [世界最大規模！量子コンピュータ・クラウドサービス向けの基本ソフトウェア群をオープンソースとして公開・運用開始](https://resou.osaka-u.ac.jp/ja/research/2025/20250324_1)（大阪大学, 2025-03）

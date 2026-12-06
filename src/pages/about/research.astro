@@ -8,14 +8,39 @@ import { SITE } from '../../lib/site';
 const SOFTWARE_META: Record<string, { name: string; note: string; url?: string }> = {
   oqtopus: { name: 'OQTOPUS', note: '量子コンピュータ・クラウド向け OSS ソフトウェアスタック（開発メンバー）', url: '/works/oqtopus/' },
   qulacs: { name: 'Qulacs', note: '高速な量子回路シミュレータ' },
-  scaluq: { name: 'Scaluq', note: 'Qulacs の後継となる量子回路シミュレータ' },
+  scaluq: { name: 'Scaluq', note: 'Qulacs の後継となる量子回路シミュレータ。2026 年 11〜12 月に機能追加・高速化の PR 9 件がマージ' },
   'scikit-qulacs': { name: 'scikit-qulacs', note: 'Qulacs ベースの量子機械学習ライブラリ' },
   'scikit-quri': { name: 'scikit-quri', note: 'QURI Parts ベースの量子機械学習ライブラリ' },
 };
+const SOFTWARE_EXTRA: Record<string, { href: string; label: string }[]> = {
+  scaluq: [
+    { href: 'https://github.com/qulacs/scaluq/pulls?q=is%3Apr+author%3Aforest1040+is%3Amerged', label: 'マージ済み PR' },
+    { href: '/works/scaluq-apple-gpu/', label: 'Apple GPU 調査' },
+  ],
+  oqtopus: [{ href: '/works/oqtopus-openqarp/', label: 'OpenQARP アダプタ' }],
+};
 const software = rm.works.map((w) => {
-  const meta = SOFTWARE_META[w.title.toLowerCase()];
-  return { title: meta?.name ?? w.title, url: meta?.url ?? w.url, note: meta?.note };
+  const key = w.title.toLowerCase();
+  const meta = SOFTWARE_META[key];
+  return { title: meta?.name ?? w.title, url: meta?.url ?? w.url, note: meta?.note, extra: SOFTWARE_EXTRA[key] };
 });
+
+// Events I organize (not in researchmap).
+const events = [
+  {
+    title: 'QI2026 Satellite Workshop on Quantum Operations and Programming Hackathon',
+    date: '2026-12-11',
+    url: 'https://forest1040.github.io/QI2026-WSH/',
+    venue: 'WINC Aichi, Nagoya',
+    note: '主催: 理化学研究所・大阪大学。招待講演、叡のライブデモ、QCoder シミュレータを使ったハッカソン。サイト制作も担当',
+  },
+];
+
+// Talks with slides on this site, keyed by talk title.
+const SLIDES: Record<string, string> = {
+  '量子コンピュータとは？ ～基礎から未来の技術まで～': '/works/quantum-computing-intro-slides/',
+  '量子コンピュータの量子回路シミュレータと量子機械学習ライブラリによるプログラミング入門': '/works/quantum-programming-qml-slides/',
+};
 
 // Own books link to their QNOTQ Lab pages.
 const internal: Record<string, string> = {
@@ -52,6 +77,7 @@ const toc = [
   ['books', 'Books'],
   ['software', 'Software'],
   ['papers', 'Papers'],
+  ['events', 'Events'],
   ['talks', 'Talks'],
   ['media', 'Media'],
 ];
@@ -118,7 +144,7 @@ const project = rm.research_projects[0];
 
       <section id="software">
         <h2>Software</h2>
-        <ul>{software.map((s) => <Pub title={s.title} url={s.url} note={s.note} />)}</ul>
+        <ul>{software.map((s) => <Pub title={s.title} url={s.url} note={s.note} extra={s.extra} />)}</ul>
       </section>
 
       <section id="papers">
@@ -126,9 +152,27 @@ const project = rm.research_projects[0];
         <ul>{rm.published_papers.map((p) => <Pub title={p.title} date={p.date} url={p.url} authors={p.authors} venue={p.venue} />)}</ul>
       </section>
 
+      <section id="events">
+        <h2>Events</h2>
+        <ul>{events.map((e) => <Pub title={e.title} date={e.date} url={e.url} venue={e.venue} note={e.note} />)}</ul>
+      </section>
+
       <section id="talks">
         <h2>Talks</h2>
-        <ul>{rm.presentations.map((p) => <Pub title={p.title} date={p.date} url={p.url} authors={p.authors} venue={p.venue} />)}</ul>
+        <ul>
+          {
+            rm.presentations.map((p) => (
+              <Pub
+                title={p.title}
+                date={p.date}
+                url={p.url}
+                authors={p.authors}
+                venue={p.venue}
+                extra={SLIDES[p.title] ? [{ href: SLIDES[p.title], label: 'スライド' }] : undefined}
+              />
+            ))
+          }
+        </ul>
       </section>
 
       <section id="media">

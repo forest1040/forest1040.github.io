@@ -27,7 +27,7 @@ Put a Markdown (or MDX) file in one of:
 
 | Directory              | URL               | `type`                          |
 | ---------------------- | ----------------- | ------------------------------- |
-| `src/content/works/`   | `/works/<file>/`  | `book` / `lab` / `note` / `guide` |
+| `src/content/works/`   | `/works/<file>/`  | `book` / `lab` / `note` / `guide` / `slides` |
 | `src/content/essays/`  | `/essays/<file>/` | `essay`                         |
 | `src/content/toys/`    | `/toys/<file>/`   | `toy`                           |
 
@@ -77,7 +77,7 @@ Analytics (optional): set the repository variable `PUBLIC_CF_BEACON_TOKEN` to a 
 ## Layout
 
 ```
-public/          logo/, images/, files/ (PDFs), favicon.svg
+public/          logo/, images/, files/ (PDFs; slides in files/slides/), favicon.svg
 src/components/  Header, Footer, WorkCard, Tag, StatusBadge, Seo, toys/
 src/content/     works/, essays/, toys/
 src/layouts/     BaseLayout, EntryLayout, SectionIndex

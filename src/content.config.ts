@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-export const TYPES = ['book', 'lab', 'note', 'guide', 'essay', 'toy'] as const;
+export const TYPES = ['book', 'lab', 'note', 'guide', 'slides', 'essay', 'toy'] as const;
 export const STATUSES = ['idea', 'experimental', 'beta', 'stable', 'archived'] as const;
 
 const typeEnum = z.enum(TYPES);

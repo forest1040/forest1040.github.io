@@ -6,7 +6,7 @@ export type Entry = CollectionEntry<Section>;
 export const SECTIONS: Record<Section, { title: string; lead: string }> = {
   works: {
     title: 'Works',
-    lead: 'Books, labs, notes, and guides. 技術成果物の一覧。',
+    lead: 'Books, labs, notes, guides, and slides. 技術成果物の一覧。',
   },
   essays: {
     title: 'Essays',
@@ -23,6 +23,7 @@ export const TYPE_LABEL: Record<string, string> = {
   lab: 'Lab',
   note: 'Technical Note',
   guide: 'Guide',
+  slides: 'Slides',
   essay: 'Essay',
   toy: 'Toy',
 };

@@ -7,8 +7,9 @@ export interface Props {
   authors?: string[];
   venue?: string;
   note?: string;
+  extra?: { href: string; label: string }[];
 }
-const { title, date, url, authors, venue, note } = Astro.props;
+const { title, date, url, authors, venue, note, extra = [] } = Astro.props;
 
 const isMe = (n: string) => /Toshio Mori|森\s*俊夫/.test(n);
 function authorLine(list: string[] = [], max = 4) {
@@ -49,6 +50,15 @@ const dateText = date?.slice(0, 7);
           {venueText && <em>{venueText}</em>}
           {note && <span> {note}</span>}
           {!venueText && host && <span class="host">{host}</span>}
+        </span>
+      )
+    }
+    {
+      extra.length > 0 && (
+        <span class="extra">
+          {extra.map((x) => (
+            <a href={x.href}>{x.label} →</a>
+          ))}
         </span>
       )
     }
@@ -93,6 +103,12 @@ const dateText = date?.slice(0, 7);
   .authors strong {
     color: var(--text);
     font-weight: 600;
+  }
+  .extra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-size: 0.8rem;
   }
   .host {
     font-family: var(--font-mono);
