@@ -708,4 +708,4 @@ AIは間違った要求でも、以前より速く、きれいに、完璧に実
 
 ---
 
-<small>前の話: [第七話　自動テスト](/essays/ai-programming-clinic-07/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
+<small>前の話: [第七話　自動テスト](/essays/ai-programming-clinic-07/)。次の話: [第九話　振替休日と振替輸送](/essays/ai-programming-clinic-09/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
