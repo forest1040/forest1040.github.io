@@ -55,6 +55,11 @@ x: "https://x.com/..."  # optional: original X post (QNOTQ Lab = 原本, X = 配
 The schema lives in `src/content.config.ts`; `npm run check` fails on invalid frontmatter.
 Each entry automatically gets a page, an OG/X card image (`/og/<section>/<file>.png`), an RSS item, a sitemap entry, and JSON-LD.
 
+## Research data
+
+`/about/research/` is rendered from `src/data/researchmap.json`, a snapshot of https://researchmap.jp/forest1040.
+Refresh it with `npm run researchmap` and commit the result. Sources researchmap lacks can be added in `LINK_OVERRIDES` in `scripts/researchmap.mjs`.
+
 ## Generated metadata
 
 - `/rss.xml` — Works + Essays + Toys

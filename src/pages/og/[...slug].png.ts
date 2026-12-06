@@ -10,6 +10,7 @@ export const getStaticPaths = (async () => {
     { slug: 'essays', og: { kicker: 'Essays', title: '技術エッセイ、風刺、ジョーク' } },
     { slug: 'toys', og: { kicker: 'Toys', title: 'ハック、デモ、妙な実験' } },
     { slug: 'about', og: { kicker: 'About', title: 'About QNOTQ Lab', byline: SITE.author.display } },
+    { slug: 'research', og: { kicker: 'Research', title: 'Awards, books, software, papers, talks', byline: SITE.author.display } },
     { slug: 'the-cycle', og: { kicker: 'About', title: 'The Cycle: Q → X → Q†' } },
   ];
   const entries = (await getAll()).map((e) => ({

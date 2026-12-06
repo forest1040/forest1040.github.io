@@ -1,0 +1,44 @@
+---
+title: "OQTOPUS"
+description: >
+  Open Quantum Toolchain for OPerators & USers。量子コンピュータをクラウドで動かすためのオープンソースのソフトウェアスタック。
+type: "lab"
+published: 2025-03-24
+status: "stable"
+featured: true
+tags:
+  - quantum
+  - cloud
+  - oss
+  - systems
+language: "ja"
+author: "OQTOPUS Team (Toshio Mori, member)"
+github: "https://github.com/oqtopus-team"
+url: "https://oqtopus-team.github.io/"
+---
+
+**OQTOPUS**（Open Quantum Toolchain for OPerators & USers）は、大阪大学 量子情報・量子生命研究センター（QIQB）を中心に開発している、
+量子コンピュータ・クラウドサービス向けの基本ソフトウェア群です。2025 年 3 月にオープンソースとして公開し、運用を始めました。
+森俊夫 / forest1040 は開発チームの一員です。
+
+量子コンピュータを「実験室の装置」から「コンピュータシステム」にするための部品をそろえています。
+
+- 量子プログラムの変換・最適化ソフトウェアをユーザーが選べる仕組み（ベンダー・ロックインにさようなら）
+- 量子計算と古典計算の協調処理（量子古典ハイブリッド実行）
+- 量子プログラムの並列実行と、チップの空き量子ビットを使う量子マルチプログラミング
+- 国産量子コンピュータの運用と、「富岳」などの HPC との連携
+
+## 論文
+
+- N. Kakuko, S. Gokita, N. Masumoto, K. Matsumoto, *et al.*,
+  “A Practical Open-Source Software Stack for a Cloud-Based Quantum Computing System,”
+  [arXiv:2507.23165](https://arxiv.org/abs/2507.23165) (2025).
+
+## 関連ニュース
+
+- [世界最大規模！量子コンピュータ・クラウドサービス向けの基本ソフトウェア群をオープンソースとして公開・運用開始](https://resou.osaka-u.ac.jp/ja/research/2025/20250324_1)（大阪大学, 2025-03）
+- [ベンダー・ロックインにさようなら！ 量子プログラムの変換・最適化ソフトウェアをユーザーが選択](https://resou.osaka-u.ac.jp/ja/research/2025/20250204_1)（大阪大学, 2025-02）
+- [世界初！量子コンピュータの「空きスペース」をフル活用 計算待ち時間を短縮する量子マルチプログラミングを開発](https://resou.osaka-u.ac.jp/ja/research/2026/20260609_1)（大阪大学, 2026-06）
+- [Qubitcore、大阪大学QIQB「OQTOPUS」チームと共同研究を開始](https://prtimes.jp/main/html/rd/p/000000012.000166227.html)（PR TIMES, 2026-09）
+
+開発の経緯や裏話は、[研究活動](/about/research/)のページの講演・メディア掲載も参照してください。
