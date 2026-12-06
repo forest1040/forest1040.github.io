@@ -2,7 +2,7 @@
 title: "FTQC Vendor Guide: 各ベンダーのハードウェアから学ぶ FTQC 技術"
 description: >
   物理実装から誤り訂正・論理演算・実行系まで。6 つのハードウェア方式を共通の物差しで読み比べる、全 375 ページの日本語技術ガイド（公開レビュー版）。
-type: "guide"
+type: ["book", "guide"]
 published: 2026-12-05
 updated: 2026-12-05
 status: "beta"
@@ -86,4 +86,4 @@ FTQC の研究成果や装置、各社のロードマップは変化し続けて
 ## 関連
 
 - [ゼロから作る FTQCシミュレータ（基礎編）](/books/ftqc-book/): 表面符号と格子手術を、自分で実装して確かめる側の本
-- [Google Verifiable QCC 技術ガイド](/works/google-verifiable-qcc-guide/): 量子回路のコンパイルと最適化
+- [Google Verifiable QCC 技術ガイド](/books/google-verifiable-qcc-guide/): 量子回路のコンパイルと最適化
