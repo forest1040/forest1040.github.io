@@ -32,7 +32,11 @@ const jsonLd = {
       推論など。一般向けの解説から技術者向けの深掘りまで対応します。
     </p>
     <p class="cta">
-      <a class="btn primary" href={SITE.author.x}>X（@forest1040）の DM で連絡する ↗</a>
+      <a class="btn primary" href={`mailto:${SITE.author.email}?subject=${encodeURIComponent('取材・講演・執筆のご依頼')}`}>メールで連絡する</a>
+      <a class="btn" href={SITE.author.x}>X（@forest1040）の DM ↗</a>
+    </p>
+    <p class="addr">
+      メール: <a href={`mailto:${SITE.author.email}`}>{SITE.author.email}</a>
     </p>
   </section>
 
@@ -100,6 +104,25 @@ const jsonLd = {
   }
   .btn:hover {
     background: var(--qnotq-violet);
+  }
+  .btn:not(.primary) {
+    border-color: var(--line);
+    color: var(--text-muted);
+  }
+  .btn:not(.primary):hover {
+    background: none;
+    color: var(--text);
+    border-color: #3a4180;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .addr {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-muted);
   }
   .jump {
     display: flex;
