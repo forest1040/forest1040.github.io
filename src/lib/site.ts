@@ -5,7 +5,7 @@ export const SITE = {
   /** Used for the top page title / meta description (search results). */
   homeTitle: 'QNOTQ Lab — Toshio Mori | Quantum Computing, Systems & Software',
   homeDescription:
-    'QNOTQ Lab is an independent research lab by Toshio Mori (forest1040), exploring quantum computing, FTQC, quantum software and systems, simulation, compilers, verification, and local LLM inference. Published early, revised in public.',
+    'QNOTQ Lab is the personal research room of Toshio Mori (forest1040), a place for tinkering with quantum computing, FTQC, quantum software and systems, simulation, compilers, verification, and local LLM inference. Published early, revised in public.',
   descriptionJa: '量子、AI、計算機科学、数学、そして余計な実験。',
   url: 'https://forest1040.github.io',
   author: {
