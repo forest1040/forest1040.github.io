@@ -470,4 +470,4 @@ AIによって案はいくらでも作れるようになった。しかし、測
 
 ---
 
-<small>前の話: [第五話　2000年問題](/essays/ai-programming-clinic-05/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
+<small>前の話: [第五話　2000年問題](/essays/ai-programming-clinic-05/)。次の話: [第七話　自動テスト](/essays/ai-programming-clinic-07/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
