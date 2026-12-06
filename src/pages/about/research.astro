@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Pub from '../../components/Pub.astro';
+import rm from '../../data/researchmap.json';
+import { SITE } from '../../lib/site';
+
+// Software: researchmap "Works" (URLs taken from the entry text), with display names and notes.
+const SOFTWARE_META: Record<string, { name: string; note: string; url?: string }> = {
+  oqtopus: { name: 'OQTOPUS', note: '量子コンピュータ・クラウド向け OSS ソフトウェアスタック（開発メンバー）', url: '/works/oqtopus/' },
+  qulacs: { name: 'Qulacs', note: '高速な量子回路シミュレータ' },
+  scaluq: { name: 'Scaluq', note: 'Qulacs の後継となる量子回路シミュレータ' },
+  'scikit-qulacs': { name: 'scikit-qulacs', note: 'Qulacs ベースの量子機械学習ライブラリ' },
+  'scikit-quri': { name: 'scikit-quri', note: 'QURI Parts ベースの量子機械学習ライブラリ' },
+};
+const software = rm.works.map((w) => {
+  const meta = SOFTWARE_META[w.title.toLowerCase()];
+  return { title: meta?.name ?? w.title, url: meta?.url ?? w.url, note: meta?.note };
+});
+
+// Own books link to their QNOTQ Lab pages.
+const internal: Record<string, string> = {
+  'https://forest1040.github.io/ftqc-book/': '/works/ftqc-book/',
+  'https://forest1040.github.io/google-verifiable-qcc-guide/': '/works/google-verifiable-qcc-guide/',
+};
+const bookTitle: Record<string, string> = {
+  'google verifiable qcc guide': 'Google Verifiable QCC 技術ガイド',
+};
+const books = [
+  ...rm.books_etc.map((b) => ({
+    ...b,
+    title: bookTitle[b.title] ?? b.title,
+    url: (b.url && internal[b.url]) ?? b.url,
+    note: 'role' in b && b.role ? `分担執筆: ${b.role}` : '単著',
+    authors: undefined,
+  })),
+  {
+    title: '各ベンダーのハードウェアから学ぶ FTQC 技術（FTQC Vendor Guide）',
+    date: '2026-12',
+    url: '/works/ftqc-vendor-guide/',
+    note: '単著',
+  },
+  {
+    title: 'Local LLM Inference Lab（MiniMax-M4 / ds4 ガイド）',
+    date: '2026-12',
+    url: '/works/local-llm-inference-lab/',
+    note: '単著',
+  },
+].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+
+const toc = [
+  ['awards', 'Awards'],
+  ['books', 'Books'],
+  ['software', 'Software'],
+  ['papers', 'Papers'],
+  ['talks', 'Talks'],
+  ['media', 'Media'],
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: 'Research — Toshio Mori',
+  url: new URL('/about/research/', SITE.url).href,
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE.author.name,
+    alternateName: SITE.author.handle,
+    affiliation: { '@type': 'Organization', name: 'Osaka University, QIQB' },
+    sameAs: [SITE.author.github, rm.profile],
+  },
+};
+const project = rm.research_projects[0];
+---
+
+<BaseLayout
+  title="Research"
+  description="森俊夫 / forest1040 の研究活動: 受賞、書籍、ソフトウェア、論文、講演、メディア掲載。"
+  image="/og/research.png"
+  jsonLd={jsonLd}
+>
+  <header class="page-head">
+    <p class="eyebrow"><a href="/about/">About</a> / research</p>
+    <h1>Research</h1>
+    <p>
+      森俊夫（Toshio Mori）としての研究活動の記録です。量子コンピュータを「実験室の装置」から「コンピュータシステム」にするためのソフトウェアと運用が主な仕事です。
+    </p>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <nav aria-label="On this page">
+        <ul>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <section class="profile">
+        <dl>
+          <div><dt>所属</dt><dd>大阪大学 量子情報・量子生命研究センター（QIQB）</dd></div>
+          <div><dt>研究分野</dt><dd>ソフトウェア、計算機システム</dd></div>
+          <div><dt>キーワード</dt><dd>量子コンピュータ、自然言語処理</dd></div>
+          {project && <div><dt>研究課題</dt><dd>{project.title}（{project.date.slice(0, 4)}〜）</dd></div>}
+        </dl>
+        <p class="src">
+          出典: <a href={rm.profile}>researchmap</a>（{rm.fetched.slice(0, 10)} 取得）。リンクは出典が確認できるものだけに付けています。
+        </p>
+      </section>
+
+      <section id="awards">
+        <h2>Awards</h2>
+        <ul>{rm.awards.map((a) => <Pub title={a.title} date={a.date} url={a.url} venue={a.venue} />)}</ul>
+      </section>
+
+      <section id="books">
+        <h2>Books</h2>
+        <ul>{books.map((b) => <Pub title={b.title} date={b.date} url={b.url} venue={'venue' in b ? b.venue : undefined} note={b.note} />)}</ul>
+      </section>
+
+      <section id="software">
+        <h2>Software</h2>
+        <ul>{software.map((s) => <Pub title={s.title} url={s.url} note={s.note} />)}</ul>
+      </section>
+
+      <section id="papers">
+        <h2>Papers</h2>
+        <ul>{rm.published_papers.map((p) => <Pub title={p.title} date={p.date} url={p.url} authors={p.authors} venue={p.venue} />)}</ul>
+      </section>
+
+      <section id="talks">
+        <h2>Talks</h2>
+        <ul>{rm.presentations.map((p) => <Pub title={p.title} date={p.date} url={p.url} authors={p.authors} venue={p.venue} />)}</ul>
+      </section>
+
+      <section id="media">
+        <h2>Media &amp; Press</h2>
+        <ul>{rm.misc.map((m) => <Pub title={m.title} date={m.date} url={m.url} authors={m.authors} venue={m.venue} />)}</ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+  aside nav {
+    position: sticky;
+    top: 1.5rem;
+  }
+  aside ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  aside li + li {
+    margin-top: 0.4rem;
+  }
+  aside a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  aside a:hover {
+    color: var(--text);
+  }
+  .content {
+    max-width: 50rem;
+  }
+  section + section {
+    margin-top: 3rem;
+  }
+  section ul {
+    padding: 0;
+    margin: 0;
+  }
+  h2 {
+    font-size: 1.35rem;
+    margin: 0 0 0.75rem;
+    scroll-margin-top: 1.5rem;
+  }
+  .profile dl {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+  }
+  .profile dl div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+  }
+  .profile dt {
+    color: var(--text-faint);
+    font-size: 0.875rem;
+  }
+  .profile dd {
+    margin: 0;
+  }
+  .src {
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    margin: 1rem 0 0;
+  }
+  .page-head .eyebrow a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  @media (max-width: 760px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    aside nav {
+      position: static;
+    }
+    aside ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+    }
+    aside li + li {
+      margin-top: 0;
+    }
+  }
+</style>

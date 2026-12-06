@@ -9,7 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "researchmap": "node scripts/researchmap.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
