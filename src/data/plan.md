@@ -71,7 +71,7 @@ FTQC の結果を確かめるには、一種類のシミュレータでは足り
 
 ## 2. 全体を最適化したい
 
-<a href="/images/qarch.png"><img src="/images/qarch.png" alt="多段 IR による 8 層アーキテクチャ: L1 問題定義から L8 実行時制御まで、各層から古典数値計算・論理回路シミュレータ・QEC 評価・物理ノイズ評価・量子実機へ分岐する" width="2400" height="1254" loading="lazy" /></a>
+<a href="/images/qarch.png?v=2"><img src="/images/qarch.png?v=2" alt="多段 IR による 8 層アーキテクチャ: L1 問題定義から L8 実行時制御まで、各層から古典数値計算・論理回路シミュレータ・QEC 評価・物理ノイズ評価・量子実機へ分岐する" width="2496" height="1351" loading="lazy" /></a>
 
 ### 問題から実行環境までを、ひとつながりで考える
 
