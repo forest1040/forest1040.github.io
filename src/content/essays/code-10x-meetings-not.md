@@ -408,4 +408,4 @@ AIが答える。
 
 ---
 
-<small>同じ一文で終わるもう一本: [本物のプログラマはコードを書かない](/essays/real-programmers-dont-write-code/)。こちらは同じ問題を、皮肉と愛だけで書いたほうです。</small>
+<small>前日譚: [AIにソフトウェア技術者の仕事は奪われるのか？](/essays/will-ai-take-engineers-jobs/)（2026-02）。<br />同じ一文で終わるもう一本: [本物のプログラマはコードを書かない](/essays/real-programmers-dont-write-code/)。こちらは同じ問題を、皮肉と愛だけで書いたほうです。</small>

@@ -23,4 +23,6 @@ Google の Verifiable Quantum Circuit Compilation（KickMix）で公開された
 **invsqrt**、**dqi**、**dfthcsos** を題材に、数学の基礎から公開回路の構造、費用と検証の読み方までをつなぐ日本語の技術ガイドです（全 112 ページ）。
 
 公開回路は取得日ごとに更新されるため、ガイドも追いかけて改訂しています。
+Zenn の紹介記事: [Googleの量子回路最適化Kaggleコンペを理解するための日本語技術ガイドを公開しました](https://zenn.dev/forest1040/articles/4c00c70116953e)
+
 最新の PDF と改訂内容は[ガイドのページ](https://forest1040.github.io/google-verifiable-qcc-guide/)を参照してください。
