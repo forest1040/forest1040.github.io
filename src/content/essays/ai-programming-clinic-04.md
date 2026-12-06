@@ -458,4 +458,4 @@ AI時代に必要なのは、もっと速く走る方法ではない。
 
 ---
 
-<small>前の話: [第三話　SES面談の達人](/essays/ai-programming-clinic-03/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。<br />「速く作れること」と「決めること」の話を真面目に書いたほう: [コードは10倍速くなった。会議は10倍速くならない](/essays/code-10x-meetings-not/)。</small>
+<small>前の話: [第三話　SES面談の達人](/essays/ai-programming-clinic-03/)。次の話: [第五話　2000年問題](/essays/ai-programming-clinic-05/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。<br />「速く作れること」と「決めること」の話を真面目に書いたほう: [コードは10倍速くなった。会議は10倍速くならない](/essays/code-10x-meetings-not/)。</small>
