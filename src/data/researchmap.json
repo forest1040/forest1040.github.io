@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-06T06:21:53.416Z",
+  "fetched": "2026-12-06T06:24:35.796Z",
   "profile": "https://researchmap.jp/forest1040",
   "awards": [
     {
@@ -635,6 +635,43 @@
       "role": "第7章 量子コンピュータのためのオープンソースライブラリ",
       "url": "http://ci.nii.ac.jp/ncid/BD18236523",
       "source": "https://researchmap.jp/forest1040/books_etc/53471580"
+    }
+  ],
+  "works": [
+    {
+      "title": "oqtopus",
+      "date": "",
+      "kind": "others",
+      "url": "https://github.com/oqtopus-team",
+      "source": "https://researchmap.jp/forest1040/works/49813864"
+    },
+    {
+      "title": "scikit-quri",
+      "date": "",
+      "kind": "software",
+      "url": "https://github.com/Qulacs-Osaka/scikit-quri",
+      "source": "https://researchmap.jp/forest1040/works/49813855"
+    },
+    {
+      "title": "scikit-qulacs",
+      "date": "",
+      "kind": "software",
+      "url": "https://github.com/Qulacs-Osaka/scikit-qulacs",
+      "source": "https://researchmap.jp/forest1040/works/49813848"
+    },
+    {
+      "title": "scaluq",
+      "date": "",
+      "kind": "software",
+      "url": "https://github.com/qulacs/scaluq",
+      "source": "https://researchmap.jp/forest1040/works/49811977"
+    },
+    {
+      "title": "qulacs",
+      "date": "",
+      "kind": "software",
+      "url": "https://github.com/qulacs/qulacs",
+      "source": "https://researchmap.jp/forest1040/works/49811959"
     }
   ],
   "research_projects": [

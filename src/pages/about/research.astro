@@ -4,14 +4,18 @@ import Pub from '../../components/Pub.astro';
 import rm from '../../data/researchmap.json';
 import { SITE } from '../../lib/site';
 
-// Software projects I take part in (researchmap "Works" + roles).
-const software = [
-  { title: 'OQTOPUS', url: '/works/oqtopus/', note: '量子コンピュータ・クラウド向け OSS ソフトウェアスタック（開発メンバー）' },
-  { title: 'Qulacs', url: 'https://github.com/qulacs/qulacs', note: '高速な量子回路シミュレータ' },
-  { title: 'Scaluq', url: 'https://github.com/qulacs/scaluq', note: 'Qulacs の後継となる量子回路シミュレータ' },
-  { title: 'scikit-qulacs', url: 'https://github.com/Qulacs-Osaka/scikit-qulacs', note: 'Qulacs ベースの量子機械学習ライブラリ' },
-  { title: 'scikit-quri', url: 'https://github.com/Qulacs-Osaka/scikit-quri', note: 'QURI Parts ベースの量子機械学習ライブラリ' },
-];
+// Software: researchmap "Works" (URLs taken from the entry text), with display names and notes.
+const SOFTWARE_META: Record<string, { name: string; note: string; url?: string }> = {
+  oqtopus: { name: 'OQTOPUS', note: '量子コンピュータ・クラウド向け OSS ソフトウェアスタック（開発メンバー）', url: '/works/oqtopus/' },
+  qulacs: { name: 'Qulacs', note: '高速な量子回路シミュレータ' },
+  scaluq: { name: 'Scaluq', note: 'Qulacs の後継となる量子回路シミュレータ' },
+  'scikit-qulacs': { name: 'scikit-qulacs', note: 'Qulacs ベースの量子機械学習ライブラリ' },
+  'scikit-quri': { name: 'scikit-quri', note: 'QURI Parts ベースの量子機械学習ライブラリ' },
+};
+const software = rm.works.map((w) => {
+  const meta = SOFTWARE_META[w.title.toLowerCase()];
+  return { title: meta?.name ?? w.title, url: meta?.url ?? w.url, note: meta?.note };
+});
 
 // Own books link to their QNOTQ Lab pages.
 const internal: Record<string, string> = {
