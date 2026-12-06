@@ -1,5 +1,9 @@
 ---
 import SectionIndex from '../../layouts/SectionIndex.astro';
+import { getSection } from '../../lib/content';
+
+// Slide decks live in Works but are also listed under Books (Slides tab).
+const slides = (await getSection('works')).filter((e) => e.data.type.includes('slides'));
 ---
 
-<SectionIndex section="books" />
+<SectionIndex section="books" also={slides} />

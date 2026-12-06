@@ -1,14 +1,18 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { SECTIONS, TYPE_LABEL, getSection, type Section } from '../lib/content';
+import { SECTIONS, TYPE_LABEL, getSection, type Entry, type Section } from '../lib/content';
 
 export interface Props {
   section: Section;
+  /** Entries from other sections also listed here (their cards still link to their own pages). */
+  also?: Entry[];
 }
-const { section } = Astro.props;
+const { section, also = [] } = Astro.props;
 const meta = SECTIONS[section];
-const entries = await getSection(section);
+const byDate = (a: Entry, b: Entry) =>
+  (b.data.updated ?? b.data.published).valueOf() - (a.data.updated ?? a.data.published).valueOf();
+const entries = [...(await getSection(section)), ...also].sort(byDate);
 
 // Type tabs (only when the section mixes several types, i.e. Works).
 const ORDER = ['book', 'lab', 'note', 'guide', 'slides', 'essay', 'toy'];
