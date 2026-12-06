@@ -3,7 +3,15 @@
 ---
 
 <div class="trace-toy">
-  <button type="button" data-spin>Q をランダムに回す</button>
+  <div class="controls">
+    <button type="button" data-spin>Q をランダムに回す</button>
+    <label>X =
+      <select data-x>
+        <option value="generic">適当な 2×2 行列</option>
+        <option value="pauli">Pauli-X（NOT ゲート）</option>
+      </select>
+    </label>
+  </div>
   <table>
     <tbody>
       <tr><th scope="row">Tr(QXQ†)</th><td data-out="qxq">—</td></tr>
@@ -15,7 +23,7 @@
     <summary>今回の Q と X</summary>
     <pre data-out="mats"></pre>
   </details>
-  <p class="hint">X は固定、Q だけを毎回ランダムなユニタリに取り替えます。3 つの値は（浮動小数点誤差を除いて）常に一致します。</p>
+  <p class="hint">X は選んだもので固定し、Q だけを毎回ランダムなユニタリに取り替えます。3 つの値は（浮動小数点誤差を除いて）常に一致します。</p>
 </div>
 
 <script>
@@ -28,7 +36,9 @@
     A.map((row, i) => B[0].map((_, j) => row.reduce<C>((s, _a, k) => add(s, mul(A[i][k], B[k][j])), [0, 0])));
   const dag = (A: M): M => A[0].map((_, j) => A.map((row) => conj(row[j])));
   const tr = (A: M): C => A.reduce<C>((s, row, i) => add(s, row[i]), [0, 0]);
-  const fmt = (z: C) => `${z[0].toFixed(6)} ${z[1] < 0 ? '−' : '+'} ${Math.abs(z[1]).toFixed(6)}i`;
+  const clean = (x: number) => (Math.abs(x) < 5e-7 ? 0 : x);
+  const fmt = ([re, im]: C) =>
+    `${clean(re).toFixed(6)} ${clean(im) < 0 ? '−' : '+'} ${Math.abs(clean(im)).toFixed(6)}i`;
   const fmtM = (A: M) => A.map((r) => r.map((z) => fmt(z).padStart(24)).join('  ')).join('\n');
 
   // Random U(2): e^{iφ} [[a, -b*], [b, a*]] with |a|²+|b|²=1
@@ -46,21 +56,31 @@
     ];
   }
 
-  const X: M = [
-    [[0.3, 0.1], [1.0, -0.4]],
-    [[0.2, 0.7], [-0.5, 0.25]],
-  ];
+  const XS: Record<string, M> = {
+    generic: [
+      [[0.3, 0.1], [1.0, -0.4]],
+      [[0.2, 0.7], [-0.5, 0.25]],
+    ],
+    pauli: [
+      [[0, 0], [1, 0]],
+      [[1, 0], [0, 0]],
+    ],
+  };
 
   for (const root of document.querySelectorAll<HTMLElement>('.trace-toy')) {
     const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const sel = root.querySelector<HTMLSelectElement>('[data-x]')!;
     const spin = () => {
+      const X = XS[sel.value];
       const Q = randomUnitary();
       out('qxq').textContent = fmt(tr(mm(mm(Q, X), dag(Q))));
       out('xqq').textContent = fmt(tr(mm(X, mm(dag(Q), Q))));
       out('x').textContent = fmt(tr(X));
-      out('mats').textContent = `Q =\n${fmtM(Q)}\n\nX =\n${fmtM(X)}`;
+      out('mats').textContent =
+        `Q =\n${fmtM(Q)}\n\nX =\n${fmtM(X)}` + (sel.value === 'pauli' ? '\n\nX|0⟩ = |1⟩  (ground → excited)' : '');
     };
     root.querySelector('[data-spin]')!.addEventListener('click', spin);
+    sel.addEventListener('change', spin);
     spin();
   }
 </script>
@@ -84,6 +104,20 @@
   }
   button:hover {
     background: var(--qnotq-violet);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+  select {
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.3rem 0.5rem;
   }
   table {
     margin: 1rem 0;
