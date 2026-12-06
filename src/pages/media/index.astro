@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Pub from '../../components/Pub.astro';
+import { SITE } from '../../lib/site';
+import { SLIDES, media, talks } from '../../lib/media';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Media — Toshio Mori',
+  url: new URL('/media/', SITE.url).href,
+  about: { '@type': 'Person', name: SITE.author.name, alternateName: SITE.author.handle },
+};
+---
+
+<BaseLayout
+  title="Media"
+  description="森俊夫 / forest1040 のメディア掲載・取材記事・講演。取材・講演・執筆のご依頼を募集しています。"
+  image="/og/media.png"
+  jsonLd={jsonLd}
+>
+  <header class="page-head">
+    <p class="eyebrow">QNOTQ Lab / media</p>
+    <h1>Media</h1>
+    <p>取材記事、報道、講演の記録です。量子コンピュータを「実験室の装置」から「コンピュータシステム」にする話を、いろいろな場所でしています。</p>
+  </header>
+
+  <section class="call" aria-labelledby="contact">
+    <h2 id="contact">取材・講演・執筆のご依頼を募集しています</h2>
+    <p>
+      量子コンピュータのシステム化・クラウド・運用、国産量子コンピュータの舞台裏、FTQC、量子ソフトウェア、ローカル LLM
+      推論など。一般向けの解説から技術者向けの深掘りまで対応します。
+    </p>
+    <p class="cta">
+      <a class="btn primary" href={SITE.author.x}>X（@forest1040）の DM で連絡する ↗</a>
+    </p>
+  </section>
+
+  <nav class="jump" aria-label="On this page">
+    <a href="#press">Media &amp; Press <span class="n">{media.length}</span></a>
+    <a href="#talks">Talks <span class="n">{talks.length}</span></a>
+  </nav>
+
+  <section id="press">
+    <h2>Media &amp; Press</h2>
+    <ul>{media.map((m) => <Pub title={m.title} date={m.date} url={m.url} authors={m.authors} venue={m.venue} />)}</ul>
+  </section>
+
+  <section id="talks">
+    <h2>Talks</h2>
+    <ul>
+      {
+        talks.map((p) => (
+          <Pub
+            title={p.title}
+            date={p.date}
+            url={p.url}
+            authors={p.authors}
+            venue={p.venue}
+            extra={SLIDES[p.title] ? [{ href: SLIDES[p.title], label: 'スライド' }] : p.extra}
+          />
+        ))
+      }
+    </ul>
+  </section>
+
+  <p class="src">
+    出典の大半は <a href="https://researchmap.jp/forest1040">researchmap</a>。受賞・論文・書籍は <a href="/about/research/">Research</a> にあります。
+  </p>
+</BaseLayout>
+
+<style>
+  .call {
+    max-width: 50rem;
+    margin: 0 0 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--qnotq-violet);
+    border-radius: 8px;
+    background: var(--bg-raised);
+  }
+  .call h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+  }
+  .call p {
+    margin: 0.4rem 0;
+  }
+  .call .cta {
+    margin-top: 1rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.45rem 1.1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    color: var(--text);
+    border: 1px solid var(--qnotq-violet);
+  }
+  .btn:hover {
+    background: var(--qnotq-violet);
+  }
+  .jump {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0 0 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+  .jump a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .jump a:hover {
+    color: var(--text);
+  }
+  .n {
+    color: var(--text-faint);
+  }
+  section {
+    max-width: 50rem;
+  }
+  section + section {
+    margin-top: 3rem;
+  }
+  section ul {
+    padding: 0;
+    margin: 0;
+  }
+  h2 {
+    scroll-margin-top: 1.5rem;
+  }
+  .src {
+    margin-top: 3rem;
+    color: var(--text-faint);
+    font-size: 0.85rem;
+  }
+</style>

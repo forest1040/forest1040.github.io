@@ -36,40 +36,6 @@ const events = [
   },
 ];
 
-// Talks and media coverage not (yet) in researchmap; merged into the lists below by date.
-type Item = { title: string; date?: string; url?: string; venue?: string; authors?: string[]; extra?: { href: string; label: string }[] };
-const TALKS_EXTRA: Item[] = [
-  {
-    title: 'オープンソースで研究開発！OQTOPUSを使った量子コンピュータのクラウド化とDevOpsの取り組み',
-    date: '2025-06-04',
-    url: 'https://www.sbbit.jp/eventinfo/83642',
-    venue: 'ビジネス+IT「マルチクラウド時代のIT運用最適化 2025 夏」特別講演（オンライン）',
-    extra: [{ href: 'https://www.sbbit.jp/movie/sp/15393', label: '講演動画（会員限定）' }],
-  },
-];
-const MEDIA_EXTRA: Item[] = [
-  {
-    title: 'Qubitcoreと阪大、イオントラップ型量子コンピュータのクラウド基盤で共同研究',
-    date: '2026-09',
-    url: 'https://news.dellows.jp/106155/',
-    venue: 'Dellows News',
-  },
-  {
-    title: '阪大など、量子コンピュータの利用待ち時間を減らす新機能を開発',
-    date: '2026-06-15',
-    url: 'https://news.mynavi.jp/techplus/article/20260615-4581444/',
-    venue: 'マイナビニュース TECH+',
-  },
-];
-const byDateDesc = (a: { date?: string }, b: { date?: string }) => (b.date ?? '').localeCompare(a.date ?? '');
-const talks: Item[] = [...(rm.presentations as Item[]), ...TALKS_EXTRA].sort(byDateDesc);
-const media: Item[] = [...(rm.misc as Item[]), ...MEDIA_EXTRA].sort(byDateDesc);
-
-// Talks with slides on this site, keyed by talk title.
-const SLIDES: Record<string, string> = {
-  '量子コンピュータとは？ ～基礎から未来の技術まで～': '/works/quantum-computing-intro-slides/',
-  '量子コンピュータの量子回路シミュレータと量子機械学習ライブラリによるプログラミング入門': '/works/quantum-programming-qml-slides/',
-};
 
 // Own books link to their QNOTQ Lab pages.
 const internal: Record<string, string> = {
@@ -107,8 +73,7 @@ const toc = [
   ['software', 'Software'],
   ['papers', 'Papers'],
   ['events', 'Events'],
-  ['talks', 'Talks'],
-  ['media', 'Media'],
+  ['talks-media', 'Talks & Media'],
 ];
 
 const jsonLd = {
@@ -186,31 +151,9 @@ const project = rm.research_projects[0];
         <ul>{events.map((e) => <Pub title={e.title} date={e.date} url={e.url} venue={e.venue} note={e.note} />)}</ul>
       </section>
 
-      <section id="talks">
-        <h2>Talks</h2>
-        <ul>
-          {
-            talks.map((p) => (
-              <Pub
-                title={p.title}
-                date={p.date}
-                url={p.url}
-                authors={p.authors}
-                venue={p.venue}
-                extra={SLIDES[p.title] ? [{ href: SLIDES[p.title], label: 'スライド' }] : p.extra}
-              />
-            ))
-          }
-        </ul>
-      </section>
-
-      <section id="media">
-        <h2>Media &amp; Press</h2>
-        <p class="call">
-          <strong>取材・講演・執筆のご依頼を募集しています。</strong>量子コンピュータのシステム化・クラウド・運用、FTQC、量子ソフトウェア、ローカル LLM
-          推論など。<a href={SITE.author.x}>X（@forest1040）</a>の DM でお気軽にどうぞ。
-        </p>
-        <ul>{media.map((m) => <Pub title={m.title} date={m.date} url={m.url} authors={m.authors} venue={m.venue} />)}</ul>
+      <section id="talks-media">
+        <h2>Talks &amp; Media</h2>
+        <p>講演とメディア掲載は <a href="/media/">Media</a> ページにまとめています。</p>
       </section>
     </div>
   </div>
@@ -247,14 +190,6 @@ const project = rm.research_projects[0];
   }
   .content {
     max-width: 50rem;
-  }
-  .call {
-    margin: 0 0 1rem;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--qnotq-violet);
-    border-radius: 6px;
-    background: var(--bg-raised);
   }
   section + section {
     margin-top: 3rem;

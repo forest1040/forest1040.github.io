@@ -53,4 +53,4 @@ QNOTQ のロゴのタコとのつながりは [The Cycle](/about/the-cycle/#octo
 - [Qubitcoreと阪大、イオントラップ型量子コンピュータのクラウド基盤で共同研究](https://news.dellows.jp/106155/)（Dellows News, 2026-09）
 - [オープンソースで研究開発！OQTOPUSを使った量子コンピュータのクラウド化とDevOpsの取り組み](https://www.sbbit.jp/movie/sp/15393)（ビジネス+IT, 2025-06 講演、動画は会員限定）
 
-開発の経緯や裏話は、[研究活動](/about/research/)のページの講演・メディア掲載も参照してください。
+開発の経緯や裏話は、[Media](/media/)の講演・メディア掲載も参照してください。
