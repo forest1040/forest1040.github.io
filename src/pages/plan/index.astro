@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Content } from '../../data/plan.md';
+import { SITE } from '../../lib/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Plan — QNOTQ Lab',
+  url: new URL('/plan/', SITE.url).href,
+  dateModified: '2026-12-06',
+  author: { '@type': 'Person', name: SITE.author.name, alternateName: SITE.author.handle },
+};
+---
+
+<BaseLayout
+  title="Plan"
+  description="いま何を考え、何をするつもりなのか。FTQC を作りたい。そして、問題から実行環境・誤り訂正までを全体として最適化したい。"
+  image="/og/plan.png"
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="page-head">
+      <p class="eyebrow">QNOTQ Lab / plan</p>
+      <h1>Plan</h1>
+      <p>FTQC を作りたい。そして、問題から実行環境・誤り訂正までを全体として最適化したい。</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+</style>

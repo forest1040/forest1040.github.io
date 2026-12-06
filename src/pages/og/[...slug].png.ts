@@ -6,6 +6,7 @@ import { SITE } from '../../lib/site';
 export const getStaticPaths = (async () => {
   const fixed: { slug: string; og: OgInput }[] = [
     { slug: 'default', og: { kicker: 'Not Only Quantum', title: 'Notes, experiments, books, essays, and questionable ideas.' } },
+    { slug: 'plan', og: { kicker: 'Plan', title: 'FTQC を作りたい。そして全体を最適化したい' } },
     { slug: 'media', og: { kicker: 'Media', title: '取材・講演・執筆のご依頼を募集しています' } },
     { slug: 'labs', og: { kicker: 'Labs', title: '動いているソフトウェアと、その改造' } },
     { slug: 'books', og: { kicker: 'Books', title: '書いた本。公開しながら直していく' } },
