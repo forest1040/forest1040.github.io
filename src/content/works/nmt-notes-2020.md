@@ -31,6 +31,9 @@ url: "https://forest1040.growi.cloud/5f1ce8415b4fb90049c1abcf"
 - **OpenNMT-py ソースコードリーディング**: 準備、PyTorch と torchtext、前処理、学習、推論（Beam Search / Greedy Search、Encoder / Decoder、MultiHeadedAttention、LayerNorm など）
 - **OpenNMT-py-Simple (onps) の作成**: 工事中のまま
 
+同じ頃 Zenn に書いた [Transformerで翻訳AIを作成しようぜ](https://zenn.dev/forest1040/articles/4f81762ca58ba810129b)（2020-09）では、
+Google Colaboratory の GPU で、京都フリー翻訳タスク（KFTT）のコーパスを使って日英翻訳モデルを学習しています。
+
 ## その後
 
 ここで読んでいた Transformer は、6 年後に手元の Mac で巨大な MoE モデルとして動かすことになりました。

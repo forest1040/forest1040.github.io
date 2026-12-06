@@ -85,5 +85,6 @@ FTQC の研究成果や装置、各社のロードマップは変化し続けて
 
 ## 関連
 
+- Zenn の紹介記事: [各ベンダーのハードウェアから学ぶ FTQC 技術を公開しました](https://zenn.dev/forest1040/articles/57df25c2f784e7)
 - [ゼロから作る FTQCシミュレータ（基礎編）](/books/ftqc-book/): 表面符号と格子手術を、自分で実装して確かめる側の本
 - [Google Verifiable QCC 技術ガイド](/books/google-verifiable-qcc-guide/): 量子回路のコンパイルと最適化

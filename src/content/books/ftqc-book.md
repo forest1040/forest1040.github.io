@@ -94,4 +94,6 @@ uv run --locked python examples/ch25_d3_benchmark.py
 距離の一般化や、完全な X/Y/Z 相関残差の実装は含みません。実ハードウェアの性能を示すものではありません。
 コードは MIT、本文と教材図は CC BY 4.0 です。
 
+Zenn の紹介記事: [StimでFTQCシミュレータをゼロから作る本を公開しました（ソースコード付き）](https://zenn.dev/forest1040/articles/588f4d59dd3a68)
+
 [FTQC Vendor Guide](/books/ftqc-vendor-guide/) がハードウェアの側から FTQC を眺めるのに対して、こちらは自分で作って確かめる側の本です。
