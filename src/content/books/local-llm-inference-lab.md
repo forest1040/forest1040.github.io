@@ -5,7 +5,7 @@ description: >
 type: ["lab", "book"]
 published: 2026-12-04
 status: "beta"
-featured: true
+featured: false
 tags:
   - llm
   - inference

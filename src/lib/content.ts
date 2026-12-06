@@ -35,7 +35,7 @@ export const TYPE_LABEL: Record<string, string> = {
 export const STATUS_NOTE: Record<string, string> = {
   idea: 'まだアイデアの段階',
   experimental: '実験中。壊れていても気にしない',
-  beta: '公開しながら改善中',
+  beta: 'Perpetual beta: 公開した状態で改善し続けている',
   stable: 'ひとまず安定',
   archived: '更新終了',
 };
@@ -52,6 +52,10 @@ export async function getAll(): Promise<Entry[]> {
   const all = await Promise.all((['books', 'works', 'essays', 'toys'] as const).map(getSection));
   return all.flat().sort(byDate);
 }
+
+/** Top-page picks, in rank order (featured: 1, 2, 3 ... then featured: true). */
+export const featuredRank = (e: Entry) =>
+  typeof e.data.featured === 'number' ? e.data.featured : e.data.featured ? 1e6 : Infinity;
 
 export const entryUrl = (e: Entry) => `/${e.collection}/${e.id}/`;
 export const ogUrl = (e: Entry) => `/og/${e.collection}/${e.id}.png`;

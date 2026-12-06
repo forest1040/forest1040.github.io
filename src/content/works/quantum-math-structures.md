@@ -6,7 +6,7 @@ type: "note"
 published: 2026-12-04
 updated: 2026-12-05
 status: "beta"
-featured: true
+featured: false
 tags:
   - quantum
   - mathematics

@@ -15,7 +15,8 @@ const workSchema = z.object({
   published: z.coerce.date(),
   updated: z.coerce.date().optional(),
   status: z.enum(STATUSES).default('experimental'),
-  featured: z.boolean().default(false),
+  /** true or a rank (1, 2, 3, ...) to show on the top page in that order */
+  featured: z.union([z.boolean(), z.number().int().positive()]).default(false),
   draft: z.boolean().default(false),
   tags: z.array(z.string()).default([]),
   language: z.enum(['ja', 'en']).default('ja'),

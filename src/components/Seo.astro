@@ -8,12 +8,21 @@ export interface Props {
   type?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
+  /** Overrides the whole <title> (top page). */
+  fullTitle?: string;
 }
 
-const { title, description = SITE.description, image = '/og/default.png', type = 'website', jsonLd, noindex = false } =
-  Astro.props;
+const {
+  title,
+  description = SITE.description,
+  image = '/og/default.png',
+  type = 'website',
+  jsonLd,
+  noindex = false,
+  fullTitle: fullTitleProp,
+} = Astro.props;
 
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+const fullTitle = fullTitleProp ?? (title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 ---

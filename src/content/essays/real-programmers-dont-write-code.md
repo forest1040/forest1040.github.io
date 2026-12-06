@@ -5,7 +5,7 @@ description: >
 type: "essay"
 published: 2026-12-06
 status: "stable"
-featured: true
+featured: false
 tags:
   - ai
   - programming

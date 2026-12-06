@@ -6,7 +6,7 @@ type: "book"
 published: 2026-10-11
 updated: 2026-12-05
 status: "beta"
-featured: true
+featured: 2
 tags:
   - quantum
   - ftqc

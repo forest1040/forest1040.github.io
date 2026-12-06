@@ -1,73 +1,187 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { getAll, getSection } from '../lib/content';
+import { SECTIONS, entryUrl, featuredRank, formatDate, getAll, typeLabel } from '../lib/content';
 import { SITE } from '../lib/site';
 
 const all = await getAll();
-const featured = all.filter((e) => e.data.featured);
-const featuredIds = new Set(featured.map((e) => `${e.collection}/${e.id}`));
-const recent = all.filter((e) => !featuredIds.has(`${e.collection}/${e.id}`)).slice(0, 6);
-const counts = {
-  books: (await getSection('books')).length,
-  works: (await getSection('works')).length,
-  essays: (await getSection('essays')).length,
-  toys: (await getSection('toys')).length,
-};
+const featured = all
+  .filter((e) => featuredRank(e) !== Infinity)
+  .sort((a, b) => featuredRank(a) - featuredRank(b))
+  .slice(0, 3);
+const recent = all.slice(0, 6); // getAll() is sorted by updated ?? published, newest first
+
+const areas = [
+  {
+    name: 'Fault-Tolerant Quantum Computing',
+    text: '表面符号、格子手術、各社ハードウェアの誤り訂正。',
+    links: [
+      ['FTQC Vendor Guide', '/books/ftqc-vendor-guide/'],
+      ['FTQC Simulator', '/books/ftqc-book/'],
+    ],
+  },
+  {
+    name: 'Quantum Software & Systems',
+    text: '量子コンピュータを「実験室の装置」から「コンピュータシステム」へ。クラウド、スケジューリング、運用。',
+    links: [
+      ['OQTOPUS', '/works/oqtopus/'],
+      ['Quantum Multiprogramming', '/works/quantum-multiprogramming/'],
+    ],
+  },
+  {
+    name: 'Compilers, Simulation & Verification',
+    text: '量子回路のコンパイルと最適化、状態ベクトルシミュレータ、検証可能な計算。',
+    links: [
+      ['Google Verifiable QCC Guide', '/books/google-verifiable-qcc-guide/'],
+      ['Scaluq on Apple GPU', '/works/scaluq-apple-gpu/'],
+    ],
+  },
+  {
+    name: 'Not Only Quantum: AI / LLM',
+    text: 'ローカル LLM 推論の理論と実装。手元の Mac で巨大 MoE を回す。',
+    links: [
+      ['Local LLM Inference Lab', '/books/local-llm-inference-lab/'],
+      ['ds4 Metal hacks', '/works/ds4-metal/'],
+    ],
+  },
+];
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: SITE.name,
   url: SITE.url,
-  description: SITE.description,
+  description: SITE.homeDescription,
   inLanguage: ['ja', 'en'],
-  author: { '@type': 'Person', name: SITE.author.name, alternateName: SITE.author.handle, url: SITE.author.github },
+  author: {
+    '@type': 'Person',
+    name: SITE.author.name,
+    alternateName: SITE.author.handle,
+    url: new URL('/about/', SITE.url).href,
+    sameAs: [SITE.author.github, SITE.author.x],
+  },
 };
 ---
 
-<BaseLayout jsonLd={jsonLd}>
+<BaseLayout fullTitle={SITE.homeTitle} description={SITE.homeDescription} jsonLd={jsonLd}>
+  <!-- 01 / Hero -->
   <section class="hero">
-    <img class="mark" src="/logo/qnotq-mark.png" alt="QNOTQ mark: red octopus Q, violet X, blue Q with a star" width="1184" height="568" />
+    <img
+      class="mark"
+      src="/logo/qnotq-mark.png"
+      alt="QNOTQ mark: red octopus Q, violet X, blue Q with a star"
+      width="1184"
+      height="568"
+    />
     <div class="copy">
       <h1>{SITE.name}</h1>
       <p class="tagline">{SITE.tagline}</p>
-      <p class="sub">Notes, experiments, books,<br />essays, and questionable ideas.</p>
-      <p class="by">by <a href="/about/#forest1040">{SITE.author.handle}</a></p>
+      <p class="who">
+        Independent research lab by <a href="/about/">Toshio Mori</a> (forest1040).
+      </p>
+      <p class="sub">
+        Quantum computing, systems, software &amp; experiments —<br />published early, revised in public.
+      </p>
+      <p class="ja">量子計算・システム・ソフトウェアを、作りながら考える個人研究室。</p>
+      <p class="cta">
+        <a class="btn primary" href="/books/">Books</a>
+        <a class="btn primary" href="/works/">Works</a>
+        <a class="btn" href={SITE.author.github} rel="me noopener">GitHub ↗</a>
+      </p>
     </div>
   </section>
 
-  {
-    featured.length > 0 && (
-      <section aria-labelledby="featured">
-        <h2 id="featured" class="eyebrow section-title">Featured</h2>
-        <div class="grid">
-          {featured.map((e) => (
-            <WorkCard entry={e} />
-          ))}
-        </div>
-      </section>
-    )
-  }
+  <!-- 02 / Featured -->
+  <section aria-labelledby="featured">
+    <div class="section-head">
+      <h2 id="featured" class="eyebrow">Featured</h2>
+      <a href="/books/" class="more">View all books &amp; works →</a>
+    </div>
+    <div class="grid featured">
+      {featured.map((e) => <WorkCard entry={e} />)}
+    </div>
+  </section>
 
-  {
-    recent.length > 0 && (
-      <section aria-labelledby="recent">
-        <h2 id="recent" class="eyebrow section-title">Recently</h2>
-        <div class="grid">
-          {recent.map((e) => (
-            <WorkCard entry={e} />
-          ))}
-        </div>
-      </section>
-    )
-  }
+  <!-- 03 / Recent updates -->
+  <section aria-labelledby="recent">
+    <div class="section-head">
+      <h2 id="recent" class="eyebrow">Recent updates</h2>
+      <a href="/rss.xml" class="more">RSS →</a>
+    </div>
+    <ol class="updates">
+      {
+        recent.map((e) => (
+          <li>
+            <time datetime={(e.data.updated ?? e.data.published).toISOString()}>
+              {formatDate(e.data.updated ?? e.data.published).replaceAll('-', '.')}
+            </time>
+            <span class="what">
+              <span class="kind">
+                {SECTIONS[e.collection].title} / {typeLabel(e)} · {e.data.updated ? 'updated' : 'published'}
+              </span>
+              <a href={entryUrl(e)}>{e.data.title}</a>
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
 
-  <section class="sections" aria-label="Sections">
-    <a href="/books/"><span class="eyebrow">Books · {counts.books}</span><strong>Books, free as PDF</strong></a>
-    <a href="/works/"><span class="eyebrow">Works · {counts.works}</span><strong>Labs, notes, guides, slides</strong></a>
-    <a href="/essays/"><span class="eyebrow">Essays · {counts.essays}</span><strong>Essays, satire, jokes</strong></a>
-    <a href="/toys/"><span class="eyebrow">Toys · {counts.toys}</span><strong>Hacks, demos, odd experiments</strong></a>
+  <!-- 04 / Research areas -->
+  <section aria-labelledby="areas">
+    <div class="section-head">
+      <h2 id="areas" class="eyebrow">Research areas</h2>
+      <a href="/about/research/" class="more">Publications &amp; talks →</a>
+    </div>
+    <div class="areas">
+      {
+        areas.map((a) => (
+          <div class="area">
+            <h3>{a.name}</h3>
+            <p>{a.text}</p>
+            <p class="links">
+              {a.links.map(([label, href]) => (
+                <a href={href}>{label}</a>
+              ))}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 05 / Open lab -->
+  <section class="open-lab" aria-labelledby="open-lab">
+    <h2 id="open-lab" class="eyebrow">Open lab · Perpetual beta</h2>
+    <ol>
+      <li><strong>Publish early.</strong><span>完成を待たずに公開する。</span></li>
+      <li><strong>Verify where possible.</strong><span>手で計算し、コードで確かめ、検証条件を書く。</span></li>
+      <li><strong>Share code &amp; reproducible environments.</strong><span>PDF と一緒に、動くリポジトリを出す。</span></li>
+      <li><strong>Revise in public.</strong><span>指摘を受けて、公開したまま直し続ける。</span></li>
+    </ol>
+    <p class="note">
+      β 版なのは雑だからではなく、公開された状態で改善し続けているからです。<a href="/essays/perpetual-beta/"
+        >永遠のβ版について →</a
+      >
+    </p>
+  </section>
+
+  <!-- 06 / About -->
+  <section class="about" aria-labelledby="about-head">
+    <h2 id="about-head" class="eyebrow">About</h2>
+    <p>
+      森俊夫（Toshio Mori / forest1040）。大阪大学 量子情報・量子生命研究センター（QIQB）で、量子コンピュータ・クラウド
+      OQTOPUS や Qulacs / Scaluq などのソフトウェア、国産量子コンピュータの運用に携わっています。
+      QNOTQ Lab では、仕事の外側も含めて、作ったもの・調べたこと・考えたことを公開しています。
+    </p>
+    <p class="links">
+      <a href="/about/">About</a>
+      <a href="/about/research/#papers">Publications</a>
+      <a href="/about/research/#talks">Talks</a>
+      <a href={SITE.author.github} rel="me noopener">GitHub</a>
+      <a href={SITE.author.x} rel="me noopener">X</a>
+      <a href="/about/#why">Why QNOTQ?</a>
+    </p>
   </section>
 </BaseLayout>
 
@@ -91,49 +205,170 @@ const jsonLd = {
   }
   .tagline {
     font-size: clamp(1.25rem, 3vw, 1.6rem);
-    margin: 0.25rem 0 1.25rem;
+    margin: 0.1rem 0 1.25rem;
+  }
+  .who {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+  }
+  .who a {
     color: var(--text);
   }
   .sub {
     color: var(--text-muted);
-    margin: 0 0 1rem;
+    margin: 0 0 0.5rem;
   }
-  .by {
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
+  .ja {
     color: var(--text-faint);
+    font-size: 0.9rem;
+    margin: 0 0 1.5rem;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
     margin: 0;
   }
-  section + section {
-    margin-top: 3.5rem;
+  .btn {
+    display: inline-block;
+    padding: 0.45rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
   }
-  .section-title {
+  .btn:hover {
+    color: var(--text);
+    border-color: #3a4180;
+  }
+  .btn.primary {
+    color: var(--text);
+    border-color: var(--qnotq-violet);
+  }
+  .btn.primary:hover {
+    background: var(--qnotq-violet);
+  }
+  section + section {
+    margin-top: 4rem;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
     margin: 0 0 1rem;
+  }
+  .section-head h2 {
+    margin: 0;
     font-weight: 400;
   }
-  .sections {
+  .more {
+    font-size: 0.875rem;
+  }
+  .featured {
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  }
+  .updates {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .updates li {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .updates time {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-faint);
+    padding-top: 0.15rem;
+  }
+  .what {
+    display: flex;
+    flex-direction: column;
+  }
+  .kind {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .what a {
+    color: var(--text);
+  }
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
     gap: 1px;
     background: var(--line);
     border: 1px solid var(--line);
     border-radius: 8px;
     overflow: hidden;
   }
-  .sections a {
+  .area {
+    background: var(--bg);
+    padding: 1.25rem;
+  }
+  .area h3 {
+    font-size: 1rem;
+    margin: 0 0 0.4rem;
+  }
+  .area p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.6rem !important;
+    font-size: 0.85rem;
+  }
+  .open-lab ol {
+    list-style: none;
+    counter-reset: step;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+  }
+  .open-lab li {
+    counter-increment: step;
+    padding: 1rem 1.1rem;
+    border-left: 2px solid var(--qnotq-violet);
+    background: var(--bg-raised);
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    padding: 1.25rem;
-    background: var(--bg);
-    color: var(--text);
-    text-decoration: none;
   }
-  .sections a:hover {
-    background: var(--bg-raised);
+  .open-lab li::before {
+    content: '0' counter(step);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-faint);
   }
-  .sections strong {
-    font-weight: 500;
+  .open-lab li span {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+  .open-lab .note {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 1rem 0 0;
+  }
+  .about p {
+    max-width: var(--measure);
+    color: var(--text-muted);
+    margin: 0;
   }
   @media (max-width: 720px) {
     .hero {
@@ -143,6 +378,10 @@ const jsonLd = {
     }
     .mark {
       max-width: 18rem;
+    }
+    .updates li {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
     }
   }
 </style>

@@ -50,7 +50,8 @@ const links = [
   <article>
     <header class="page-head entry-head">
       <p class="eyebrow">
-        <a href={`/${entry.collection}/`}>{section.title}</a> / <span class="type">{typeLabel(entry)}</span>
+        <a href="/">QNOTQ Lab</a> / <a href={`/${entry.collection}/`}>{section.title}</a> /
+        <span class="type">{typeLabel(entry)}</span>
       </p>
       <h1>{d.title}</h1>
       <p class="lead">{d.description}</p>
@@ -98,7 +99,8 @@ const links = [
     <footer class="entry-foot">
       {d.tags.length > 0 && <p class="tags">{d.tags.map((t) => <Tag name={t} />)}</p>}
       <p class="living">
-        This is a living document. 公開しながら直していきます。誤りや感想は
+        <strong>Perpetual beta.</strong> Published early. Verified where possible. Revised in public.<br />
+        公開した状態で検証し、直し続けています。誤りの指摘や感想は
         {d.github ? <a href={`${d.github}/issues`}>GitHub Issues</a> : <a href={SITE.author.github}>GitHub</a>}
         へどうぞ。
       </p>
