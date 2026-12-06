@@ -10,7 +10,7 @@ const { entry } = Astro.props;
 const d = entry.data;
 ---
 
-<article class="card">
+<article class="card" data-types={d.type.join(" ")}>
   <div class="meta">
     <span class="eyebrow type">{typeLabel(entry)}</span>
     <StatusBadge status={d.status} />

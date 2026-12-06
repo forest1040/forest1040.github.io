@@ -85,5 +85,5 @@ FTQC の研究成果や装置、各社のロードマップは変化し続けて
 
 ## 関連
 
-- [ゼロから作る FTQCシミュレータ（基礎編）](/works/ftqc-book/): 表面符号と格子手術を、自分で実装して確かめる側の本
+- [ゼロから作る FTQCシミュレータ（基礎編）](/books/ftqc-book/): 表面符号と格子手術を、自分で実装して確かめる側の本
 - [Google Verifiable QCC 技術ガイド](/works/google-verifiable-qcc-guide/): 量子回路のコンパイルと最適化

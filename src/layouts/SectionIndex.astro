@@ -1,7 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { SECTIONS, getSection, type Section } from '../lib/content';
+import { SECTIONS, TYPE_LABEL, getSection, type Section } from '../lib/content';
 
 export interface Props {
   section: Section;
@@ -9,6 +9,13 @@ export interface Props {
 const { section } = Astro.props;
 const meta = SECTIONS[section];
 const entries = await getSection(section);
+
+// Type tabs (only when the section mixes several types, i.e. Works).
+const ORDER = ['book', 'lab', 'note', 'guide', 'slides', 'essay', 'toy'];
+const counts = new Map<string, number>();
+for (const e of entries) for (const t of e.data.type) counts.set(t, (counts.get(t) ?? 0) + 1);
+const tabs = ORDER.filter((t) => counts.has(t)).map((t) => ({ id: t, label: TYPE_LABEL[t] ?? t, count: counts.get(t)! }));
+const showTabs = tabs.length > 1;
 ---
 
 <BaseLayout title={meta.title} description={meta.lead} image={`/og/${section}.png`}>
@@ -19,8 +26,22 @@ const entries = await getSection(section);
   </header>
   <slot />
   {
+    showTabs && (
+      <div class="tabs" role="tablist" aria-label="種類で絞り込む">
+        <a role="tab" href="#all" data-tab="all" aria-selected="true">
+          All <span class="n">{entries.length}</span>
+        </a>
+        {tabs.map((t) => (
+          <a role="tab" href={`#${t.id}`} data-tab={t.id} aria-selected="false">
+            {t.label} <span class="n">{t.count}</span>
+          </a>
+        ))}
+      </div>
+    )
+  }
+  {
     entries.length > 0 ? (
-      <div class="grid">
+      <div class="grid" data-tab-panel>
         {entries.map((e) => (
           <WorkCard entry={e} />
         ))}
@@ -31,7 +52,53 @@ const entries = await getSection(section);
   }
 </BaseLayout>
 
+<script>
+  // Filter cards by type; the current tab is kept in the URL hash (#book, #lab, ...).
+  const tabs = [...document.querySelectorAll<HTMLAnchorElement>('[data-tab]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-tab-panel] [data-types]')];
+  function select(id: string) {
+    if (!tabs.some((t) => t.dataset.tab === id)) id = 'all';
+    for (const t of tabs) t.setAttribute('aria-selected', String(t.dataset.tab === id));
+    for (const c of cards) c.hidden = id !== 'all' && !(c.dataset.types ?? '').split(' ').includes(id);
+  }
+  if (tabs.length) {
+    window.addEventListener('hashchange', () => select(location.hash.slice(1)));
+    select(location.hash.slice(1));
+  }
+</script>
+
 <style>
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: -1rem 0 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs a {
+    padding: 0.5rem 0.9rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tabs a:hover {
+    color: var(--text);
+  }
+  .tabs a[aria-selected='true'] {
+    color: var(--text);
+    border-bottom-color: var(--qnotq-violet);
+  }
+  .n {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-faint);
+    margin-left: 0.2rem;
+  }
+  [data-tab-panel] [hidden] {
+    display: none;
+  }
   .empty {
     color: var(--text-muted);
   }
