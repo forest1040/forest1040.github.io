@@ -69,7 +69,7 @@ function normalize(type, it) {
     authors: authors.length ? authors : undefined,
     role: text(it.book_owner_range) || undefined,
     kind: it.work_type ?? undefined,
-    url: bestLink(it) ?? Object.entries(LINK_OVERRIDES).find(([k]) => title.startsWith(k))?.[1],
+    url: (bestLink(it) ?? Object.entries(LINK_OVERRIDES).find(([k]) => title.startsWith(k))?.[1])?.replace(/[?&]previewpass=[^&]*/, ''),
     peerReviewed: it.referee === true || undefined,
     source: it['@id']?.replace('https://api.researchmap.jp/', 'https://researchmap.jp/').replace(/\?.*$/, ''),
   };

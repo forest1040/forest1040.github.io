@@ -50,5 +50,7 @@ QNOTQ のロゴのタコとのつながりは [The Cycle](/about/the-cycle/#octo
 - [ベンダー・ロックインにさようなら！ 量子プログラムの変換・最適化ソフトウェアをユーザーが選択](https://resou.osaka-u.ac.jp/ja/research/2025/20250204_1)（大阪大学, 2025-02）
 - [世界初！量子コンピュータの「空きスペース」をフル活用 計算待ち時間を短縮する量子マルチプログラミングを開発](https://resou.osaka-u.ac.jp/ja/research/2026/20260609_1)（大阪大学, 2026-06）
 - [Qubitcore、大阪大学QIQB「OQTOPUS」チームと共同研究を開始](https://prtimes.jp/main/html/rd/p/000000012.000166227.html)（PR TIMES, 2026-09）
+- [Qubitcoreと阪大、イオントラップ型量子コンピュータのクラウド基盤で共同研究](https://news.dellows.jp/106155/)（Dellows News, 2026-09）
+- [オープンソースで研究開発！OQTOPUSを使った量子コンピュータのクラウド化とDevOpsの取り組み](https://www.sbbit.jp/movie/sp/15393)（ビジネス+IT, 2025-06 講演、動画は会員限定）
 
 開発の経緯や裏話は、[研究活動](/about/research/)のページの講演・メディア掲載も参照してください。
