@@ -824,4 +824,4 @@ AI時代に怖いのは、何も抽象化できないことではない。
 
 ---
 
-<small>前の話: [第八話　顧客が本当に必要だったもの](/essays/ai-programming-clinic-08/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
+<small>前の話: [第八話　顧客が本当に必要だったもの](/essays/ai-programming-clinic-08/)。次の話: [第十話　型付けとお片付け](/essays/ai-programming-clinic-10/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
