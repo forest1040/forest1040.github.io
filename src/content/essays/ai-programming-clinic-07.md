@@ -396,4 +396,4 @@ AIはテストを大量に書ける。だからこそ怖いのは、実装とテ
 
 ---
 
-<small>前の話: [第六話　A/Bテスト](/essays/ai-programming-clinic-06/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
+<small>前の話: [第六話　A/Bテスト](/essays/ai-programming-clinic-06/)。次の話: [第八話　顧客が本当に必要だったもの](/essays/ai-programming-clinic-08/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
