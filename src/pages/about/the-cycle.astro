@@ -31,6 +31,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       量子は目的ではありません。残したいのは変化、反転、そして前進です。
     </p>
 
+    <h2>X gate</h2>
+    <p>
+      量子計算で <span class="math">X</span> といえば Pauli-X、つまり量子版の NOT ゲートです。
+      落ち着いた基底状態 <span class="math">|0⟩</span> に一発入れると、<span class="math">|1⟩</span> へ跳ね上がる。
+    </p>
+    <span class="math math-block">X|0⟩ = |1⟩</span>
+    <p>
+      だから <strong>Q NOT Q</strong> は、そのまま <span class="math">Q X Q<sup>†</sup></span> と読めます。
+      名前の真ん中にある NOT が、ロゴの真ん中にある X です。
+    </p>
+    <p>
+      しかも <span class="math">Tr(X) = 0</span>。トレースだけ見れば何も起きていないのに、状態はひっくり返っている。
+      帳尻は合ったまま、中身だけが変わる。じっとしている基底状態から叩き起こして、次の準位へ上げる。
+      QNOTQ Lab がやりたいのは、そういう励起です。
+    </p>
+
     <h2>riverrun</h2>
     <p>
       James Joyce の <cite>Finnegans Wake</cite> は、最後の文が冒頭の “riverrun” へ戻っていく循環の本です。
