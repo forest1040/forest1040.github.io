@@ -6,7 +6,7 @@ type: ["book", "guide"]
 published: 2026-11-08
 updated: 2026-12-05
 status: "beta"
-featured: false
+featured: 3
 tags:
   - quantum
   - compiler

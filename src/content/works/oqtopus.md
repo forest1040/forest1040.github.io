@@ -5,7 +5,7 @@ description: >
 type: "lab"
 published: 2025-03-24
 status: "stable"
-featured: true
+featured: false
 tags:
   - quantum
   - cloud

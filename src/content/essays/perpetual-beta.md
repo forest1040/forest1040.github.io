@@ -5,7 +5,7 @@ description: >
 type: "essay"
 published: 2026-12-05
 status: "stable"
-featured: true
+featured: false
 tags:
   - publishing
   - joke
