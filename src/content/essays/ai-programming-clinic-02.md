@@ -541,4 +541,4 @@ Forever Deployed Engineer。
 
 ---
 
-<small>前の話: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。<br />田中さんが出てくるもう一本: [コードは10倍速くなった。会議は10倍速くならない](/essays/code-10x-meetings-not/)。「三年前に退職しました」のほうの田中さんです。</small>
+<small>前の話: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。次の話: [第三話　SES面談の達人](/essays/ai-programming-clinic-03/)。<br />田中さんが出てくるもう一本: [コードは10倍速くなった。会議は10倍速くならない](/essays/code-10x-meetings-not/)。「三年前に退職しました」のほうの田中さんです。</small>
