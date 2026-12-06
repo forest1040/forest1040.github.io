@@ -27,7 +27,8 @@ Put a Markdown (or MDX) file in one of:
 
 | Directory              | URL               | `type`                          |
 | ---------------------- | ----------------- | ------------------------------- |
-| `src/content/works/`   | `/works/<file>/`  | `book` / `lab` / `note` / `guide` / `slides` |
+| `src/content/books/`   | `/books/<file>/`  | `book` (+ e.g. `lab`)           |
+| `src/content/works/`   | `/works/<file>/`  | `lab` / `note` / `guide` / `slides` |
 | `src/content/essays/`  | `/essays/<file>/` | `essay`                         |
 | `src/content/toys/`    | `/toys/<file>/`   | `toy`                           |
 
@@ -79,7 +80,7 @@ Analytics (optional): set the repository variable `PUBLIC_CF_BEACON_TOKEN` to a 
 ```
 public/          logo/, images/, files/ (PDFs; slides in files/slides/), favicon.svg
 src/components/  Header, Footer, WorkCard, Tag, StatusBadge, Seo, toys/
-src/content/     works/, essays/, toys/
+src/content/     books/, works/, essays/, toys/
 src/layouts/     BaseLayout, EntryLayout, SectionIndex
 src/lib/         site.ts (site constants), content.ts (queries), og.ts (OG renderer)
 src/pages/       index, works/, essays/, toys/, about/, 404, rss.xml, robots.txt, og/

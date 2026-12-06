@@ -1,12 +1,16 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-export type Section = 'works' | 'essays' | 'toys';
+export type Section = 'books' | 'works' | 'essays' | 'toys';
 export type Entry = CollectionEntry<Section>;
 
 export const SECTIONS: Record<Section, { title: string; lead: string }> = {
+  books: {
+    title: 'Books',
+    lead: '書いた本。PDF で無料公開し、公開しながら直していく Living Documents。',
+  },
   works: {
     title: 'Works',
-    lead: 'Books, labs, notes, guides, and slides. 技術成果物の一覧。',
+    lead: 'Labs, notes, guides, and slides. 技術成果物の一覧。',
   },
   essays: {
     title: 'Essays',
@@ -45,7 +49,7 @@ export async function getSection(section: Section): Promise<Entry[]> {
 }
 
 export async function getAll(): Promise<Entry[]> {
-  const all = await Promise.all((['works', 'essays', 'toys'] as const).map(getSection));
+  const all = await Promise.all((['books', 'works', 'essays', 'toys'] as const).map(getSection));
   return all.flat().sort(byDate);
 }
 

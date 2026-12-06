@@ -18,7 +18,7 @@ github: "https://github.com/forest1040/ds4"
 
 [ds4](https://github.com/antirez/ds4) は、DeepSeek 4 Flash / PRO を Metal、CUDA、ROCm で動かすローカル推論エンジンです。
 そのフォークで、Mac Studio（M3 Ultra, 512 GiB）の上で巨大 MoE を少しでも速く、少しでも多く動かすための改造を続けています。
-理論側の解説は [Local LLM Inference Lab](/works/local-llm-inference-lab/) にあり、こちらはその実装と計測の現場です。
+理論側の解説は [Local LLM Inference Lab](/books/local-llm-inference-lab/) にあり、こちらはその実装と計測の現場です。
 
 ## upstream へ出している PR
 
