@@ -6,7 +6,7 @@ type: "lab"
 published: 2026-12-03
 updated: 2026-12-05
 status: "experimental"
-featured: false
+featured: 2
 tags:
   - llm
   - inference

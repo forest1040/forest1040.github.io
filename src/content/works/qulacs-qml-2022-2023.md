@@ -55,7 +55,7 @@ Qulacs をバックエンドにした量子機械学習ライブラリ [scikit-q
 - **Qulacs → Scaluq**: 2023 年の記事で「今、新しい量子回路シミュレータを開発中」と書いていたのが、Kokkos ベースの後継 [Scaluq](https://github.com/qulacs/scaluq) です。GPU や Apple Silicon への展開は [Scaluq on Apple GPU](/works/scaluq-apple-gpu/) に。
 - **scikit-qulacs → scikit-quri**: 実機での実行を主な対象にした [scikit-quri](https://github.com/Qulacs-Osaka/scikit-quri) に引き継がれています。使い方はハンズオンのスライド [量子回路シミュレータと量子機械学習ライブラリによるプログラミング入門](/works/quantum-programming-qml-slides/) で。
 - **MNISQ → 論文**: [MNISQ: A Large-Scale Quantum Circuit Dataset for Machine Learning on/for Quantum Computers in the NISQ era](https://doi.org/10.48550/arXiv.2306.16627)（[Research](/about/research/#papers)）。
-- 2023 年の記事で「最近少しずつ実機の制御系にも手を出しつつある」と書いた先が、[OQTOPUS](/works/oqtopus/) と国産量子コンピュータの運用です。
+- 2023 年の記事で「最近少しずつ実機の制御系にも手を出しつつある」と書いた先が、[OQTOPUS](/labs/oqtopus/) と国産量子コンピュータの運用です。
 
 2023 年の記事の最後に書いた一文は、今もそのまま思っています。
 

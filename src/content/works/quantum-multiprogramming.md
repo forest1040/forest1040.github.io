@@ -38,7 +38,7 @@ url: "https://resou.osaka-u.ac.jp/ja/research/2026/20260609_1"
 3. 結合したプログラムを実機で実行する
 4. 測定結果を、結合前のプログラムごとに分割して返す
 
-[OQTOPUS](/works/oqtopus/) では `multi_manual` というジョブ種別として実装されています。
+[OQTOPUS](/labs/oqtopus/) では `multi_manual` というジョブ種別として実装されています。
 [oqtopus-client](https://github.com/oqtopus-team/oqtopus-client) から使う場合は、OpenQASM 3 のプログラムを配列で渡すだけです。
 
 ```python

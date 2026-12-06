@@ -20,6 +20,7 @@ export const SITE = {
 
 export const NAV = [
   { href: '/books/', label: 'Books' },
+  { href: '/labs/', label: 'Labs' },
   { href: '/works/', label: 'Works' },
   { href: '/essays/', label: 'Essays' },
   { href: '/toys/', label: 'Toys' },

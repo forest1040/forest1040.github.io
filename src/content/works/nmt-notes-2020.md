@@ -37,4 +37,4 @@ Google Colaboratory の GPU で、京都フリー翻訳タスク（KFTT）のコ
 ## その後
 
 ここで読んでいた Transformer は、6 年後に手元の Mac で巨大な MoE モデルとして動かすことになりました。
-推論の理論と実装は [Local LLM Inference Lab](/books/local-llm-inference-lab/)、Metal カーネルの改造は [ds4 Metal hacks](/works/ds4-metal/) にあります。
+推論の理論と実装は [Local LLM Inference Lab](/books/local-llm-inference-lab/)、Metal カーネルの改造は [ds4 Metal hacks](/labs/ds4-metal/) にあります。
