@@ -457,4 +457,4 @@ AI時代の面談対策とは、完璧な答えを作ることではないのか
 
 ---
 
-<small>前の話: [第二話　FDEの悪夢](/essays/ai-programming-clinic-02/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。<br />「全体としてよく構成された」が最初に出てくるのは第一話です。</small>
+<small>前の話: [第二話　FDEの悪夢](/essays/ai-programming-clinic-02/)。次の話: [第四話　デスマーチ](/essays/ai-programming-clinic-04/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。<br />「全体としてよく構成された」が最初に出てくるのは第一話です。</small>
