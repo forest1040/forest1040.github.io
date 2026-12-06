@@ -14,6 +14,7 @@ export const SITE = {
     display: 'Toshio Mori / forest1040',
     github: 'https://github.com/forest1040',
     x: 'https://x.com/forest1040',
+    email: 'forest1040@gmail.com',
   },
   locale: 'ja_JP',
 } as const;
