@@ -1,20 +1,26 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { SECTIONS, TYPE_LABEL, getSection, type Section } from '../lib/content';
+import { SECTIONS, SERIES, TYPE_LABEL, getSection, tabKeys, type Entry, type Section } from '../lib/content';
 
 export interface Props {
   section: Section;
+  /** Entries from other sections also listed here (their cards still link to their own pages). */
+  also?: Entry[];
 }
-const { section } = Astro.props;
+const { section, also = [] } = Astro.props;
 const meta = SECTIONS[section];
-const entries = await getSection(section);
+const byDate = (a: Entry, b: Entry) =>
+  (b.data.updated ?? b.data.published).valueOf() - (a.data.updated ?? a.data.published).valueOf();
+const entries = [...(await getSection(section)), ...also].sort(byDate);
 
 // Type tabs (only when the section mixes several types, i.e. Works).
 const ORDER = ['book', 'lab', 'note', 'guide', 'slides', 'essay', 'toy'];
 const counts = new Map<string, number>();
-for (const e of entries) for (const t of e.data.type) counts.set(t, (counts.get(t) ?? 0) + 1);
-const tabs = ORDER.filter((t) => counts.has(t)).map((t) => ({ id: t, label: TYPE_LABEL[t] ?? t, count: counts.get(t)! }));
+for (const e of entries) for (const t of tabKeys(e)) counts.set(t, (counts.get(t) ?? 0) + 1);
+const tabs = [...ORDER, ...Object.keys(SERIES)]
+  .filter((t) => counts.has(t))
+  .map((t) => ({ id: t, label: TYPE_LABEL[t] ?? SERIES[t] ?? t, count: counts.get(t)! }));
 const showTabs = tabs.length > 1;
 ---
 
@@ -32,7 +38,7 @@ const showTabs = tabs.length > 1;
           All <span class="n">{entries.length}</span>
         </a>
         {tabs.map((t) => (
-          <a role="tab" href={`#${t.id}`} data-tab={t.id} aria-selected="false">
+          <a role="tab" href={`#${t.id}`} data-tab={t.id} data-series={t.id in SERIES ? '' : undefined} aria-selected="false">
             {t.label} <span class="n">{t.count}</span>
           </a>
         ))}
@@ -60,6 +66,11 @@ const showTabs = tabs.length > 1;
     if (!tabs.some((t) => t.dataset.tab === id)) id = 'all';
     for (const t of tabs) t.setAttribute('aria-selected', String(t.dataset.tab === id));
     for (const c of cards) c.hidden = id !== 'all' && !(c.dataset.types ?? '').split(' ').includes(id);
+    // A series tab lists its episodes from the first one (slugs end in 01, 02, ...); other tabs keep newest first.
+    const series = tabs.find((t) => t.dataset.tab === id)?.hasAttribute('data-series');
+    const href = (c: HTMLElement) => c.querySelector('a')?.getAttribute('href') ?? '';
+    const seq = series ? [...cards].sort((a, b) => href(a).localeCompare(href(b))) : [];
+    for (const c of cards) c.style.order = series ? String(seq.indexOf(c)) : '';
   }
   if (tabs.length) {
     window.addEventListener('hashchange', () => select(location.hash.slice(1)));

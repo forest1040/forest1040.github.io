@@ -24,6 +24,8 @@ const workSchema = z.object({
   github: z.url().optional(),
   pdf: z.string().optional(),
   url: z.url().optional(),
+  /** Series key (see SERIES in src/lib/content.ts). A series gets its own tab in the section index. */
+  series: z.string().optional(),
   /** X に投稿した原文がある場合のリンク（QNOTQ Lab = 原本 / X = 配信経路） */
   x: z.url().optional(),
 });

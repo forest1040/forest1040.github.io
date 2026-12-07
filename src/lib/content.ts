@@ -64,7 +64,15 @@ export const featuredRank = (e: Entry) =>
 export const entryUrl = (e: Entry) => `/${e.collection}/${e.id}/`;
 export const ogUrl = (e: Entry) => `/og/${e.collection}/${e.id}.png`;
 
-export const typeLabel = (e: Entry) => e.data.type.map((t) => TYPE_LABEL[t] ?? t).join(' + ');
+export const SERIES: Record<string, string> = {
+  'ai-shindanshitsu': 'AI診断室',
+};
+
+export const typeLabel = (e: Entry) =>
+  e.data.series ? `${SERIES[e.data.series] ?? e.data.series}` : e.data.type.map((t) => TYPE_LABEL[t] ?? t).join(' + ');
+
+/** Tab keys of an entry in a section index: its series if it has one, otherwise its types. */
+export const tabKeys = (e: Entry): string[] => (e.data.series ? [e.data.series] : e.data.type);
 
 export const formatDate = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
