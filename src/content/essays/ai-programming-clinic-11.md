@@ -754,4 +754,4 @@ Slack
 
 ---
 
-<small>前の話: [第十話　型付けとお片付け](/essays/ai-programming-clinic-10/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
+<small>前の話: [第十話　型付けとお片付け](/essays/ai-programming-clinic-10/)。次の話: [第十二話　スタートアップ](/essays/ai-programming-clinic-12/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
