@@ -734,4 +734,4 @@ language: "ja"
 
 ---
 
-<small>前の話: [第十四話　おでん](/essays/ai-programming-clinic-14/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
+<small>前の話: [第十四話　おでん](/essays/ai-programming-clinic-14/)。次の話: [第十六話　P = NP](/essays/ai-programming-clinic-16/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
