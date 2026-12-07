@@ -668,4 +668,4 @@ language: "ja"
 
 ---
 
-<small>前の話: [第十三話　基本情報技術者試験](/essays/ai-programming-clinic-13/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
+<small>前の話: [第十三話　基本情報技術者試験](/essays/ai-programming-clinic-13/)。次の話: [第十五話　ロードマップ](/essays/ai-programming-clinic-15/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
