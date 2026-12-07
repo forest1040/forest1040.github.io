@@ -659,4 +659,4 @@ while (budget > 0) {
 
 ---
 
-<small>前の話: [第十一話　開発合宿](/essays/ai-programming-clinic-11/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
+<small>前の話: [第十一話　開発合宿](/essays/ai-programming-clinic-11/)。次の話: [第十三話　基本情報技術者試験](/essays/ai-programming-clinic-13/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
