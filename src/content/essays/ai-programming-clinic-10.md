@@ -896,4 +896,4 @@ AIなら型はいくらでも細かくできる。しかし、型を付けるこ
 
 ---
 
-<small>前の話: [第九話　振替休日と振替輸送](/essays/ai-programming-clinic-09/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
+<small>前の話: [第九話　振替休日と振替輸送](/essays/ai-programming-clinic-09/)。次の話: [第十一話　開発合宿](/essays/ai-programming-clinic-11/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
