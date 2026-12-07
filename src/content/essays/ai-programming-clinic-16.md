@@ -664,4 +664,10 @@ language: "ja"
 
 ---
 
+**「確認できる」と「解ける」の違いを、自分の手で測ってみたくなったら。**
+『[コンピュータに解けない問題はあるのか？ ― 動かして学ぶ P・NP・量子計算](/books/intro-computational-complexity/)』は、トランプの並べ替え、ナップサック、地図の 3 色塗りを実際に動かしながら、P、NP、P = NP 問題、そして量子計算までを一本道でたどる入門書です。
+前提は高校数学まで。PDF は無料で読めます。
+
+---
+
 <small>前の話: [第十五話　ロードマップ](/essays/ai-programming-clinic-15/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
