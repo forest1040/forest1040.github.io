@@ -670,4 +670,4 @@ language: "ja"
 
 ---
 
-<small>前の話: [第十五話　ロードマップ](/essays/ai-programming-clinic-15/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
+<small>前の話: [第十五話　ロードマップ](/essays/ai-programming-clinic-15/)。次の話: [第十七話　名古屋めし](/essays/ai-programming-clinic-17/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
