@@ -45,8 +45,12 @@ export const STATUS_NOTE: Record<string, string> = {
 };
 
 const visible = (e: Entry) => import.meta.env.DEV || !e.data.draft;
+// Dates carry no time of day, so break same-day ties: an update to an existing entry first,
+// then by id descending (so series episodes -16, -15, ... come newest first).
 const byDate = (a: Entry, b: Entry) =>
-  (b.data.updated ?? b.data.published).valueOf() - (a.data.updated ?? a.data.published).valueOf();
+  (b.data.updated ?? b.data.published).valueOf() - (a.data.updated ?? a.data.published).valueOf() ||
+  Number(!!b.data.updated) - Number(!!a.data.updated) ||
+  b.id.localeCompare(a.id, undefined, { numeric: true });
 
 export async function getSection(section: Section): Promise<Entry[]> {
   return (await getCollection(section, visible)).sort(byDate);
