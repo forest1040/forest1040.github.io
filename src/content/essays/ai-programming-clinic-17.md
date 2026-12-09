@@ -1220,4 +1220,4 @@ AIは、対象を特徴量へ分解し、その指標を最大化するのが得
 
 ---
 
-<small>前の話: [第十六話　P = NP](/essays/ai-programming-clinic-16/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
+<small>前の話: [第十六話　P = NP](/essays/ai-programming-clinic-16/)。次の話: [第十八話　定額働き放題](/essays/ai-programming-clinic-18/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
