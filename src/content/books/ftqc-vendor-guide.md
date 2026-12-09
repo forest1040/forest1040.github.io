@@ -1,10 +1,10 @@
 ---
 title: "FTQC Vendor Guide: 各ベンダーのハードウェアから学ぶ FTQC 技術"
 description: >
-  物理実装から誤り訂正・論理演算・実行系まで。6 つのハードウェア方式を共通の物差しで読み比べる、全 375 ページの日本語技術ガイド（公開レビュー版）。
+  物理実装から誤り訂正・論理演算・実行系まで。6 つのハードウェア方式を共通の物差しで読み比べる、全 383 ページの日本語技術ガイド（公開レビュー版）。
 type: ["book", "guide"]
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-09
 status: "beta"
 featured: 1
 tags:
@@ -22,9 +22,9 @@ pdf: "https://forest1040.github.io/ftqc-vendor-guide/FTQC_Vendor_Guide.pdf"
 
 **Physics → Codes → Execution.** Six platforms, one threshold.
 
-- 公開レビュー版 v2026.12.2 / 日本語 / 全 375 ページ / PDF 約 3 MB
-- 基礎調査の基準日: 2026 年 11 月 14 日 / 本文最終改訂日: 2026 年 12 月 5 日
-- **[PDF を読む](https://forest1040.github.io/ftqc-vendor-guide/FTQC_Vendor_Guide.pdf)** ・ [ガイドのページ](https://forest1040.github.io/ftqc-vendor-guide/) ・ [GitHub](https://github.com/forest1040/ftqc-vendor-guide)
+- 公開レビュー版 v2026.12.5 / 日本語 / 全 383 ページ / PDF 約 3 MB
+- 基礎調査の基準日: 2026 年 11 月 14 日 / 本文最終改訂日: 2026 年 12 月 9 日
+- **[PDF を読む](https://forest1040.github.io/ftqc-vendor-guide/FTQC_Vendor_Guide.pdf)** ・ [ガイドのページ](https://forest1040.github.io/ftqc-vendor-guide/) ・ [GitHub](https://github.com/forest1040/ftqc-vendor-guide) ・ [リリース一覧](https://github.com/forest1040/ftqc-vendor-guide/releases)
 
 ## 6 つの方式、同じ一つの目標
 
@@ -66,7 +66,11 @@ pdf: "https://forest1040.github.io/ftqc-vendor-guide/FTQC_Vendor_Guide.pdf"
 ## この公開版で扱う内容
 
 初回公開版では、ゲートの仕組みや原子の輸送を図解し、量子計算機と HPC の連携事例を追補しました。
+v2026.12.5 では、Google がカラーコードを表面符号とどう使い分けているかと、中性原子への参入を追補しています。
 
+- **分散 FTQC と入力確定後の待ち時間**: secp256k1 を例に、公開鍵が判明する前の準備と判明後の計算を分けた分散 FTQC の資源推定（約 21 秒）。IonQ の 1 試行約 25.7 日や cat 方式の RSA-2048 の期待実行時間とは、時間の起点と対象問題が異なること
+- **IonQ のチップ製造と Shor の資源見積もり**: SkyWater 買収と Superion 256 の製造状況、2027・2028 年の計画。Walking Cat 上の Shor の見積もりと、secp256k1 の楕円曲線離散対数の見積もり（約 2 万物理量子ビット・1 試行約 26 日）を、実機実証ではない設計研究として解説
+- **Google のカラーコードと表面符号**: Willow でのカラーコードの距離 3→5 の誤り抑制と、横断 Clifford・magic state の注入・格子手術。表面符号を主軸に、カラーコードを論理操作と資源準備に使う位置付けと、2026 年の中性原子参入
 - **超伝導の高速 QEC と接続設計**: トランズモンの制御・測定が誤り訂正の周期と誤り予算にどう影響するか。Google の論理メモリ実験と IBM の符号・接続設計
 - **イオントラップのゲートと輸送**: CZ ゲートの構成、レーザーパワーとゲート時間の関係、イオンの分離・合流と輸送経路の選び方
 - **中性原子の制御と精度**: Rydberg ブロッケードによる CZ ゲートのパルス列、レーザーパワー・速度・精度の関係、光ピンセットによる原子の再配置
