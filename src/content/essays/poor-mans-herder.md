@@ -3,7 +3,7 @@ title: "貧乏人のためのHerder ― サーバを買わずに、計算機を�
 description: >
   Herder 用の常時稼働サーバは置かない。Herder と Codex は手元のノートPCで動かし、重い計算だけを HPC・GPU・QPU に投げて、MacBook を閉じて寝る。制御端末は寝てもいい。計算端末だけ働けばいい。
 type: "essay"
-published: 2026-12-09
+published: 2026-12-09T08:51:00+09:00
 status: "stable"
 featured: false
 tags:

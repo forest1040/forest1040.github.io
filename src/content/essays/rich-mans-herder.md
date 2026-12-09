@@ -3,7 +3,7 @@ title: "富豪のためのHerder ― 潤沢な資源を遊ばせない"
 description: >
   「貧乏人のためのHerder」の逆。GPUサーバもクラスタもクラウドもHPCもQPUもあるなら、問題は計算資源の遊休時間である。全部試して、測って、有望な構成へ集中する。具体的な設定もAIに考えさせる。どうせトークンも大量にあるんだから。
 type: "essay"
-published: 2026-12-09
+published: 2026-12-09T08:59:00+09:00
 status: "stable"
 featured: false
 tags:

@@ -4,7 +4,7 @@ description: >
   「先生、名古屋じゃないものが食べられないんです」。名古屋めしスコアを最大化して黒い一万点を作ったプロダクトマネージャと、何でも三分割する医師と、The Rolling Stones の看護師の話。
 type: "essay"
 series: "ai-shindanshitsu"
-published: 2026-12-09
+published: 2026-12-09T08:05:00+09:00
 status: "stable"
 featured: false
 tags:

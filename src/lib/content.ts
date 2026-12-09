@@ -78,5 +78,7 @@ export const typeLabel = (e: Entry) =>
 /** Tab keys of an entry in a section index: its series if it has one, otherwise its types. */
 export const tabKeys = (e: Entry): string[] => (e.data.series ? [e.data.series] : e.data.type);
 
+// Dates may carry a time of day (e.g. 2026-12-09T23:40+09:00) to order same-day entries;
+// always show the calendar date in Japan time, whatever the build machine's zone.
 export const formatDate = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(d);

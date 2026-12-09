@@ -4,7 +4,7 @@ description: >
   物理実装から誤り訂正・論理演算・実行系まで。6 つのハードウェア方式を共通の物差しで読み比べる、全 383 ページの日本語技術ガイド（公開レビュー版）。
 type: ["book", "guide"]
 published: 2026-12-05
-updated: 2026-12-09
+updated: 2026-12-09T17:15:00+09:00
 status: "beta"
 featured: 1
 tags:

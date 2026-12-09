@@ -4,7 +4,7 @@ description: >
   「先生、私、サブスクになりました」。月額固定で使い放題になった社員と、従量課金剤を注射する医師と、429 TOO MANY REQUESTS の看護師の話。
 type: "essay"
 series: "ai-shindanshitsu"
-published: 2026-12-09
+published: 2026-12-09T23:46:00+09:00
 status: "stable"
 featured: false
 tags:
