@@ -507,4 +507,4 @@ Retry-After: tomorrow**
 
 ---
 
-<small>前の話: [第十七話　名古屋めし](/essays/ai-programming-clinic-17/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
+<small>前の話: [第十七話　名古屋めし](/essays/ai-programming-clinic-17/)。次の話: [第十九話　ポジショナルプレー](/essays/ai-programming-clinic-19/)。最初から: [第一話　コードが読めない](/essays/ai-programming-clinic-01/)。</small>
