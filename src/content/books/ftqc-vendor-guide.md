@@ -1,10 +1,10 @@
 ---
 title: "FTQC Vendor Guide: 各ベンダーのハードウェアから学ぶ FTQC 技術"
 description: >
-  物理実装から誤り訂正・論理演算・実行系まで。6 つのハードウェア方式を共通の物差しで読み比べる、全 383 ページの日本語技術ガイド（公開レビュー版）。
+  物理実装から誤り訂正・論理演算・実行系まで。6 つのハードウェア方式を共通の物差しで読み比べる、全 386 ページの日本語技術ガイド（公開レビュー版）。
 type: ["book", "guide"]
 published: 2026-12-05
-updated: 2026-12-09T17:15:00+09:00
+updated: 2026-12-12T10:53:00+09:00
 status: "beta"
 featured: 1
 tags:
@@ -22,8 +22,8 @@ pdf: "https://forest1040.github.io/ftqc-vendor-guide/FTQC_Vendor_Guide.pdf"
 
 **Physics → Codes → Execution.** Six platforms, one threshold.
 
-- 公開レビュー版 v2026.12.5 / 日本語 / 全 383 ページ / PDF 約 3 MB
-- 基礎調査の基準日: 2026 年 11 月 14 日 / 本文最終改訂日: 2026 年 12 月 9 日
+- 公開レビュー版 v2026.12.7 / 日本語 / 全 386 ページ / PDF 約 3 MB
+- 基礎調査の基準日: 2026 年 11 月 14 日 / 本文最終改訂日: 2026 年 12 月 12 日
 - **[PDF を読む](https://forest1040.github.io/ftqc-vendor-guide/FTQC_Vendor_Guide.pdf)** ・ [ガイドのページ](https://forest1040.github.io/ftqc-vendor-guide/) ・ [GitHub](https://github.com/forest1040/ftqc-vendor-guide) ・ [リリース一覧](https://github.com/forest1040/ftqc-vendor-guide/releases)
 
 ## 6 つの方式、同じ一つの目標
@@ -66,8 +66,11 @@ pdf: "https://forest1040.github.io/ftqc-vendor-guide/FTQC_Vendor_Guide.pdf"
 ## この公開版で扱う内容
 
 初回公開版では、ゲートの仕組みや原子の輸送を図解し、量子計算機と HPC の連携事例を追補しました。
-v2026.12.5 では、Google がカラーコードを表面符号とどう使い分けているかと、中性原子への参入を追補しています。
+v2026.12.5 では、Google がカラーコードを表面符号とどう使い分けているかと、中性原子への参入を追補しました。
+v2026.12.7 では、分散 Walking Cat のモジュール間論理測定と、ベル対を受け取ってから蒸留するまでの工程を図解しました。
 
+- **分散 Walking Cat**: モジュール間の論理測定とベル対蒸留の図解。19 台構成が単一装置と同等の実行時間になるための供給条件
+- **IQM の QEC 研究環境と量子・GPU 連携**: Halocene の公開仕様とロードマップ、設計ツールと QEC 講座。IQM と AMD が実機と GPU を使って検証した小規模の量子化学ワークフロー
 - **分散 FTQC と入力確定後の待ち時間**: secp256k1 を例に、公開鍵が判明する前の準備と判明後の計算を分けた分散 FTQC の資源推定（約 21 秒）。IonQ の 1 試行約 25.7 日や cat 方式の RSA-2048 の期待実行時間とは、時間の起点と対象問題が異なること
 - **IonQ のチップ製造と Shor の資源見積もり**: SkyWater 買収と Superion 256 の製造状況、2027・2028 年の計画。Walking Cat 上の Shor の見積もりと、secp256k1 の楕円曲線離散対数の見積もり（約 2 万物理量子ビット・1 試行約 26 日）を、実機実証ではない設計研究として解説
 - **Google のカラーコードと表面符号**: Willow でのカラーコードの距離 3→5 の誤り抑制と、横断 Clifford・magic state の注入・格子手術。表面符号を主軸に、カラーコードを論理操作と資源準備に使う位置付けと、2026 年の中性原子参入
