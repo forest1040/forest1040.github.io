@@ -31,6 +31,8 @@ const imageUrl = new URL(v(image), Astro.site);
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex" />}
+<!-- Google Search Console ownership (URL-prefix property https://forest1040.github.io/) -->
+<meta name="google-site-verification" content="zqDhswQi69UzrntQUpY373XFdaUBa5blNA1545wGxeI" />
 
 <meta property="og:site_name" content={SITE.name} />
 <meta property="og:title" content={title ?? SITE.name} />
