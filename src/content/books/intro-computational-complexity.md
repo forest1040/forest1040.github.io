@@ -1,7 +1,7 @@
 ---
 title: "コンピュータに解けない問題はあるのか？ ― 動かして学ぶ P・NP・量子計算"
 description: >
-  トランプ 8 枚の並べ替え実験から、P・NP・還元・NP 完全・Grover・BQP、そして「理論上速い ≠ 現実に速い」の損益分岐点まで。高校数学程度・プログラミング未経験から読める、Python 実験つきの入門書。
+  トランプ 8 枚の並べ替え実験から、P・NP・還元・NP 完全・Grover・BQP、「理論上速い ≠ 現実に速い」の損益分岐点まで。高校数学程度・プログラミング未経験から読める、Python 実験つきの入門書。
 type: "book"
 published: 2026-12-07
 status: "beta"
@@ -17,9 +17,9 @@ url: "https://forest1040.github.io/intro-computational-complexity/"
 pdf: "https://forest1040.github.io/intro-computational-complexity/intro-complexity.pdf"
 ---
 
-「答え合わせが簡単なら、解くのも簡単なのか？」「量子コンピュータなら難しいパズルも一瞬で解けるのか？」
-この二つの問いを、トランプ 8 枚の実験と数値表・グラフを手がかりに、一本道でたどる入門書です。
-前提は高校数学まで。線形代数や量子力学の予備知識も、プログラミング経験も要りません。
+答え合わせが簡単な問題は、解くのも簡単なのか。量子コンピュータなら難しいパズルも一瞬で解けるのか。
+この二つの問いを、トランプ 8 枚の実験と数値表・グラフを使って順に説明する入門書です。
+前提は高校数学までです。線形代数や量子力学の知識も、プログラミング経験も要りません。
 本文は全 111 ページ（前付 6 ページ＋本文・付録 105 ページ）です。
 
 ## 書いた経緯
@@ -36,7 +36,7 @@ pdf: "https://forest1040.github.io/intro-computational-complexity/intro-complexi
 **Run → Measure → Name & Define → Apply.**
 
 まず身近な例を動かして数字の違いを確かめ、名前と記号はあとから添える、という順で書いています。
-各章は本文（約 6 割）と「★ もう少し正確に知りたい人へ」の発展節（約 4 割）の二層構造で、本文だけでも読み切れます。
+各章は本文（約 6 割）と「★ もう少し正確に知りたい人へ」の発展節（約 4 割）の二層構造で、本文だけでも読めます。
 
 ## 3 部構成
 
@@ -50,7 +50,7 @@ pdf: "https://forest1040.github.io/intro-computational-complexity/intro-complexi
 
 ## Python で再現する
 
-本書の 13 枚の図と実測表は、すべて同梱の Python 実験スクリプトで生成しています。
+本書の 13 枚の図と実測表は、同梱の Python 実験スクリプトで生成しています。
 
 ```bash
 git clone https://github.com/forest1040/intro-computational-complexity.git

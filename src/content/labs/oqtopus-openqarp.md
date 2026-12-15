@@ -45,5 +45,5 @@ observable = SparsePauliOp.from_list([("ZZ", 1.0), ("XX", 0.5)])
 print(estimator.run([(bell, observable)], precision=0.05).result()[0].data.evs)  # 1.5
 ```
 
-「ローカルではできるだけ何もしない」のが設計方針です。
-回路をどう実機に合わせるかはクラウド側（OQTOPUS のトランスパイラ）の仕事なので、手元で勝手に最適化しません。
+設計方針は、ローカルではできるだけ何もしないことです。
+回路を実機に合わせる処理はクラウド側（OQTOPUS のトランスパイラ）が担当するので、手元では最適化しません。

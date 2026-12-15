@@ -1,7 +1,7 @@
 ---
 title: "ds4 Metal hacks: DeepSeek V4.1 と Inkling 2 Small を M3 Ultra で回す"
 description: >
-  ローカル LLM 推論エンジン ds4 の Metal バックエンドに、DeepSeek V4.1 の recurrent-depth 推論と Inkling 2 Small 対応を足し、M3 Ultra 向けにカーネルを詰めていく実験。
+  ローカル LLM 推論エンジン ds4 の Metal バックエンドに、DeepSeek V4.1 の recurrent-depth 推論と Inkling 2 Small 対応を足し、M3 Ultra 向けにカーネルを調整している。
 type: "lab"
 published: 2026-12-03
 updated: 2026-12-05
@@ -17,8 +17,8 @@ github: "https://github.com/forest1040/ds4"
 ---
 
 [ds4](https://github.com/antirez/ds4) は、DeepSeek 4 Flash / PRO を Metal、CUDA、ROCm で動かすローカル推論エンジンです。
-そのフォークで、Mac Studio（M3 Ultra, 512 GiB）の上で巨大 MoE を少しでも速く、少しでも多く動かすための改造を続けています。
-理論側の解説は [Local LLM Inference Lab](/books/local-llm-inference-lab/) にあり、こちらはその実装と計測の現場です。
+そのフォークで、Mac Studio（M3 Ultra, 512 GiB）上で大きな MoE を速く、多く動かすための改造をしています。
+理論側の解説は [Local LLM Inference Lab](/books/local-llm-inference-lab/) にあります。こちらは実装と計測のページです。
 
 ## upstream へ出している PR
 
@@ -40,9 +40,9 @@ DeepSeek-V4.1-Flash（IQ2_XXS / Q2_K）、M3 Ultra 512 GiB での計測です（
 
 - 選択 KV の 16 ヘッド共有（#1384）: 32 Ki コンテキストで prefill 812 → 832 tok/s（+2.4%）。デコード速度とメモリは変わらない
 - indexer キー再利用（#1387）: 256 Ki の prefill で 743 → 754 tok/s（+1.4%）。129,280 トークン分のロジットはビット単位で一致
-- recurrent-depth（#1382）: GPU コマンド時間は 27.17 → 47.46 ms/token。層を 2 回通すぶんの代償を、どこで払っているかをトレースで分解している
+- recurrent-depth（#1382）: GPU コマンド時間は 27.17 → 47.46 ms/token。層を 2 回通すぶんのコストが、どこにかかっているかをトレースで分解している
 
-1〜3% ずつの改善を、結果がビット単位で変わらないことを確かめながら積み上げていく作業です。
+1〜3% ずつの改善を、結果がビット単位で変わらないことを確かめながら積み上げています。
 地味ですが、手元の Mac で巨大な MoE モデルが動いているのを見るのは、なかなか楽しいものです。
 
 ## 進行中のブランチ
