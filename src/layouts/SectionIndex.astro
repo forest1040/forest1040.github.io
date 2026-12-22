@@ -27,7 +27,7 @@ const showTabs = tabs.length > 1;
 <BaseLayout title={meta.title} description={meta.lead} image={`/og/${section}.png`}>
   <header class="page-head">
     <p class="eyebrow">QNOTQ Lab / {section}</p>
-    <h1>{meta.title}</h1>
+    <h1 class="display-title">{meta.title}</h1>
     <p>{meta.lead}</p>
   </header>
   <slot />

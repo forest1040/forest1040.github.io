@@ -101,7 +101,7 @@ const project = rm.research_projects[0];
 >
   <header class="page-head">
     <p class="eyebrow"><a href="/about/">About</a> / research</p>
-    <h1>Research</h1>
+    <h1 class="display-title">Research</h1>
     <p>
       森俊夫（Toshio Mori）としての研究活動の記録です。量子コンピュータを「実験室の装置」から「コンピュータシステム」にするためのソフトウェアと運用が主な仕事です。
     </p>
@@ -128,32 +128,32 @@ const project = rm.research_projects[0];
       </section>
 
       <section id="awards">
-        <h2>Awards</h2>
+        <h2 class="display-title">Awards</h2>
         <ul>{rm.awards.map((a) => <Pub title={a.title} date={a.date} url={a.url} venue={a.venue} />)}</ul>
       </section>
 
       <section id="books">
-        <h2>Books</h2>
+        <h2 class="display-title">Books</h2>
         <ul>{books.map((b) => <Pub title={b.title} date={b.date} url={b.url} venue={'venue' in b ? b.venue : undefined} note={b.note} />)}</ul>
       </section>
 
       <section id="software">
-        <h2>Software</h2>
+        <h2 class="display-title">Software</h2>
         <ul>{software.map((s) => <Pub title={s.title} url={s.url} note={s.note} extra={s.extra} />)}</ul>
       </section>
 
       <section id="papers">
-        <h2>Papers</h2>
+        <h2 class="display-title">Papers</h2>
         <ul>{rm.published_papers.map((p) => <Pub title={p.title} date={p.date} url={p.url} authors={p.authors} venue={p.venue} />)}</ul>
       </section>
 
       <section id="events">
-        <h2>Events</h2>
+        <h2 class="display-title">Events</h2>
         <ul>{events.map((e) => <Pub title={e.title} date={e.date} url={e.url} venue={e.venue} note={e.note} />)}</ul>
       </section>
 
       <section id="talks-media">
-        <h2>Talks &amp; Media</h2>
+        <h2 class="display-title">Talks &amp; Media</h2>
         <p>講演とメディア掲載は <a href="/media/">Media</a> ページにまとめています。</p>
       </section>
     </div>
@@ -203,6 +203,9 @@ const project = rm.research_projects[0];
     font-size: 1.35rem;
     margin: 0 0 0.75rem;
     scroll-margin-top: 1.5rem;
+  }
+  h2.display-title {
+    font-size: 1.15rem;
   }
   .profile dl {
     display: grid;

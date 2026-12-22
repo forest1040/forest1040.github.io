@@ -21,7 +21,7 @@ const jsonLd = {
 >
   <header class="page-head">
     <p class="eyebrow">QNOTQ Lab / media</p>
-    <h1>Media</h1>
+    <h1 class="display-title">Media</h1>
     <p>取材記事、報道、講演の記録です。量子コンピュータを「実験室の装置」から「コンピュータシステム」にする話を、いろいろな場所でしています。</p>
   </header>
 
@@ -46,12 +46,12 @@ const jsonLd = {
   </nav>
 
   <section id="press">
-    <h2>Media &amp; Press</h2>
+    <h2 class="display-title">Media &amp; Press</h2>
     <ul>{media.map((m) => <Pub title={m.title} date={m.date} url={m.url} authors={m.authors} venue={m.venue} />)}</ul>
   </section>
 
   <section id="talks">
-    <h2>Talks</h2>
+    <h2 class="display-title">Talks</h2>
     <ul>
       {
         talks.map((p) => (
@@ -153,6 +153,9 @@ const jsonLd = {
   }
   h2 {
     scroll-margin-top: 1.5rem;
+  }
+  h2.display-title {
+    font-size: 1.15rem;
   }
   .src {
     margin-top: 3rem;
