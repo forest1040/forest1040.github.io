@@ -139,3 +139,7 @@ curl -fsS http://127.0.0.1:8012/v1/chat/completions \
   -m /path/to/DeepSeek-V4.1-Flash-1214-MXFP4-experts.gguf \
   --ctx 65536 --host 127.0.0.1 --port 8011 --batched-session 1
 ```
+
+---
+
+<small>続き: [TensorFold SiOQ v0.9.8 の Prefill 高速化と 2 件のバグ修正（ds4 との再比較）](/essays/deepseek-v41-tensorfold-v098-prefill-and-fixes/)。</small>
