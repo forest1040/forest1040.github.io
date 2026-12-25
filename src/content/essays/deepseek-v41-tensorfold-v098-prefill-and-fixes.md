@@ -180,4 +180,4 @@ index b306a12c..c890a9e1 100644
 
 ---
 
-<small>前の記事: [DeepSeek-V4.1-Flash-1214 を M3 Ultra で実測比較する（ds4 と TensorFold）](/essays/deepseek-v41-ds4-vs-tensorfold/)。</small>
+<small>前の記事: [DeepSeek-V4.1-Flash-1214 を M3 Ultra で実測比較する（ds4 と TensorFold）](/essays/deepseek-v41-ds4-vs-tensorfold/) / 続き: [DeepSeek-V4.1 の Prefill を M3 Ultra の GPU と Apple Neural Engine で並列化する（1,008 tok/s 到達と LatentLoop 検証）](/essays/deepseek-v41-tensorfold-ane-and-latentloop/)。</small>
