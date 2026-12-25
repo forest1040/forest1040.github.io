@@ -15,7 +15,7 @@ language: "ja"
 github: "https://github.com/forest1040/Marlin"
 ---
 
-> この記事は [TensorFold SiOQ v0.9.8 の Prefill 高速化と 2 件のバグ修正（ds4 との再比較）](/essays/deepseek-v41-tensorfold-v098-prefill-and-fixes/) の続き（2026 年 12 月 25 日の実装と計測の記録）です。
+> この記事は [TensorFold SiOQ v0.9.8 の Prefill 高速化と 2 件のバグ修正（ds4 との再比較）](/essays/deepseek-v41-tensorfold-v098-prefill-and-fixes/) および [DeepSeek-V4.1 に追加学習なしの潜在空間 CoT（Soft Thinking + Marlin RMS 整合）を入れて DSpark MTP と比較する](/essays/deepseek-v41-soft-thinking-latentloop/) の続き（2026 年 12 月 25 日のハードウェア並列化と統合評価の記録）です。
 > 初回の比較は [DeepSeek-V4.1-Flash-1214 を M3 Ultra で実測比較する（ds4 と TensorFold）](/essays/deepseek-v41-ds4-vs-tensorfold/)、自律コーディング評価は [ローカル LLM に量子誤り訂正の「距離 2 バグ」を直させてみた](/essays/local-llm-ftqc-d2-to-d3/) にまとめています。
 
 Mac Studio（Apple M3 Ultra: 80 コア GPU + 32 コア Apple Neural Engine + 512 GiB Unified Memory）で `DeepSeek-V4.1-Flash-1214`（`SiOQ-L0-msimd` + Engram + DSpark MTP）を動かすと、80 コアの GPU がフル稼働している間、隣の 32 コア Apple Neural Engine（ANE）は消費エネルギー `0.0 mJ` で遊んでいます。
@@ -162,4 +162,4 @@ FP16 で懸念される中間活性化のオーバーフロー（`> 65,504`）�
 
 ---
 
-<small>前の記事: [TensorFold SiOQ v0.9.8 の Prefill 高速化と 2 件のバグ修正（ds4 との再比較）](/essays/deepseek-v41-tensorfold-v098-prefill-and-fixes/)。</small>
+<small>前の記事: [TensorFold SiOQ v0.9.8 の Prefill 高速化と 2 件のバグ修正（ds4 との再比較）](/essays/deepseek-v41-tensorfold-v098-prefill-and-fixes/) / 対になる記事（推論アルゴリズム編）: [DeepSeek-V4.1 に追加学習なしの潜在空間 CoT（Soft Thinking + Marlin RMS 整合）を入れて DSpark MTP と比較する](/essays/deepseek-v41-soft-thinking-latentloop/)。</small>
