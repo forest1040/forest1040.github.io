@@ -1,9 +1,10 @@
 ---
 title: "DeepSeek-V4.1 に追加学習なしの潜在空間 CoT（Soft Thinking + Marlin RMS 整合）を入れて DSpark MTP と比較する"
 description: >
-  Mac Studio（M3 Ultra / 512 GiB）の TensorFold 環境で、DeepSeek-V4.1-Flash-1214 の <think> 区間に上位候補トークン埋め込みを確率混合する Soft Thinking と Marlin 系 RMS ノルム整合を実装し、投機デコード（DSpark MTP）との損益分岐から 5 分野 24 問の対比較・統計検定、既定 OFF とした採否判断までを記録した。
+  Mac Studio（M3 Ultra / 512 GiB）の TensorFold 環境で、DeepSeek-V4.1-Flash-1214 の <think> 区間に上位候補トークン埋め込みを確率混合する Soft Thinking と Marlin 系 RMS ノルム整合、さらに DSpark ドラフト混合ベクトルを一括検証する投機的 Soft Thinking（Draft-Soft Batch Verify）まで実装し、5 分野 24 問の対比較・SoC 電力収支・採否判断を記録した。
 type: "essay"
 published: 2026-12-25T18:10:00+09:00
+updated: 2026-12-25T22:00:00+09:00
 status: "stable"
 featured: false
 tags:
@@ -120,23 +121,57 @@ Phase 2 で凍結した `F1`（`K=8, alpha=0.50, T_soft=1.0, RMS=pre`）を DSpa
 
 ---
 
-## 6. 採否判断と使い分け
+## 6. 追記：真の投機的ソフトシンク（Draft-Soft Batch Verify）の実装と 24 問パレート検証
 
-以上の結果から、設計書で事前に決めていた採否ルールに従い、次の運用方針に落ち着きました。
+ここまでの結果で、区間切替 `G1` が正答率（`17 / 24`）を上げながら壁時計時間（`1,281.9s` vs 純 DSpark `844.9s`）で負けた理由ははっきりしています。`G1` は「40 層本体が出した確率分布で作った混合ベクトルだけを次ステップの入力と認める」ため、`<think>` の間ずっと 287 GiB の重みを 1 トークンずつ読み直して `36.4 tok/s` に落ちていたからです。
 
-- 普段使い・OpenCode エージェントの既定設定: 不採用（`TF_DSV41_SOFT_THINK=0`、純 DSpark MTP を維持）。無効時のメモリ・速度オーバーヘッドは完全にゼロであり、ツールを何十ターンも回すエージェント用途では `61〜90 tok/s` で回る純 DSpark の方が制限時間内に約 1.4〜1.8 倍多くの検証サイクルを回せます。
-- 1 発回答の難問・トークン予算制約時のオプトイン機能: 採用（統合運用ブランチ `feat/dsv41-ane-latentloop` に保持）。ツール実行なしの 1 発回答で組合せ数学・多段論理・複雑なコードトレースを解かせるときや、`max_tokens` 上限が厳しいときには、`G1`（`TF_DSV41_SOFT_THINK=1 TF_DSV41_SOFT_K=8 TF_DSV41_SOFT_ALPHA=0.50 TF_DSV41_SOFT_RMS=pre TF_DSV41_SOFT_MODE=segment`）が離散ベースラインに対して負けなし（1 勝 0 敗）の精度優先モードとして機能します。
+では、`<think>` の中でも DSpark MTP の複数行一括検証をそのまま回す「投機的 Soft Thinking（Draft-Soft Batch Verify）」は組めないでしょうか。
+
+TensorFold の 3 層 DSpark ドラフタは、本体第 37〜39 層の特徴タップと本体の `lm_head`（`129,280` 語彙）に加え、rank-256 の Markov 2-gram 遷移バイアスを持っています。そこで `TF_DSV41_SOFT_MODE=speculative` として次の 3 段階を実装しました。
+
+1. DSpark 並列ブロック `[anchor, noise x 4]` の先頭行（`anchor`）にも直前の保留混合ベクトル `z_0` を `tf_dsv41_soft_embed` で注入し（`ANCHOR=1`）、GPU で抽出した上位 128 候補に Markov 遷移補正を加えたロジットから、通常語彙 `[3, 128000)` の上位 `K = 8` 分布と Marlin `RMS=pre` 正規化済みのドラフト混合ベクトル列 `(z_hat_1 .. z_hat_4)` を構築します。
+2. 40 層本体の 1 パス Verify に複数行連続ベクトル `[z_0, z_hat_1 .. z_hat_4]` をまとめて投入し、各行の真の 40 層ロジットから代表トークン `a_j` と真のソフト混合ベクトル `z_j` を同時に得ます。
+3. 先頭から順に「代表トークン一致 `a_j == a_hat_j`」かつ「アンカー項 `(1 - alpha) * E[a_j]` を除いた純ソフト成分同士のコサイン類似度 `soft_cos >= tau`」を満たす行だけを採択し、最初の不一致行 `j*` で `Verified.stops` を立てて `kv.rewindCarry` で未採用 KV と圧縮器 `carry` を巻き戻します（混合後の全ベクトル同士でコサインを取ると、`0.5 * E[a_j]` を共有するせいで 2 位以下が直交していても `0.5` 以上に底上げされてしまうため、純ソフト成分で判定するのがポイントです）。
+
+まず同値性ゲートとして、`ALPHA=0.0` では純 DSpark と 4 ケースすべて SHA-256 が 0-byte 完全一致し、逆に `TAU=1.01` で全ドラフト行を毎回強制棄却・巻き戻しさせると、開発 6 課題（計 `1,396` `<think>` トークン）すべてで 1 行逐次の `G1` と出力 SHA-256 が 1 ビットの狂いもなく一致しました。さらにその厳密軌跡上でトークン一致（`87.5%`）した行の `soft_cos` を測ると、中央値 `p50 = 1.0000`・25% 点 `p25 = 0.9979`・10% 点 `p10 = 0.9656` と、3 層 DSpark＋Markov が 40 層本体のソフト分布を驚くほど正確に近似していました。
+
+開発 6 課題スイープで最速かつ全問正答だった凍結構成 `S*`（`soft_cos >= 0.80, ANCHOR=1`）と、閾値を絞った比較点 `S_098`（`soft_cos >= 0.98`）を同じ 24 難問（`IOReport` SoC 電力計測つき）で評価した結果が次の表です。
+
+| 条件 | `<think>` 内の動作 | 平均確定長 `m_bar` | `<think>` 速度 | 24 問正答数 | 総壁時計時間（正答あたり秒数） | SoC 総電力量 |
+|---|---|---:|---:|:---:|---:|---:|
+| `D` 純 DSpark 離散 | 離散ドラフト一括 Verify (`SOFT=0`) | 約 `3.3` | `61.42 tok/s` | `16 / 24` | `844.9 s` (`52.80 s`) | — |
+| `G1` 区間厳密 Soft | 毎ステップ 40 層 1 行 Soft | `1.00` | `36.43 tok/s` | `17 / 24` | `1,281.9 s` (`75.40 s`) | — |
+| `G3` 動的切替 Soft | `margin <= 2.5` のみ 1 行 Soft | — | `50.77 tok/s` | `16 / 24` | `984.2 s` (`61.51 s`) | — |
+| `S_098` 投機的 Soft | Draft-Soft 一括 Verify (`tau = 0.98`) | `2.55` | `50.73 tok/s` | `16 / 24` | `962.8 s` (`60.17 s`) | `152.15 kJ` (`9.51 kJ/正答`) |
+| `S*` 投機的 Soft *(凍結)* | Draft-Soft 一括 Verify (`tau = 0.80`) | `3.16` | `59.89 tok/s` | `16 / 24` | `843.0 s` (`52.69 s`) | `136.37 kJ` (`8.52 kJ/正答`) |
+
+1. 壁時計ペナルティの完全解消: `S*`（`tau = 0.80`）は全 24 問平均で `m_bar = 3.159` トークン/ラウンド（`<think>` 速度 `59.89 tok/s`、長文多段では最大 `m_bar = 4.27`・`72.7 tok/s`）を達成し、`G1` の `1,281.9s` を `843.0s`（`-34.2%`、対 `G1` 秒/正答差の 95% CI `[-40.67s, -10.47s]`）まで縮めて、純離散 DSpark `D`（`844.9s`）と同等以上の実時間に到達しました。
+2. 動的切替 `G3` の完全上位互換: `S*` は `G3` と 24 問すべての正誤が完全一致（離散 `D` が落とした数学 `math_grid_odd2x2` を正答して数学 `4/6`、CRUXEval コードトレース 5 問は `3,497` tok・`60.5s` で `D` 比 `-24.6%` トークン削減・`-22.7%` 時間短縮）した上で、総時間を `-14.4%` 有意に短縮（95% CI `[-16.55s, -4.53s]`）しました。
+3. 厳格閾値 `tau = 0.98` とのパレート比較: 閾値を `0.98` まで絞っても（条件付き採択率 `80.8%`）24 問の正答集合は `16 / 24` で変わらず、`G1`（`17 / 24`）だけが通した `logic_dag_critpath`（`G1` で `2,313` tok vs 上限 `3,072` tok）は 1% 未満の連続ベクトル摂動でも 2,000 ステップ超の探索枝が伸びる境界課題であることが分かりました。
+
+---
+
+## 7. 採否判断と 3 モードの使い分け
+
+最終的に、手元の運用設定は明確な 3 段階に整理できました。
+
+- 普段使い・OpenCode エージェントの既定設定: `TF_DSV41_SOFT_THINK=0`（`ANE_SHARED=1` + 純離散 DSpark MTP `D`）を維持。無効時のオーバーヘッドはゼロです。
+- 速度犠牲ゼロで数学・コードトレースの潜在圧縮を得る高速 Soft Thinking（旧 `dynamic` を置換）: `SOFT_THINK=1 SOFT_MODE=speculative`（`S*`: `soft_cos >= 0.80, ANCHOR=1`）。純 DSpark と同じ壁時計速度（約 `60 tok/s`）のまま数学 `4/6` とコードトレース `-23%` 短縮が得られます。
+- 時間より 1 問でも高い到達精度を優先する厳密 Soft Thinking: `SOFT_THINK=1 SOFT_MODE=segment`（`G1`: `17 / 24`、対 `D` 1 勝 0 敗）。
 
 ```sh
-# 統合運用スクリプトでの精度優先モード起動（ANE 40 層 Prefill 並列 + Soft Thinking G1）
-make start SOFT_THINK=1
+# 速度犠牲ゼロの投機的 Soft Thinking（ANE 40 層 Prefill 並列 + Draft-Soft Batch Verify S*）
+make start SOFT_THINK=1 SOFT_MODE=speculative
+
+# ドラフト近似なしの厳密 Soft Thinking（G1）
+make start SOFT_THINK=1 SOFT_MODE=segment
 ```
 
 ### 関連リポジトリ
 
+- 投機的 Soft Thinking 実装ブランチ（ANE Prefill + Draft-Soft Batch Verify）: [forest1040/TensorFold (`feat/dsv41-speculative-soft-thinking`)](https://github.com/forest1040/TensorFold/tree/feat/dsv41-speculative-soft-thinking)
 - 統合運用ブランチ（ANE Prefill + LatentLoop Soft Thinking）: [forest1040/TensorFold (`feat/dsv41-ane-latentloop`)](https://github.com/forest1040/TensorFold/tree/feat/dsv41-ane-latentloop)
-- Soft Thinking 単体ブランチ: [forest1040/TensorFold (`feat/latentloop-soft-thinking`)](https://github.com/forest1040/TensorFold/tree/feat/latentloop-soft-thinking)
-- 設計書・Phase 0〜4 ベンチマーク・生データ・統計検定一式: [forest1040/Marlin](https://github.com/forest1040/Marlin)
+- 設計書・Phase 0〜4 / Phase S0〜S4 ベンチマーク・生データ・SoC 電力計測・統計検定一式: [forest1040/Marlin](https://github.com/forest1040/Marlin)
 
 ---
 

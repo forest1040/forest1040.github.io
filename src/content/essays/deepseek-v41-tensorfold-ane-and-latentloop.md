@@ -149,7 +149,7 @@ FP16 で懸念される中間活性化のオーバーフロー（`> 65,504`）�
 この結果から、手元の運用設定は次のように整理しました。
 
 - 普段使い・OpenCode・長文処理のデフォルト: `TF_DSV41_ANE_SHARED=1`（`MIN_ROWS=128`）+ DSpark MTP + `TF_DSV41_SOFT_THINK=0`。短文生成の `71〜90 tok/s` をそのまま維持しつつ、長文読込だけを常時約 7% 高速・5% 省電力（32K で `1,000 tok/s` 超）にします。
-- 1 発回答でトークン上限が厳しい数学・多段論理推論のオプション: 上記に `TF_DSV41_SOFT_THINK=1`（`G1`: `K=8, alpha=0.50, RMS=pre, MODE=segment`）を追加して精度優先で実行します。
+- 1 発回答で数学・コードトレースの潜在圧縮や到達精度を狙うオプション: 速度犠牲ゼロ（`<think>` `59.9 tok/s`, 24 問総時間 `843.0 s`）で数学 `4/6` とコードトレース `-23%` 短縮を得る投機的 Soft Thinking（`SOFT_THINK=1 SOFT_MODE=speculative`、詳細は[推論アルゴリズム編 §6](/essays/deepseek-v41-soft-thinking-latentloop/)）と、ドラフト近似なしで最高到達精度（`17 / 24`）を取る厳密モード（`SOFT_THINK=1 SOFT_MODE=segment`）を使い分けます。
 
 ---
 
@@ -158,6 +158,7 @@ FP16 で懸念される中間活性化のオーバーフロー（`> 65,504`）�
 - 上流 PR（40 層 ANE Prefill Shared Expert 並列オフロード）: [gilby/TensorFold#47](https://github.com/gilby/TensorFold/pull/47)
 - 上流 PR（サンプリング・Tree 検証時の `logprobs` 修正）: [gilby/TensorFold#46](https://github.com/gilby/TensorFold/pull/46)
 - 統合運用ブランチ（ANE + LatentLoop）: [forest1040/TensorFold (`feat/dsv41-ane-latentloop`)](https://github.com/forest1040/TensorFold/tree/feat/dsv41-ane-latentloop)
+- 投機的 Soft Thinking ブランチ（ANE + Draft-Soft Batch Verify）: [forest1040/TensorFold (`feat/dsv41-speculative-soft-thinking`)](https://github.com/forest1040/TensorFold/tree/feat/dsv41-speculative-soft-thinking)
 - 実験計画・生データ・SoC 電力計測ツール・`ds4` 展開設計一式: [forest1040/Marlin](https://github.com/forest1040/Marlin)
 
 ---
