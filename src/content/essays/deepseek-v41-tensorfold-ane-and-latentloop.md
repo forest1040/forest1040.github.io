@@ -4,6 +4,7 @@ description: >
   Mac Studio（M3 Ultra / 512 GiB）の TensorFold 環境で、80 コア GPU の Routed Experts と 32 コア Apple Neural Engine の Shared Expert を 40 層並列化し、32K Prefill で 1,008.7 tok/s（時間 -7.2%、SoC 消費電力量 -5.5%）を確認した記録。あわせて潜在空間 CoT（Soft Thinking + Marlin RMS 整合）の 24 問対比較と 2×2 直交実験もまとめた。
 type: "essay"
 published: 2026-12-25T18:35:00+09:00
+updated: 2026-12-26T09:05:00+09:00
 status: "stable"
 featured: false
 tags:
@@ -58,6 +59,21 @@ Google の LiteRT Core AI 経路は `macOS 27` 以降と Python 3.14 を前提�
 ANE の演算型は IEEE FP16（指数 5 bit・仮数 10 bit）です。一方、SiOQ の Shared Expert 重みは `E4M3`（仮数 3 bit）× 32 要素ブロック `E8M0`（2 のべき乗スケール）で格納されています。Layer 2 の Shared Expert 全 `35,389,440` パラメータ（`3 × 2304 × 5120`）を検査したところ、`FP8 → FP16` 変換で丸め誤差が生じる要素は `0 / 35,389,440`（`max_abs_err = 0.0`）でした。
 
 FP16 で懸念される中間活性化のオーバーフロー（`> 65,504`）についても、DeepSeek-V4.1 はアーキテクチャ仕様として `swiglu_limit = 10.0`（Clamped-SwiGLU: `g <= 10`, `-10 <= u <= 10`）を持つため、`silu(g) * u` の値域が `[-100, +100]` に厳密に収まります。このクランプを MIL `program(1.3)` の `clip` 演算として ANE グラフに組み込んだ結果、非量子化 `hn2` 入力から計算した ANE 出力は、既存の FP8 `act_quant` 経路よりも `float64` 参照に対して 16.6 倍小さい最大絶対誤差（`0.00997` vs `0.1657`、実 `lm_head` 129,280 語彙での Top-1 一致率 `126/128 = 98.4%`）になりました。
+
+さらに翌日、[paoloanzn/ane-native#26](https://github.com/paoloanzn/ane-native/pull/26) で報告された `_ANEInMemoryModelDescriptor` の非公開コンパイラオプション `ANEBinaryPoint`（ANE 内部の 32-bit 符号付き固定小数点アキュムレータの小数ビット位置 `B`、表現範囲 `±2^(31 - B)`）を、実チェックポイントの 4 層（Layer 2 / 14 / 20 / 39、各層 `163,840` 出力要素）で実測検証しました。
+
+| 層 (`163,840` 要素/層) | 部分和ピーク `max \|y_partial\|` | Metal SiOQ FP8<br>対 `float64` RMSE | ANE 既定 (`B = 16`, `Q16.16`)<br>対 `float64` RMSE | ANE `B = 20` (`Q12.20`, `±2,048`)<br>対 `float64` RMSE (改善率) | Layer 39 実 `lm_head`<br>Top-1 一致率 |
+|---|---:|---:|---:|---:|---:|
+| Layer 2（初期層） | `2.144` | `0.011068` | `0.000376` | `0.000368` (`-2.0%`) | — |
+| Layer 14（Engram 直後） | `4.819` | `0.014912` | `0.000462` | `0.000449` (`-2.8%`) | — |
+| Layer 20（中間層） | `3.902` | `0.013845` | `0.000511` | `0.000482` (`-5.7%`) | — |
+| Layer 39（最終層） | `17.982` | `0.056421` (`76.6%`) | `0.002014` (`100.0%`) | `0.002006` (`-0.4%`, `100.0%`) | ANE `128 / 128` vs FP8 `98 / 128` |
+
+この追加検証から次の 3 点が確認でき、既定設定を `TF_DSV41_ANE_BINARY_POINT=20`（`Q12.20`）に更新しました。
+
+- `_ANECompiler` の未指定時デフォルトは `B = 16`（`Q16.16`）と全 4 層・`655,360` 要素で `100.0%` ビット完全一致し、また `1×1 conv` 表現は `matmul` 表現と出力ビットが完全一致したままコンパイル時間が **5.3 倍高速**（`154 ms` vs `820 ms`）でした。
+- `B` の有効範囲は `[4, 31]` であり、振幅が最も大きい最終層 Layer 39（`max |y_partial| = 17.982`）でも `B = 20`（`Q12.20`、飽和上限 `±2,048`）なら **114 倍のヘッドルーム**を保ったまま小数精度を 4 bit 引き上げられ、4 層すべてで `float64` 参照に対する RMSE が単調減少しました。
+- 最終層 Layer 39 の出力に実 `lm_head`（`129,280` 語彙）を通した Top-1 トークン一致率は、既存 Metal SiOQ FP8 `act_quant` 経路の `98 / 128 (76.6%)` に対し、**ANE FP16（`B = 16` / `20`）は `128 / 128 (100.0%)`** に達しています。
 
 ### 2.2 ANE ハードウェアの最小空間幅 `s >= 32` 制約
 
@@ -148,17 +164,18 @@ FP16 で懸念される中間活性化のオーバーフロー（`> 65,504`）�
 
 この結果から、手元の運用設定は次のように整理しました。
 
-- 普段使い・OpenCode・長文処理のデフォルト: `TF_DSV41_ANE_SHARED=1`（`MIN_ROWS=128`）+ DSpark MTP + `TF_DSV41_SOFT_THINK=0`。短文生成の `71〜90 tok/s` をそのまま維持しつつ、長文読込だけを常時約 7% 高速・5% 省電力（32K で `1,000 tok/s` 超）にします。
-- 1 発回答で数学・コードトレースの潜在圧縮や到達精度を狙うオプション: 速度犠牲ゼロ（`<think>` `59.9 tok/s`, 24 問総時間 `843.0 s`）で数学 `4/6` とコードトレース `-23%` 短縮を得る投機的 Soft Thinking（`SOFT_THINK=1 SOFT_MODE=speculative`、詳細は[推論アルゴリズム編 §6](/essays/deepseek-v41-soft-thinking-latentloop/)）と、ドラフト近似なしで最高到達精度（`17 / 24`）を取る厳密モード（`SOFT_THINK=1 SOFT_MODE=segment`）を使い分けます。
+- 普段使い・長文処理の保守的デフォルト: `TF_DSV41_ANE_SHARED=1`（`MIN_ROWS=128`, `ANE_BINARY_POINT=20`）+ DSpark MTP + `TF_DSV41_SOFT_THINK=0`。短文生成の `71〜90 tok/s` をそのまま維持しつつ、長文読込だけを常時約 7% 高速・5% 省電力（32K で `1,000 tok/s` 超）にします。
+- OpenCode エージェントや難問推論向けの Soft Thinking オプション: 速度犠牲ゼロ（`<think>` 約 `60 tok/s`）の投機的 Soft Thinking に加え、ビット完全再現の `SOFT_SPEC_METRIC=exact`（`SOFT_LEVELS=4`, `49.6 tok/s`）およびマルチターン・ツール対話の 2 ターン目以降 TTFT を `4.78 s → 0.45 s` に短縮する分離 KV キャッシュ（`TF_DSV41_SOFT_CACHE_KEEP=1`）まで実装しました（詳細は[推論アルゴリズム編 §6〜§7](/essays/deepseek-v41-soft-thinking-latentloop/)）。
 
 ---
 
 ## 6. 関連 PR・リポジトリ
 
+- 上流 PR（ツール対話 `tools_head` 内の `<think>` エイリアス保護＆`resumedFn` 修正）: [gilby/TensorFold#48](https://github.com/gilby/TensorFold/pull/48)
 - 上流 PR（40 層 ANE Prefill Shared Expert 並列オフロード）: [gilby/TensorFold#47](https://github.com/gilby/TensorFold/pull/47)
 - 上流 PR（サンプリング・Tree 検証時の `logprobs` 修正）: [gilby/TensorFold#46](https://github.com/gilby/TensorFold/pull/46)
 - 統合運用ブランチ（ANE + LatentLoop）: [forest1040/TensorFold (`feat/dsv41-ane-latentloop`)](https://github.com/forest1040/TensorFold/tree/feat/dsv41-ane-latentloop)
-- 投機的 Soft Thinking ブランチ（ANE + Draft-Soft Batch Verify）: [forest1040/TensorFold (`feat/dsv41-speculative-soft-thinking`)](https://github.com/forest1040/TensorFold/tree/feat/dsv41-speculative-soft-thinking)
+- 投機的 Soft Thinking ＋ 分離 Soft KV キャッシュ実装ブランチ: [forest1040/TensorFold (`feat/dsv41-speculative-soft-thinking`)](https://github.com/forest1040/TensorFold/tree/feat/dsv41-speculative-soft-thinking)
 - 実験計画・生データ・SoC 電力計測ツール・`ds4` 展開設計一式: [forest1040/Marlin](https://github.com/forest1040/Marlin)
 
 ---
