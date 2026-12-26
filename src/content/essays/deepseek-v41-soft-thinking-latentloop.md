@@ -13,7 +13,6 @@ tags:
   - reasoning
   - benchmark
 language: "ja"
-github: "https://github.com/forest1040/Marlin"
 ---
 
 > この記事は [TensorFold SiOQ v0.9.8 の Prefill 高速化と 2 件のバグ修正（ds4 との再比較）](/essays/deepseek-v41-tensorfold-v098-prefill-and-fixes/) で整えた環境の上で、2026 年 12 月 25 日に推論アルゴリズム側（潜在空間 CoT）を検証した記録です。
@@ -211,7 +210,7 @@ make start SOFT_THINK=0
 - 上流 PR（ツール対話 `tools_head` 内の `<think>` エイリアス保護＆`resumedFn` 修正）: [gilby/TensorFold#48](https://github.com/gilby/TensorFold/pull/48)
 - 投機的 Soft Thinking ＋ 分離 Soft KV キャッシュ実装ブランチ: [forest1040/TensorFold (`feat/dsv41-speculative-soft-thinking`)](https://github.com/forest1040/TensorFold/tree/feat/dsv41-speculative-soft-thinking)
 - 統合運用ブランチ（ANE Prefill + LatentLoop Soft Thinking）: [forest1040/TensorFold (`feat/dsv41-ane-latentloop`)](https://github.com/forest1040/TensorFold/tree/feat/dsv41-ane-latentloop)
-- 設計書・Phase 0〜4 / Phase S0〜S5・分離 KV キャッシュレビュー・生データ・SoC 電力計測一式: [forest1040/Marlin](https://github.com/forest1040/Marlin)
+- 解説書（第 13 章・検算スクリプト `examples/ane_and_soft_thinking.py`）: [forest1040/local-llm-inference-lab](https://github.com/forest1040/local-llm-inference-lab)
 
 ---
 

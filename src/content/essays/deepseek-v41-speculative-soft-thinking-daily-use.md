@@ -13,7 +13,6 @@ tags:
   - reasoning
   - benchmark
 language: "ja"
-github: "https://github.com/forest1040/Marlin"
 ---
 
 > この記事は [DeepSeek-V4.1 に追加学習なしの潜在空間 CoT（Soft Thinking + Marlin RMS 整合）を入れて DSpark MTP と比較する](/essays/deepseek-v41-soft-thinking-latentloop/) および [DeepSeek-V4.1 の Prefill を M3 Ultra の GPU と Apple Neural Engine で並列化する](/essays/deepseek-v41-tensorfold-ane-and-latentloop/) の続編・総まとめ（2026 年 12 月 26 日の常用化対応と再計測の記録）です。
@@ -128,7 +127,7 @@ make start SOFT_THINK=0
 - 上流 PR（40 層 ANE Prefill Shared Expert 並列オフロード）: [gilby/TensorFold#47](https://github.com/gilby/TensorFold/pull/47)
 - 上流 PR（サンプリング・Tree 検証時の `logprobs` 修正）: [gilby/TensorFold#46](https://github.com/gilby/TensorFold/pull/46)
 - 実装ブランチ（ANE Prefill + 投機的 Soft Thinking + 分離 Soft KV キャッシュ）: [forest1040/TensorFold (`feat/dsv41-speculative-soft-thinking`)](https://github.com/forest1040/TensorFold/tree/feat/dsv41-speculative-soft-thinking)
-- 設計書・コードレビュー記録・ベンチマーク生データ・SoC 電力計測一式: [forest1040/Marlin](https://github.com/forest1040/Marlin)
+- 解説書（第 13 章・検算スクリプト `examples/ane_and_soft_thinking.py`）: [forest1040/local-llm-inference-lab](https://github.com/forest1040/local-llm-inference-lab)
 
 ---
 

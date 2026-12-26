@@ -13,7 +13,6 @@ tags:
   - apple-silicon
   - benchmark
 language: "ja"
-github: "https://github.com/forest1040/Marlin"
 ---
 
 > この記事は [TensorFold SiOQ v0.9.8 の Prefill 高速化と 2 件のバグ修正（ds4 との再比較）](/essays/deepseek-v41-tensorfold-v098-prefill-and-fixes/) および [DeepSeek-V4.1 に追加学習なしの潜在空間 CoT（Soft Thinking + Marlin RMS 整合）を入れて DSpark MTP と比較する](/essays/deepseek-v41-soft-thinking-latentloop/) の続き（2026 年 12 月 25 日のハードウェア並列化と統合評価の記録）です。
@@ -176,7 +175,7 @@ FP16 で懸念される中間活性化のオーバーフロー（`> 65,504`）�
 - 上流 PR（サンプリング・Tree 検証時の `logprobs` 修正）: [gilby/TensorFold#46](https://github.com/gilby/TensorFold/pull/46)
 - 統合運用ブランチ（ANE + LatentLoop）: [forest1040/TensorFold (`feat/dsv41-ane-latentloop`)](https://github.com/forest1040/TensorFold/tree/feat/dsv41-ane-latentloop)
 - 投機的 Soft Thinking ＋ 分離 Soft KV キャッシュ実装ブランチ: [forest1040/TensorFold (`feat/dsv41-speculative-soft-thinking`)](https://github.com/forest1040/TensorFold/tree/feat/dsv41-speculative-soft-thinking)
-- 実験計画・生データ・SoC 電力計測ツール・`ds4` 展開設計一式: [forest1040/Marlin](https://github.com/forest1040/Marlin)
+- 解説書（第 13 章・検算スクリプト `examples/ane_and_soft_thinking.py`）: [forest1040/local-llm-inference-lab](https://github.com/forest1040/local-llm-inference-lab)
 
 ---
 
