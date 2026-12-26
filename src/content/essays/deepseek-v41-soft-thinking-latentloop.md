@@ -4,7 +4,7 @@ description: >
   Mac Studio（M3 Ultra / 512 GiB）の TensorFold 環境で、DeepSeek-V4.1-Flash-1214 の <think> 区間に上位候補トークン埋め込みを確率混合する Soft Thinking と Marlin 系 RMS ノルム整合、DSpark ドラフト混合ベクトルを一括検証する投機的 Soft Thinking（Draft-Soft Batch Verify と決定論的 exact ゲート）、さらにマルチターン・ツール対話向けの分離 Soft KV キャッシュまで実装・検証した記録。
 type: "essay"
 published: 2026-12-25T18:10:00+09:00
-updated: 2026-12-26T09:05:00+09:00
+updated: 2026-12-26T13:45:00+09:00
 status: "stable"
 featured: false
 tags:
@@ -172,38 +172,38 @@ Phase 1〜4 では、`SOFT_THINK=0`（通常の離散デコード）の Prompt C
 
 1. **キャッシュ名前空間の厳密分離と UAF 安全な 2 段ルックアップ**: Soft Thinking の有効設定（`K, alpha, T_soft, RMS, levels, margin, step_decay`）から 64-bit の `cacheTag` を計算して `adapter_tag` に混ぜ、ARC RAM キャッシュと `.sioq-kv` NVMe キャッシュの両方を `base_tag = 0`（`SOFT_THINK=0`）から完全隔離しました（`SOFT_THINK=0` 側への汚染ゼロ、SHA `c57eff2f2e87e775` 完全一致）。検索時はまず `soft_tag` を引き、**ミスのときだけ** `base_tag`（システムプロンプト等の共通離散プレフィックス）へフォールバックする順序にすることで、NVMe 昇格時の ARC 退避による Use-After-Free を防ぎつつ、`resumed_from_soft` フラグで状態遷移を厳密に分離しています。
 2. **ツール定義 `tools_head` 内のリテラル `<think>` 誤除去バグの修正（[gilby/TensorFold#48](https://github.com/gilby/TensorFold/pull/48)）**: DeepSeek-V4.1 のチャットテンプレートは、`tools` が渡されるとシステムプロンプト（`tools_head`）の中に `"If thinking_mode is enabled (triggered by <think>), you MUST output your complete reasoning inside <think>...</think> BEFORE any tool calls..."` というリテラルの `<think>`（`128821`）・`</think>`（`128822`）トークンを埋め込みます。従来の `stripThinkingSpans` はこれをアシスタントの思考区間と誤認してシステムプロンプトの一部を削っていたため、ツール対話では `<think>` 省略後の可視履歴エイリアスが毎回ミスしていました。`<｜Assistant｜>` 直後かつ同一アシスタントターン内の `<think>...</think>` のみを除去する `stripAssistantThinkingSpans`（およびエイリアスヒット時の `resumedFn` 座標補正）を実装し、本体 `sioq` ブランチへもバグ修正 PR として送付しました。
-3. **Soft 混合特有の非標準 BPE 分割を吸収する正準 BPE エイリアス（`canon_ids`）**: Soft Thinking 中は潜在混合の影響で、通常の離散生成では出にくい非標準の BPE 分割（例: `" Let's"` ではなく `" Let"` + `"'s"`）が `<think>` 内に現れることがあります。クライアントが次ターンで文字列として履歴を送り返すとトークナイザが正準 BPE に再符号化するため、生トークン列と一致しなくなります。そこでスナップショット保存時に `tools.parse → renderProvenance → encodeMasked` を通した正準 BPE トークン列 `canon_ids`（およびそこから `<think>` を除いた `alias_ids`）を併せて索引化しました。
+3. **Soft 混合特有の非標準 BPE 分割を吸収する正準 BPE エイリアス（`TF_DSV41_CANON_ALIAS=1`）**: Soft Thinking 中は潜在混合の影響で、通常の離散生成では出にくい非標準の BPE 分割（例: `" Let's"` ではなく `" Let"` + `"'s"`）が `<think>` 内に現れることがあります。クライアントが次ターンで文字列として履歴を送り返すとトークナイザが正準 BPE に再符号化するため、生トークン列と一致しなくなります。そこで `TF_DSV41_CANON_ALIAS=1`（離散 `SOFT_THINK=0` 時の意図せぬ別トークン復元を防ぐためエンジン既定は `0`、ランチャでは `SOFT_CACHE_KEEP=1` と連動して `1`）を指定したとき、完全な応答（`tools.wholeCalls` 成立）に対して `tools.parse → renderProvenance → encodeMasked` を通した正準 BPE トークン列 `canon_ids` を併せて索引化しました。あわせてエイリアス復元で要求生成枠（`max_tokens`）が圧迫される場合は自動的に通常 Prefill に戻す境界保護も入れています。
 
-実機（M3 Ultra / 287 GiB モデル）で 3 ターンのツール呼び出しと、5 ターンの OpenCode 型エージェント対話（`config.py → retry.py → tests.py` と読み進めて誤仮説を修正するシナリオ＋Turn 5 でのキャッシュ強制退避フォールバック検証）を計測した結果が次の表です。
+レビュー修正をすべて反映した最新 `ReleaseFast` ビルド（`298cfd9ba`、M3 Ultra / 287 GiB モデル）で、長文ツール呼び出し（3 試行）と 5 ターンの OpenCode 型エージェント対話（`config.py → retry.py → tests.py` と読み進めて誤仮説を修正するシナリオ＋Turn 5 でのキャッシュ強制退避フォールバック検証）を再計測した結果が次の表です。
 
-| 条件 | 3 ターン Tool 対話<br>Turn 2 / Turn 3 TTFT | 5 ターン Agent 対話<br>Turn 2〜4 未キャッシュ差分合計 | 5 ターン平均 TTFT<br>（総所要時間） | 誤仮説修正 (Turn 4)<br>＆強制退避回復 (Turn 5) |
+| 条件 | 長文 Tool 対話 (3 試行)<br>Turn 2 TTFT (18 tok 返却) | 5 ターン Agent 対話<br>Turn 2〜4 未キャッシュ差分合計 | 5 ターン平均 TTFT<br>（Turn 1〜4 総時間） | 誤仮説修正 (Turn 4)<br>＆強制退避回復 (Turn 5) |
 |---|---:|---:|---:|:---:|
-| `SOFT_THINK=0`（純離散 DSpark 基準） | `0.458 s` / `0.456 s` | `249 tok` (`51 + 83 + 115`) | `0.875 s` (`15.69 s`) | PASS (`369500` / `320`) |
-| `SOFT_THINK=1, SOFT_CACHE_KEEP=0`（従来） | `4.777 s` / `4.725 s` | `757 tok` *(毎回全文再 Prefill)* | `1.883 s` (`21.40 s`) | PASS (`369500` / `320`) |
-| `SOFT_THINK=1, SOFT_CACHE_KEEP=1`（分離保持） | `0.469 s` / `0.452 s` | `249 tok` (`51 + 83 + 115`) | `0.880 s` (`16.25 s`) | PASS (`369500` / `320`) |
+| `SOFT_THINK=0`（純離散 DSpark 基準） | `0.464〜0.478 s` | `249 tok` (`51 + 83 + 115`) | `0.886 s` (`24.76 s`) | PASS (`369500` / `320`) |
+| `SOFT_THINK=1, SOFT_CACHE_KEEP=0`（従来） | `4.731〜4.782 s` | `757 tok` *(毎回全文再 Prefill)* | `1.361 s` (`15.05 s`) | PASS (`369500` / `320`) |
+| `SOFT_THINK=1, SOFT_CACHE_KEEP=1, CANON_ALIAS=1` | `0.455〜0.462 s` (`exact`: `0.458〜0.469 s`) | `249 tok` (`51 + 83 + 115`) | `0.883 s` (`16.21 s`) | PASS (`369500` / `320`) |
 
-`SOFT_CACHE_KEEP=1` により、2 ターン目以降のツール返却 TTFT は **`4.72〜4.78 秒 → 0.452〜0.469 秒`（約 10 倍高速化）** まで縮み、実際に GPU が計算した未キャッシュ差分トークン数も `51 + 83 + 115 = 249 tok` と **`SOFT_THINK=0` に 1 トークンの狂いもなく一致**しました。万一 8 GiB のキャッシュ上限を超えて過去ターンの Soft KV が退避（evict）された場合でも、自動的に可視トークン履歴からの離散再 Prefill にフォールバックして Turn 5（正解 `320`）まで破綻なく完走します。
+`SOFT_CACHE_KEEP=1` + `CANON_ALIAS=1` により、2 ターン目以降のツール返却 TTFT は **`4.73〜4.78 秒 → 0.455〜0.469 秒`（約 10.4 倍高速化）** まで縮み、実際に GPU が計算した未キャッシュ差分トークン数も `51 + 83 + 115 = 249 tok` と **`SOFT_THINK=0` に 1 トークンの狂いもなく一致**しました。万一 8 GiB のキャッシュ上限を超えて過去ターンの Soft KV が退避（evict）された場合でも、自動的に可視トークン履歴からの離散再 Prefill にフォールバックして Turn 5（正解 `320`）まで破綻なく完走します。
 
 ---
 
 ## 8. 採否判断と運用プロファイルの使い分け
 
-ここまでの改善で、単発推論から OpenCode マルチターン・エージェントまでの運用プロファイルは次の 4 つに整理できました。
+ここまでの改善で、手元のランチャ（`Makefile` / `tensorfold-dsv41.sh`）では **投機的 Soft Thinking ＋ 分離 KV キャッシュ保持（`SOFT_THINK=1 SOFT_MODE=speculative SOFT_CACHE_KEEP=1 CANON_ALIAS=1`）を常用デフォルト**に昇格させ、用途に応じて次の 4 プロファイルを切り替えられるようにしました。
 
-- 既存互換・保守的デフォルト: `SOFT_THINK=0`（`ANE_SHARED=1, ANE_BINARY_POINT=20` + 純離散 DSpark MTP `D`）。無効時のオーバーヘッドはゼロです。
-- OpenCode・対話ツール常用向けの高速投機的 Soft Thinking: `SOFT_THINK=1 SOFT_MODE=speculative SOFT_CACHE_KEEP=1`（`soft_cos >= 0.80, STEP_DECAY=1280,2048`）。`<think>` 内 `58.5〜60.6 tok/s`（24 問 `17 / 24`）と 2 ターン目以降 TTFT `0.45 s` を両立します。
-- ビット完全再現（決定論性）が必要な投機的 Soft Thinking: `SOFT_THINK=1 SOFT_MODE=speculative SOFT_SPEC_METRIC=exact SOFT_LEVELS=4 SOFT_CACHE_KEEP=1`（`<think>` `49.6 tok/s`、SHA-256 完全一致、24 問 `18 / 24`）。
-- ドラフト近似なしの 1 行厳密 Soft Thinking: `SOFT_THINK=1 SOFT_MODE=segment`（`G1`: `36.4 tok/s`, `17 / 24`）。
+- OpenCode・対話ツール常用デフォルト（`make start`）: `ANE_SHARED=1 ANE_BINARY_POINT=20 SOFT_THINK=1 SOFT_MODE=speculative SOFT_CACHE_KEEP=1 CANON_ALIAS=1`（`soft_cos >= 0.80, STEP_DECAY=1280,2048`）。`<think>` 内 `58.5〜60.6 tok/s`（24 問 `17 / 24`）と 2 ターン目以降 TTFT `0.46 s` を両立します。
+- ビット完全再現（決定論性）が必要な投機的 Soft Thinking: `SOFT_SPEC_METRIC=exact SOFT_LEVELS=4` を追加（`<think>` `49.6 tok/s`、SHA-256 完全一致、24 問 `18 / 24`）。
+- ドラフト近似なしの 1 行厳密 Soft Thinking: `SOFT_MODE=segment`（`G1`: `36.4 tok/s`, `17 / 24`）。
+- 純離散 DSpark モード: `make start SOFT_THINK=0`（`CANON_ALIAS=0` に自動連動し、従来と 1 ビットも変わらない純離散動作）。
 
 ```sh
-# OpenCode / マルチターン・ツール対話対応の投機的 Soft Thinking（約 60 tok/s + 分離 KV キャッシュ保持）
-make start SOFT_THINK=1 SOFT_MODE=speculative SOFT_CACHE_KEEP=1
+# 常用デフォルト起動（ANE B=20 + 投機的 Soft Thinking 約 60 tok/s + 分離 KV キャッシュ保持）
+make start
 
 # 出力 SHA-256 のビット完全再現を保証する決定論的投機モード（49.6 tok/s）
-make start SOFT_THINK=1 SOFT_MODE=speculative SOFT_SPEC_METRIC=exact SOFT_LEVELS=4 SOFT_CACHE_KEEP=1
+make start SOFT_SPEC_METRIC=exact SOFT_LEVELS=4
 
-# ドラフト近似なしの厳密 Soft Thinking（G1）
-make start SOFT_THINK=1 SOFT_MODE=segment
+# 純離散 DSpark MTP モード
+make start SOFT_THINK=0
 ```
 
 ### 関連 PR・リポジトリ
