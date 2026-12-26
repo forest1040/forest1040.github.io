@@ -180,4 +180,4 @@ FP16 で懸念される中間活性化のオーバーフロー（`> 65,504`）�
 
 ---
 
-<small>前の記事: [TensorFold SiOQ v0.9.8 の Prefill 高速化と 2 件のバグ修正（ds4 との再比較）](/essays/deepseek-v41-tensorfold-v098-prefill-and-fixes/) / 対になる記事（推論アルゴリズム編）: [DeepSeek-V4.1 に追加学習なしの潜在空間 CoT（Soft Thinking + Marlin RMS 整合）を入れて DSpark MTP と比較する](/essays/deepseek-v41-soft-thinking-latentloop/)。</small>
+<small>前の記事: [TensorFold SiOQ v0.9.8 の Prefill 高速化と 2 件のバグ修正（ds4 との再比較）](/essays/deepseek-v41-tensorfold-v098-prefill-and-fixes/) / 推論アルゴリズム編: [DeepSeek-V4.1 に追加学習なしの潜在空間 CoT（Soft Thinking + Marlin RMS 整合）を入れて DSpark MTP と比較する](/essays/deepseek-v41-soft-thinking-latentloop/) / 常用化・全区間速度まとめ: [DeepSeek-V4.1 の投機的ソフトシンクを常用化する](/essays/deepseek-v41-speculative-soft-thinking-daily-use/)。</small>

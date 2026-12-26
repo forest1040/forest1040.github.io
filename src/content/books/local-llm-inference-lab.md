@@ -41,5 +41,6 @@ uv run book/examples/ane_and_soft_thinking.py
 関連する実装・実測ログは以下にもまとめています。
 
 - [ds4 Metal hacks](/labs/ds4-metal/)
+- [DeepSeek-V4.1 の投機的ソフトシンクを常用化する（分離 KV キャッシュ・決定論モード・M3 Ultra 実測速度まとめ）](/essays/deepseek-v41-speculative-soft-thinking-daily-use/)
 - [DeepSeek-V4.1 の Prefill を M3 Ultra の GPU と Apple Neural Engine で並列化する](/essays/deepseek-v41-tensorfold-ane-and-latentloop/)
 - [DeepSeek-V4.1 に追加学習なしの潜在空間 CoT（Soft Thinking + Marlin RMS 整合）を入れて DSpark MTP と比較する](/essays/deepseek-v41-soft-thinking-latentloop/)

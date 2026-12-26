@@ -215,4 +215,4 @@ make start SOFT_THINK=0
 
 ---
 
-<small>前の記事: [TensorFold SiOQ v0.9.8 の Prefill 高速化と 2 件のバグ修正（ds4 との再比較）](/essays/deepseek-v41-tensorfold-v098-prefill-and-fixes/) / 続き（ハードウェア並列化編）: [DeepSeek-V4.1 の Prefill を M3 Ultra の GPU と Apple Neural Engine で並列化する](/essays/deepseek-v41-tensorfold-ane-and-latentloop/)。</small>
+<small>前の記事: [TensorFold SiOQ v0.9.8 の Prefill 高速化と 2 件のバグ修正（ds4 との再比較）](/essays/deepseek-v41-tensorfold-v098-prefill-and-fixes/) / ハードウェア並列化編: [DeepSeek-V4.1 の Prefill を M3 Ultra の GPU と Apple Neural Engine で並列化する](/essays/deepseek-v41-tensorfold-ane-and-latentloop/) / 常用化・全区間速度まとめ: [DeepSeek-V4.1 の投機的ソフトシンクを常用化する](/essays/deepseek-v41-speculative-soft-thinking-daily-use/)。</small>
