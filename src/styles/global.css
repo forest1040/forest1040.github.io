@@ -20,6 +20,7 @@
   --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
 
   --measure: 44rem;
+  --prose: 59rem; /* ~90% of the 65.5rem content column; full width on small screens */
   --wide: 68rem;
   color-scheme: dark;
 }
@@ -129,7 +130,7 @@ hr {
 
 /* Long-form text */
 .prose {
-  max-width: var(--measure);
+  max-width: var(--prose);
   font-size: 1.0625rem;
   /* very long identifiers (type names etc.) must not overflow on phones */
   overflow-wrap: break-word;
