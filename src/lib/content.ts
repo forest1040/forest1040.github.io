@@ -70,6 +70,7 @@ export const ogUrl = (e: Entry) => `/og/${e.collection}/${e.id}.png`;
 
 export const SERIES: Record<string, string> = {
   'ai-shindanshitsu': 'AI診断室',
+  'ai-2027': 'AIの行方 2027',
 };
 
 export const typeLabel = (e: Entry) =>
