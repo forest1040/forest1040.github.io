@@ -61,6 +61,11 @@ Each entry automatically gets a page, an OG/X card image (`/og/<section>/<file>.
 `/about/research/` is rendered from `src/data/researchmap.json`, a snapshot of https://researchmap.jp/forest1040.
 Refresh it with `npm run researchmap` and commit the result. Sources researchmap lacks can be added in `LINK_OVERRIDES` in `scripts/researchmap.mjs`.
 
+## Syncing book PDFs
+
+`public/files/books/quantum_math_structures.pdf` is copied from the local `quantum-math-structures` build.
+After rebuilding the PDF, run `npm run sync:qms` (override the source path with `QMS_PDF_PATH=/path/to/quantum_math_structures.pdf` or `--src <path>`) to copy the updated PDF and refresh page count, file size, and `updated:` in `src/content/books/quantum-math-structures.md`, then commit and push.
+
 ## Generated metadata
 
 - `/rss.xml` — Works + Essays + Toys
