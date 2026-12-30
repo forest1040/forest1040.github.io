@@ -6,8 +6,12 @@ import { SITE, v } from '../lib/site';
 
 const all = await getAll();
 // Books and Labs are the site's flagship sections: show them first.
-const byRank = (a: (typeof all)[number], b: (typeof all)[number]) => featuredRank(a) - featuredRank(b);
-const books = (await getSection('books')).sort(byRank).slice(0, 3);
+const byRank = (a: (typeof all)[number], b: (typeof all)[number]) => {
+  const ra = featuredRank(a);
+  const rb = featuredRank(b);
+  return ra === rb ? 0 : ra - rb;
+};
+const books = (await getSection('books')).sort(byRank).slice(0, 6);
 const labs = (await getSection('labs')).sort(byRank).slice(0, 3);
 const recent = all.slice(0, 6); // getAll() is sorted by updated ?? published, newest first
 

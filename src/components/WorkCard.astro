@@ -8,6 +8,7 @@ export interface Props {
 }
 const { entry } = Astro.props;
 const d = entry.data;
+const displayDate = d.updated ?? d.published;
 ---
 
 <article class="card" data-types={tabKeys(entry).join(" ")}>
@@ -18,7 +19,9 @@ const d = entry.data;
   <h3><a href={entryUrl(entry)}>{d.title}</a></h3>
   <p class="desc">{d.description}</p>
   <div class="foot">
-    <time datetime={d.published.toISOString()}>{formatDate(d.updated ?? d.published)}</time>
+    <time datetime={displayDate.toISOString()}>
+      {d.updated ? `Updated ${formatDate(displayDate)}` : formatDate(displayDate)}
+    </time>
     <span class="tags">{d.tags.slice(0, 3).map((t) => <Tag name={t} />)}</span>
   </div>
 </article>
@@ -71,14 +74,20 @@ const d = entry.data;
   }
   .foot {
     display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
     justify-content: space-between;
     gap: 0.5rem;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--text-faint);
   }
+  .foot time {
+    white-space: nowrap;
+  }
   .tags {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
   }
 </style>
