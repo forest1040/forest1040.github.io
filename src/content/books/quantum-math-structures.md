@@ -4,7 +4,7 @@ description: >
   探索・測定から誤り訂正と符号変換まで。量子アルゴリズム、エラー抑制、量子誤り訂正、標本駆動型変換を数学的構造の側から読み直す日本語の技術書（全 174 ページ）。
 type: "book"
 published: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 status: "beta"
 featured: false
 tags:
