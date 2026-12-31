@@ -8,12 +8,14 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DEFAULT_SRC = '/Users/tmori/work3/quantum-math-structures/quantum_math_structures.pdf';
 const DST = fileURLToPath(new URL('../public/files/books/quantum_math_structures.pdf', import.meta.url));
 const BOOK_MD = fileURLToPath(new URL('../src/content/books/quantum-math-structures.md', import.meta.url));
+const CHANGELOG_START = '<!-- sync:changelog:start -->';
+const CHANGELOG_END = '<!-- sync:changelog:end -->';
 
 function parseArgs(argv) {
   let src = process.env.QMS_PDF_PATH || DEFAULT_SRC;
@@ -59,12 +61,73 @@ function formatJstDate(date) {
   return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(date);
 }
 
-function updateBookMetadata(markdown, { pages, sizeMb, touchDate }) {
+function convertInlineMath(expr) {
+  return expr
+    .replace(/\\mathrm\{([^}]+)\}/g, '$1')
+    .replace(/\\mathbb\{([^}]+)\}/g, '$1')
+    .replace(/\\times/g, '×')
+    .replace(/\\ell/g, 'ℓ')
+    .replace(/\\gamma/g, 'γ')
+    .replace(/\\Omega/g, 'Ω')
+    .replace(/\\le/g, '≤')
+    .replace(/\\ge/g, '≥')
+    .replace(/\\neq/g, '≠')
+    .replace(/\\approx/g, '≈')
+    .replace(/\\to/g, '→')
+    .replace(/\\pm/g, '±')
+    .replace(/\\sqrt\{([^}]+)\}/g, (_, inner) => (inner.length === 1 ? `√${inner}` : `√(${inner})`))
+    .replace(/\\sqrt([0-9A-Za-z])/g, '√$1')
+    .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>')
+    .replace(/\^([A-Za-z0-9ℓ])/g, '<sup>$1</sup>')
+    .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>')
+    .replace(/_([A-Za-z0-9])/g, '<sub>$1</sub>');
+}
+
+function formatChangelogForPublic(raw) {
+  let text = raw.replace(/\r\n/g, '\n').trim();
+  // Remove top-level title and the 1-line intro pointing to the local PDF.
+  text = text.replace(/^# [^\n]+\n+(?:[^\n]*quantum_math_structures\.pdf[^\n]*\n+)?/, '');
+  // Drop standalone paragraphs that only reference internal review_*.md files.
+  text = text
+    .split(/\n{2,}/)
+    .filter((block) => !/^すべての指摘と根拠は、\[[^\]]+\]\(review_[^)]+\.md\)/.test(block.trim()))
+    .join('\n\n');
+  // Rewrite links: keep local PDF link, strip private GitHub and repo-local file links.
+  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, label, href) => {
+    if (href === 'quantum_math_structures.pdf') {
+      return `[${label}](/files/books/quantum_math_structures.pdf)`;
+    }
+    if (/^https:\/\/github\.com\/forest1040\/quantum-math-structures(\/|$)/.test(href)) {
+      return label;
+    }
+    if (!/^(https?:|\/|#)/.test(href) && /\.(md|py|tex)(#.*)?$/.test(href)) {
+      return label;
+    }
+    return match;
+  });
+  // Shift headings down one level so they nest cleanly under "## 修正点と更新履歴".
+  text = text.replace(/^(#{2,5}) /gm, '#$1 ');
+  // Convert inline LaTeX math ($...$) to Unicode + HTML sub/sup.
+  text = text.replace(/\$([^$\n]+)\$/g, (_, expr) => convertInlineMath(expr));
+  return text.trim();
+}
+
+function updateBookMetadata(markdown, { pages, sizeMb, touchDate, changelogContent }) {
   let next = markdown;
   if (pages !== null) {
     next = next.replace(/全 \d+ ページ/g, `全 ${pages} ページ`);
   }
   next = next.replace(/約 \d+\.\d+ MB/g, `約 ${sizeMb} MB`);
+
+  if (changelogContent !== null) {
+    const startIdx = next.indexOf(CHANGELOG_START);
+    const endIdx = next.indexOf(CHANGELOG_END);
+    if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
+      const before = next.slice(0, startIdx + CHANGELOG_START.length);
+      const after = next.slice(endIdx);
+      next = `${before}\n\n${changelogContent}\n\n${after}`;
+    }
+  }
 
   if (touchDate) {
     const fmMatch = next.match(/^(---\r?\n)([\s\S]*?)(\r?\n---)/);
@@ -107,6 +170,10 @@ async function main() {
 
   const pages = getPageCount(DST, srcBytes);
   const sizeMb = (srcBytes.length / (1024 * 1024)).toFixed(1);
+  const changelogPath = process.env.QMS_CHANGELOG_PATH || join(dirname(src), 'CHANGELOG.md');
+  const changelogContent = existsSync(changelogPath)
+    ? formatChangelogForPublic(await readFile(changelogPath, 'utf8'))
+    : null;
   let mdUpdated = false;
 
   if (existsSync(BOOK_MD)) {
@@ -116,6 +183,7 @@ async function main() {
       pages,
       sizeMb,
       touchDate: shouldTouch ? formatJstDate(new Date()) : null,
+      changelogContent,
     });
     if (nextMd !== currentMd) {
       await writeFile(BOOK_MD, nextMd, 'utf8');

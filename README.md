@@ -64,7 +64,7 @@ Refresh it with `npm run researchmap` and commit the result. Sources researchmap
 ## Syncing book PDFs
 
 `public/files/books/quantum_math_structures.pdf` is copied from the local `quantum-math-structures` build.
-After rebuilding the PDF, run `npm run sync:qms` (override the source path with `QMS_PDF_PATH=/path/to/quantum_math_structures.pdf` or `--src <path>`) to copy the updated PDF and refresh page count, file size, and `updated:` in `src/content/books/quantum-math-structures.md`, then commit and push.
+After rebuilding the PDF, run `npm run sync:qms` (override the source path with `QMS_PDF_PATH=/path/to/quantum_math_structures.pdf` or `--src <path>`, and changelog with `QMS_CHANGELOG_PATH`) to copy the updated PDF and refresh page count, file size, `updated:`, and the changelog section in `src/content/books/quantum-math-structures.md`, then commit and push.
 
 ## Generated metadata
 
