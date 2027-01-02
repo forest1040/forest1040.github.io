@@ -66,6 +66,17 @@ function convertInlineMath(expr) {
     .replace(/\\mathrm\{([^}]+)\}/g, '$1')
     .replace(/\\mathbb\{([^}]+)\}/g, '$1')
     .replace(/\\times/g, '×')
+    .replace(/\\pi/g, 'π')
+    .replace(/\\theta/g, 'θ')
+    .replace(/\\phi/g, 'φ')
+    .replace(/\\alpha/g, 'α')
+    .replace(/\\beta/g, 'β')
+    .replace(/\\lambda/g, 'λ')
+    .replace(/\\delta/g, 'δ')
+    .replace(/\\epsilon/g, 'ε')
+    .replace(/\\sigma/g, 'σ')
+    .replace(/\\rho/g, 'ρ')
+    .replace(/\\mu/g, 'μ')
     .replace(/\\ell/g, 'ℓ')
     .replace(/\\gamma/g, 'γ')
     .replace(/\\Omega/g, 'Ω')
@@ -94,8 +105,8 @@ function formatChangelogForPublic(raw) {
     .join('\n\n');
   // Rewrite links: keep local PDF link, strip private GitHub and repo-local file links.
   text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, label, href) => {
-    if (href === 'quantum_math_structures.pdf') {
-      return `[${label}](/files/books/quantum_math_structures.pdf)`;
+    if (/^quantum_math_structures\.pdf(#.*)?$/.test(href)) {
+      return `[${label}](/files/books/${href})`;
     }
     if (/^https:\/\/github\.com\/forest1040\/quantum-math-structures(\/|$)/.test(href)) {
       return label;
